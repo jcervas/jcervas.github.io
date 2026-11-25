@@ -1,6 +1,6 @@
 #### Prof. Jonathan Cervas
 
-#### DRAFT Updated: November 17, 2026
+#### DRAFT Updated: November 25, 2026
 
 > Professor **Jonathan Cervas**  
 > Office: Posner Hall 374  
@@ -128,8 +128,9 @@ bites.](readme_files/figure-gfm/attendance-curve-1.png)
   eighty-minute session — plus a short reflection within three days of
   your own.
 - **Surveys** (2%). Three short surveys: August 26, October 7, and the
-  final week. Graded for completion; screenshot the confirmation and
-  upload it.
+  final week. For the last, either my end-of-course evaluation or the
+  university’s counts. Graded for completion; screenshot the
+  confirmation and upload it.
 - **Book Review** (12%). A slide deck (5%) and a presentation to a small
   group on November 24 (7%).
 - **Op-Ed Project** (20%). A rough draft (10%), two peer reviews (8%),
@@ -586,9 +587,11 @@ that session’s page in Canvas.*
 #### Thu, Nov 19 — Student-led 7: Citizenship
 
 - [Kirk — Citizenship: A Convergence of Cultures and Identities
-  (TEDxSavannah, video)](https://www.youtube.com/watch?v=ZzidNQZD8Ow&t=172s)
+  (TEDxSavannah,
+  video)](https://www.youtube.com/watch?v=ZzidNQZD8Ow&t=172s)
 - [SCOTUSblog + Briefly — Birthright Citizenship: *Trump v. Barbara*,
-  Animated Explainer (video)](https://www.youtube.com/watch?v=fJ-Lr7iBe-4&t=7s)
+  Animated Explainer
+  (video)](https://www.youtube.com/watch?v=fJ-Lr7iBe-4&t=7s)
 - [Fung & Richer 2026 — Terms of Engagement: Should Noncitizens Be
   Allowed to Vote in the U.S.? (Ash Center, Harvard Kennedy
   School)](https://ash.harvard.edu/resources/terms-of-engagement-should-noncitizens-be-allowed-to-vote-in-the-u-s/)
@@ -602,8 +605,8 @@ that session’s page in Canvas.*
 - [American Immigration Council 2009 — Naturalization and Integration:
   Repairing Our Broken Immigration
   System](https://www.americanimmigrationcouncil.org/report/naturalization-and-integration-repairing-our-broken-immigration-system/)
-- [Turley 2026 — The 28th Amendment: Will *Trump v. Barbara* Be the Final
-  Word on Birthright
+- [Turley 2026 — The 28th Amendment: Will *Trump v. Barbara* Be the
+  Final Word on Birthright
   Citizenship?](https://jonathanturley.org/2026/07/01/the-28th-amendment-will-trump-v-barbara-be-the-final-word-on-birthright-citizenship/)
 
 ### Week 14 — Book review presentations
