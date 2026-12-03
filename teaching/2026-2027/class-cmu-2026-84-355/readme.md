@@ -1,6 +1,6 @@
 #### Prof. Jonathan Cervas
 
-#### Updated: November 09, 2026
+#### Updated: December 02, 2026
 
 > Professor Jonathan Cervas  
 > Office: Posner Hall 374  
@@ -193,8 +193,8 @@ The course grade will be a weighted average of the following components:
 | **Three Tests** (10% each)       | 30%                    |
 | **Data Journalism Project**      | 25%                    |
 
-![Absences and the attendance grade. The first three cost almost
-nothing; four to six is where it
+![Absences and the attendance grade. The first three cost almost nothing
+and a fourth only a little; five and six are where it
 bites.](readme_files/figure-gfm/attendance-curve-1.png)
 
 **Full instructions for every assignment are in Canvas**, under
@@ -202,7 +202,8 @@ Assignments. What each one is, in the order of the table above:
 
 - **Participation & Attendance** — Being here, prepared, and in the
   conversation — on both days. The first three absences cost almost
-  nothing; four to six is where a semester goes wrong.
+  nothing and a fourth only a little; five and six are where a semester
+  goes wrong.
 - **Discussion Board** — By **Friday, 11:59 p.m.** each week, one post
   about any of the data we talked about: the lab, a classmate’s data
   slide, a figure in the reading. Something that surprised you,
@@ -256,7 +257,7 @@ Assignments. What each one is, in the order of the table above:
 | **Test 1** — Ch. 1–5                    | **Thu, Oct 8**, in class                                                                                        |
 | Data journalism: pitch                  | **Tue, Oct 20**, in class                                                                                       |
 | **Test 2** — Ch. 6–9                    | **Thu, Nov 12**, in class                                                                                       |
-| Data journalism: **draft**              | **Thu, Nov 19** — the term’s last data session                                                                  |
+| Data journalism: **draft**              | **Sun, Nov 22**, 8:00 a.m.                                                                                      |
 | Data journalism: **peer reviews** (two) | **Tue, Dec 1**                                                                                                  |
 | **Test 3** — Ch. 10–13                  | **Thu, Dec 3**, in class                                                                                        |
 | Data newsletter                         | **Tue, Dec 8**                                                                                                  |
@@ -570,7 +571,8 @@ Nothing is due.
   — pp. 53–60, the *Gingles* preconditions as they stood before
   *Callais*. The same volume as Session 1, asked a very different
   question.
-- **DUE: data journalism draft**.
+- **DUE: data journalism draft** — extended to **Sun, Nov 22**, 8:00
+  a.m.
 
 ### Week 14 — the last two chapters
 
