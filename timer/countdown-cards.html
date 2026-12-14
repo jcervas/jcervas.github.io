@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Countdown Cards</title>
+<!--
+  Printable countdown cards (2 min, 1 min, 30 sec, Time), one per landscape Letter page.
+  Rebuild the PDF from the repo root with:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
+      --print-to-pdf=timer/countdown-cards.pdf timer/countdown-cards.html
+-->
+<style>
+@page { size: 11in 8.5in; margin: 0; }
+:root {
+  --red: #C41230;      /* Carnegie Red */
+  --ink: #1a1a1a;
+  --gray: #6d6e71;
+  --rule: #e3e3e3;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: "Open Sans", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.card {
+  width: 11in; height: 8.5in;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  display: flex; flex-direction: column;
+  padding: .6in .75in .55in;
+}
+.card:last-child { page-break-after: auto; break-after: auto; }
+
+.head {
+  display: flex; align-items: center; gap: .18in;
+  font-size: 15pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gray);
+}
+.head::before { content: ""; width: .5in; height: .08in; background: var(--red); border-radius: .04in; }
+
+.main {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  line-height: 1;
+}
+.num {
+  font-weight: 800;
+  font-size: 340pt;
+  letter-spacing: -.03em;
+  margin-top: -.3in;
+}
+.unit {
+  font-weight: 700;
+  font-size: 72pt;
+  color: var(--red);
+  letter-spacing: .01em;
+  margin-top: -.12in;
+}
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: .2in; }
+.step { font-size: 12pt; font-weight: 600; color: #a7a8aa; letter-spacing: .06em; text-transform: uppercase; }
+.step::before { content: ""; display: block; height: .11in; border-radius: .06in; background: var(--rule); margin-bottom: .1in; }
+.step.done { color: var(--gray); }
+.step.done::before { background: var(--red); }
+.step.now { color: var(--red); }
+.step.now::before { background: var(--red); }
+
+/* Final card: red frame, red word */
+.card.final { border: .28in solid var(--red); padding: .32in .47in .27in; }
+.card.final .head { visibility: hidden; }
+.card.final .num { color: var(--red); font-size: 228pt; letter-spacing: .04em; margin-top: -.2in; }
+</style>
+</head>
+<body>
+
+<section class="card">
+  <div class="head">Time remaining</div>
+  <div class="main"><div class="num">2</div><div class="unit">minutes</div></div>
+  <div class="steps">
+    <div class="step now">2 min</div><div class="step">1 min</div><div class="step">30 sec</div><div class="step">Time</div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="head">Time remaining</div>
+  <div class="main"><div class="num">1</div><div class="unit">minute</div></div>
+  <div class="steps">
+    <div class="step done">2 min</div><div class="step now">1 min</div><div class="step">30 sec</div><div class="step">Time</div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="head">Time remaining</div>
+  <div class="main"><div class="num">30</div><div class="unit">seconds</div></div>
+  <div class="steps">
+    <div class="step done">2 min</div><div class="step done">1 min</div><div class="step now">30 sec</div><div class="step">Time</div>
+  </div>
+</section>
+
+<section class="card final">
+  <div class="head">&nbsp;</div>
+  <div class="main"><div class="num">TIME</div></div>
+  <div class="steps">
+    <div class="step done">2 min</div><div class="step done">1 min</div><div class="step done">30 sec</div><div class="step now">Time</div>
+  </div>
+</section>
+
+</body>
+</html>
