@@ -10,5 +10,6 @@ copied from jcervas/democracys-data), held constant. Each run asserts that the o
 apportionment populations reproduce the 2020 seats under Huntington–Hill.
 
 `senate_2027.csv` holds each state's Senate delegation by party for January 2027 and drives the
-Senate-based Electoral College table. The 2026 flips come from press reports. Verify them
-against certified results before publishing.
+Senate-based Electoral College table. It is built from `jcervas/maps`
+`elections/2028/data/senate2028.json` (chamber.all_seats, as of Nov 5, 2026). Alaska and
+Mississippi were still uncalled then; update both when they are certified.

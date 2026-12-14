@@ -205,7 +205,10 @@ Democratic senators go to the Democrats, states with two Republicans go to
 the Republicans, and the ⚠ [[ten]] states with split delegations (Alaska, Iowa,
 Kansas, Mississippi, North Carolina, Ohio, Pennsylvania, South Carolina,
 Texas and Wisconsin) are divided evenly. The District of Columbia, which has
-no senators, is counted Democratic. Senate delegations are a lagging,
+no senators, is counted Democratic. ⚠ [Update when certified: Mississippi's
+Class II race was separated by about 0.1 points, and Alaska went to
+ranked-choice tabulation. If Hyde-Smith holds Mississippi, it moves to
+the Republican column and the split-state list shrinks to nine.] Senate delegations are a lagging,
 staggered measure of partisanship: every senator was elected in one of the last three
 cycles, with incumbency built in. That makes them a useful check on
 a single presidential year.

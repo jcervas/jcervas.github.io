@@ -1,8 +1,9 @@
-# Senate delegation by party, 120th Congress (Jan 2027). Independents who caucus with Democrats (Sanders, King) count as D.
-# Pre-2026 delegations from the 119th Congress; 2026 flips from press reports (Nov 2026), NOT certified - verify before publishing.
+# Senate delegation by caucus, 120th Congress (Jan 2027). Independents caucusing with Democrats count as D.
+# Source: jcervas/maps elections/2028/data/senate2028.json (chamber.all_seats; control checked vs NBC/CBS/CNN Nov 5, 2026).
+# Alaska and Mississippi were uncalled when that file was built (Nov 5, 2026) - update when certified.
 state,sen_D,sen_R,note
 Alabama,0,2,
-Alaska,1,1,2026 flip reported - VERIFY
+Alaska,1,1,UNCALLED: Mary Peltola (D) leads by 0.3 pts over Dan Sullivan
 Arizona,2,0,
 Arkansas,0,2,
 California,2,0,
@@ -15,16 +16,16 @@ Hawaii,2,0,
 Idaho,0,2,
 Illinois,2,0,
 Indiana,0,2,
-Iowa,1,1,2026 flip reported - VERIFY
-Kansas,1,1,2026 flip reported - VERIFY
+Iowa,1,1,
+Kansas,1,1,
 Kentucky,0,2,
 Louisiana,0,2,
-Maine,2,0,2026 flip reported - VERIFY
+Maine,2,0,
 Maryland,2,0,
 Massachusetts,2,0,
 Michigan,2,0,
 Minnesota,2,0,
-Mississippi,1,1,2026 flip reported - VERIFY
+Mississippi,1,1,UNCALLED: Scott Colom (D) leads by 0.1 pts over Cindy Hyde-Smith
 Missouri,0,2,
 Montana,0,2,
 Nebraska,0,2,
@@ -33,17 +34,17 @@ New Hampshire,2,0,
 New Jersey,2,0,
 New Mexico,2,0,
 New York,2,0,
-North Carolina,1,1,2026 flip reported - VERIFY
+North Carolina,1,1,
 North Dakota,0,2,
-Ohio,1,1,2026 flip reported - VERIFY
+Ohio,1,1,
 Oklahoma,0,2,
 Oregon,2,0,
 Pennsylvania,1,1,
 Rhode Island,2,0,
-South Carolina,1,1,2026 flip reported - VERIFY
+South Carolina,1,1,
 South Dakota,0,2,
 Tennessee,0,2,
-Texas,1,1,2026 flip reported - VERIFY
+Texas,1,1,
 Utah,0,2,
 Vermont,2,0,
 Virginia,2,0,
