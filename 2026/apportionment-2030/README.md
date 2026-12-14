@@ -13,3 +13,9 @@ apportionment populations reproduce the 2020 seats under Huntington–Hill.
 Senate-based Electoral College table. It is built from `jcervas/maps`
 `elections/2028/data/senate2028.json` (chamber.all_seats, as of Nov 5, 2026). Alaska and
 Mississippi were still uncalled then; update both when they are certified.
+
+`data-v2025-states.csv`: Vintage 2025 state totals, built by summing the Census Bureau's
+co-est2025-alldata county rows. Census.gov is blocked in the build environment, so the county
+files came from a public mirror in The-Art-of-Data-Journalism/the-art-of-data-journalism.github.io
+(`tutorial-data/census-estimates/`). Spot-check a few states against NST-EST2025 before publishing.
+`out/` contains the Vintage 2025 run.
