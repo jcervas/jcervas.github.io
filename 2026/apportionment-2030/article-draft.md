@@ -67,6 +67,8 @@ method the Census Bureau uses to divide the 435 seats.
 | New York | 26 | -1 | -2 | -1 | -2 |
 | California | 52 | -2 | -4 | -4 | -4 |
 
+![Projected change in House seats by state, 2020 to 2030](seat-change-map.svg)
+
 The pattern is consistent across all three methods. Texas gains four seats,
 reaching 42, and Florida gains three, reaching 31. Arizona, Idaho, North Carolina and Utah each gain one,
 and Georgia gains one under two of the three methods. California loses four seats, the largest loss in its
