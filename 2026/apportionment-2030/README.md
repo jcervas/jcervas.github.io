@@ -21,3 +21,8 @@ https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/
 Figures and reading page: `python3 make_figures.py` (after `project_2030.py`; needs `pip install markdown`)
 regenerates `seats-by-region.svg`, `seat-change-map.svg` (outlines in `state-outlines.json`, from
 jcervas/maps) and `out/draft.html`, the page published to claude.ai as "2030 apportionment draft".
+
+Interactive map: `seat-map.js` (d3 + geoAlbersUsa, after the redrawn-districts-2026 map's patterns) reads
+`states.topojson` (from jcervas/maps elections/2028) and `seat-map.json` (written by make_figures.py).
+Embed with `<div class="sm" data-geo="states.topojson" data-seats="seat-map.json"></div>` plus d3 7 and
+topojson 3. The reading page is published with index.html = out/draft.html and those three files beside it.
