@@ -2,6 +2,9 @@
 layout: default
 ---
 {% assign slug = page.url | replace: '/publications/', '' | replace: '/', '' %}
+{%- capture full_cite -%}
+{{ page.authors }}. &ldquo;{{ page.title | strip_html }}.&rdquo; {% if page.journal %}{{ page.journal }} {{ page.volume }}{% if page.issue %}, no. {{ page.issue }}{% endif %} ({{ page.year }}){% if page.pages %}: {{ page.pages }}{% endif %}.{% else %}{{ page.venue | strip_html }}, {{ page.year }}.{% endif %}{% if page.doi %} https://doi.org/{{ page.doi }}{% elsif page.link %} {{ page.link }}{% endif %}
+{%- endcapture -%}
 <article class="wrap page">
   <h1 class="pub-detail__title">{{ page.title }}</h1>
 
@@ -12,12 +15,13 @@ layout: default
   </p>
 
   <div class="pub-actions">
-    {% if page.link %}<a class="more-link" href="{{ page.link }}">Read the article &rarr;</a>{% endif %}
+    {% if page.link %}<a class="more-link" href="{{ page.link }}">{% if page.doi %}Read at the publisher{% else %}Read the article{% endif %} &rarr;</a>{% endif %}
+    {% if page.pdf %}<a class="more-link" href="{{ page.pdf }}">Free PDF &rarr;</a>{% endif %}
     <span class="cite-actions">
       <button type="button" class="btn-cite" data-action="copy-cite">Cite</button>
       {% if page.bibtex %}<button type="button" class="btn-cite" data-action="download-bib" data-filename="{{ slug }}">Download .bib</button>{% endif %}
       <span class="cite-status" role="status" aria-live="polite"></span>
-      <span class="cite-plain" hidden>{{ page.authors }}. &ldquo;{{ page.title | strip_html }}.&rdquo; {{ page.venue | strip_html }}, {{ page.year }}.{% if page.link %} {{ page.link }}{% endif %}</span>
+      <span class="cite-plain" hidden>{{ full_cite }}</span>
       {% if page.bibtex %}<pre class="cite-bibtex" hidden>{{ page.bibtex | escape }}</pre>{% endif %}
     </span>
   </div>
@@ -27,6 +31,13 @@ layout: default
     <h2>{% if page.is_abstract %}Abstract{% else %}Summary{% endif %}</h2>
     {{ content }}
   </div>
+  {% endif %}
+
+  {% if page.doi %}
+  <section class="pub-detail__summary pub-detail__citation">
+    <h2>Citation</h2>
+    <p>{{ page.authors }}. &ldquo;{{ page.title }}.&rdquo; <em>{{ page.journal }}</em> {{ page.volume }}{% if page.issue %}, no. {{ page.issue }}{% endif %} ({{ page.year }}){% if page.pages %}: {{ page.pages }}{% endif %}. <a href="https://doi.org/{{ page.doi }}">https://doi.org/{{ page.doi }}</a></p>
+  </section>
   {% endif %}
 </article>
 

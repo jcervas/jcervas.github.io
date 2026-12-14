@@ -144,17 +144,17 @@ Degree GPA: 3.277
 
 7\. "**[The Unanticipated Effect of Covid-19 on House Apportionments](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3898284)**." *Social Science Quarterly* 102, no. 5 (2021): 2432–2434 (with Bernard Grofman).
 
-6\. "**[ZIP Codes as Geographic Bases of Representation](http://jonathancervas.com/2020/zipcodes/ZIP.pdf)**." *Election Law Journal* (2021) (with Bernard Grofman).
+6\. "**[ZIP Codes as Geographic Bases of Representation](https://jonathancervas.com/publications/zip-codes-representation/)**." *Election Law Journal* (2021) (with Bernard Grofman).
 
-5\. "**[Legal, Political Science and Economics Approaches to Measuring Malapportionment](http://jonathancervas.com/2020/SSQ/malapportionment.pdf)**." *Social Science Quarterly* 101, no. 6 (2020): 2238–2256 (with Bernard Grofman).
+5\. "**[Legal, Political Science and Economics Approaches to Measuring Malapportionment](https://jonathancervas.com/publications/measuring-malapportionment/)**." *Social Science Quarterly* 101, no. 6 (2020): 2238–2256 (with Bernard Grofman).
 
-4\. "**[Tools for Identifying Partisan Gerrymandering: Pennsylvania Case Study](http://polisci.uci.edu/~jcervas/papers/2020/PALWV_PG.pdf)**." *Political Geography* 76 (2020): 102069 (with Bernard Grofman).
+4\. "**[Tools for Identifying Partisan Gerrymandering: Pennsylvania Case Study](https://jonathancervas.com/publications/tools-identifying-gerrymandering/)**." *Political Geography* 76 (2020): 102069 (with Bernard Grofman).
 
-3\. "**[Are Presidential Inversions Inevitable?](http://jonathancervas.com/2019/SSQ/inversions.pdf)**" *Social Science Quarterly* 100, no. 4 (2019): 1322–1342 (with Bernard Grofman).
+3\. "**[Are Presidential Inversions Inevitable?](https://jonathancervas.com/publications/presidential-inversions/)**" *Social Science Quarterly* 100, no. 4 (2019): 1322–1342 (with Bernard Grofman).
 
-2\. "**[Can State Courts Cure Partisan Gerrymandering? Lessons from *League of Women Voters v. Pennsylvania*](http://jonathancervas.com/2018/ELJ/_2018__Can_State_Courts_Cure_Partisan_Gerrymandering.pdf)**." *Election Law Journal* 17, no. 4 (2018): 264–285 (with Bernard Grofman).
+2\. "**[Can State Courts Cure Partisan Gerrymandering? Lessons from *League of Women Voters v. Pennsylvania*](https://jonathancervas.com/publications/can-state-courts-cure-gerrymandering/)**." *Election Law Journal* 17, no. 4 (2018): 264–285 (with Bernard Grofman).
 
-1\. "**[Why Noncompetitive States Matter: The Electoral College 1868–2016](http://jonathancervas.com/2017/PC/noncompetitiveelections.pdf)**." *Public Choice* 173, no. 3–4 (2017): 251–265 (with Bernard Grofman).
+1\. "**[Why Noncompetitive States Matter: The Electoral College 1868–2016](https://jonathancervas.com/publications/why-noncompetitive-states-matter/)**." *Public Choice* 173, no. 3–4 (2017): 251–265 (with Bernard Grofman).
 
 
 ### Op-Eds and Public Commentary

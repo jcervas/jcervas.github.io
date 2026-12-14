@@ -5,7 +5,13 @@ venue: Election Law Journal 17, no. 4
 year: 2018
 kind: article
 date: 2018-12-01
-link: https://jonathancervas.com/2018/ELJ/_2018__Can_State_Courts_Cure_Partisan_Gerrymandering.pdf
+link: https://doi.org/10.1089/elj.2018.0496
+journal: "Election Law Journal"
+volume: "17"
+issue: "4"
+pages: "264–285"
+doi: "10.1089/elj.2018.0496"
+pdf: "https://www.liebertpub.com/doi/pdf/10.1089/elj.2018.0496"
 bibtex: '@article{Grofman_2018, title={Can State Courts Cure Partisan Gerrymandering: Lessons from League of Women Voters v. Commonwealth of Pennsylvania (2018)}, volume={17}, ISSN={1557-8062}, url={http://dx.doi.org/10.1089/elj.2018.0496}, DOI={10.1089/elj.2018.0496}, number={4}, journal={Election Law Journal: Rules, Politics, and Policy}, publisher={SAGE Publications}, author={Grofman, Bernard and Cervas, Jonathan R.}, year={2018}, month=Dec, pages={264–285} }'
 is_abstract: true
 ---

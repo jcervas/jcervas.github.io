@@ -5,7 +5,12 @@ venue: Social Science Quarterly 101, no. 6
 year: 2020
 kind: article
 date: 2020-10-01
-link: https://jonathancervas.com/2020/SSQ/malapportionment.pdf
+link: https://doi.org/10.1111/ssqu.12871
+journal: "Social Science Quarterly"
+volume: "101"
+issue: "6"
+pages: "2238–2256"
+doi: "10.1111/ssqu.12871"
 bibtex: '@article{Cervas_2020, title={Legal, Political Science, and Economics Approaches to Measuring Malapportionment: The U.S. House, Senate, and Electoral College 1790–2010}, volume={101}, ISSN={1540-6237}, url={http://dx.doi.org/10.1111/ssqu.12871}, DOI={10.1111/ssqu.12871}, number={6}, journal={Social Science Quarterly}, publisher={Wiley}, author={Cervas, Jonathan and Grofman, Bernard}, year={2020}, month=Oct, pages={2238–2256} }'
 is_abstract: true
 ---

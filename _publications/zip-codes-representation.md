@@ -1,11 +1,16 @@
 ---
 title: ZIP Codes as Geographic Bases of Representation
 authors: Bernard Grofman and Jonathan R. Cervas
-venue: Election Law Journal
+venue: Election Law Journal 20, no. 2
 year: 2021
 kind: article
 date: 2021-06-01
-link: https://jonathancervas.com/2020/zipcodes/ZIP.pdf
+link: https://doi.org/10.1089/elj.2020.0687
+journal: "Election Law Journal"
+volume: "20"
+issue: "2"
+pages: "215–223"
+doi: "10.1089/elj.2020.0687"
 bibtex: '@article{Grofman_2021, title={ZIP Codes as Geographic Bases of Representation}, volume={20}, ISSN={1557-8062}, url={http://dx.doi.org/10.1089/elj.2020.0687}, DOI={10.1089/elj.2020.0687}, number={2}, journal={Election Law Journal: Rules, Politics, and Policy}, publisher={SAGE Publications}, author={Grofman, Bernard and Cervas, Jonathan}, year={2021}, month=June, pages={215–223} }'
 is_abstract: true
 ---

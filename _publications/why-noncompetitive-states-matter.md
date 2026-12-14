@@ -5,7 +5,12 @@ venue: Public Choice 173, no. 3&ndash;4
 year: 2017
 kind: article
 date: 2017-12-01
-link: https://jonathancervas.com/2017/PC/noncompetitiveelections.pdf
+link: https://doi.org/10.1007/s11127-017-0474-4
+journal: "Public Choice"
+volume: "173"
+issue: "3–4"
+pages: "251–265"
+doi: "10.1007/s11127-017-0474-4"
 bibtex: '@article{Cervas_2017, title={Why noncompetitive states are so important for understanding the outcomes of competitive elections: the Electoral College 1868–2016}, volume={173}, ISSN={1573-7101}, url={http://dx.doi.org/10.1007/s11127-017-0474-4}, DOI={10.1007/s11127-017-0474-4}, number={3-4}, journal={Public Choice}, publisher={Springer Science and Business Media LLC}, author={Cervas, Jonathan R. and Grofman, Bernard}, year={2017}, month=Sept, pages={251–265} }'
 is_abstract: true
 ---
