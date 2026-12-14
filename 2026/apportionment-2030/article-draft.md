@@ -55,7 +55,14 @@ its first-ever seat in 2020. New York and Illinois each lose [[1–2]], with
 
 Rounding rules matter. Because seats come in whole numbers, the last few
 seats are often decided by small margins. In 2020, New York missed keeping
-a seat by 89 people. Under the long-run trend, the 435th seat goes to
+a seat by 89 people. That margin was small enough that, as Bernard Grofman
+and I showed, New York would have kept the seat if not for its
+disproportionate share of COVID-19 deaths before Census Day, which made it
+the only state whose seat count the pandemic changed.^[Jonathan R. Cervas
+and Bernard Grofman, "[The Unanticipated Effect of COVID-19 on House
+Apportionment](/publications/covid-house-apportionment/)," *Social Science
+Quarterly* 102, no. 5 (2021): 2432–2434,
+<https://doi.org/10.1111/ssqu.13058>.] Under the long-run trend, the 435th seat goes to
 [[state]], and the first state left out is [[state]], which would need
 roughly [[N]] more residents. With three and a half years of growth still to
 come, and with immigration policy changing faster than at any time in
@@ -75,7 +82,7 @@ large immigrant populations, including California, New York, New Jersey and
 Florida, as well as Texas. Any proposal to exclude noncitizens or
 undocumented immigrants from the apportionment base would shift the
 results further. (See my earlier work on [excluding undocumented immigrants
-from apportionment](/publications/excluding-undocumented-apportionment).)
+from apportionment](/publications/excluding-undocumented-apportionment/).)
 
 ## The long view: seventy years of regional shift
 
