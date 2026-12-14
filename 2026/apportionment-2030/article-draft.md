@@ -13,8 +13,8 @@ Release-day checklist
 4. Fill the 2030 row of the regional table from out/numbers.md (or out/regions.csv).
 5. Re-read the "expected" claims (marked ⚠) — delete any the data contradicts.
 
-FIRST PASS: every number below is from Vintage 2025 (July 1, 2025), built by summing
-the Census Bureau's Vintage 2025 county estimates (data-v2025-states.csv). Replace all
+FIRST PASS: every number below is from Vintage 2025 (July 1, 2025), from the Census
+Bureau's NST-EST2025-ALLDATA.csv. Replace all
 of them when Vintage 2026 is out.
 -->
 

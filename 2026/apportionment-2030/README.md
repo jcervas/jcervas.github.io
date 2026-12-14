@@ -14,8 +14,6 @@ Senate-based Electoral College table. It is built from `jcervas/maps`
 `elections/2028/data/senate2028.json` (chamber.all_seats, as of Nov 5, 2026). Alaska and
 Mississippi were still uncalled then; update both when they are certified.
 
-`data-v2025-states.csv`: Vintage 2025 state totals, built by summing the Census Bureau's
-co-est2025-alldata county rows. Census.gov is blocked in the build environment, so the county
-files came from a public mirror in The-Art-of-Data-Journalism/the-art-of-data-journalism.github.io
-(`tutorial-data/census-estimates/`). Spot-check a few states against NST-EST2025 before publishing.
-`out/` contains the Vintage 2025 run.
+`NST-EST2025-ALLDATA.csv`: the Census Bureau's official Vintage 2025 state totals, from
+https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv
+(it matches the earlier county-sum build exactly). `out/` contains the Vintage 2025 run.
