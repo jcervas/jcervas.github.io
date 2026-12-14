@@ -4,8 +4,9 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A head-to-head Electoral College strategy game: split $100 across seven winner-take-all states and try to reach 70 electoral votes.">
     <link rel="stylesheet" type="text/css" href="static/styles/all.css">
-    <script src="https://d3js.org/d3.v5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
     <title>Electoral College Game</title>
 </head>
 
@@ -17,6 +18,7 @@
         </ul>
     </nav>
     <div class="jc-header">
+        <div class="jc-eyebrow">A strategy game</div>
         <h1 class="jc-title">Electoral College Game</h1>
     </div>
     <div class="jc-graphic">
@@ -29,130 +31,189 @@
                 <p>For example, <em>State <span class="jc-state-1"></span></em> has <span class="jc-ev-1"></span> electoral votes. If you allocate $<span class="jc-option-1"></span> and your opponent allocated $<span class="jc-answer-1"></span>, you win all <span class="jc-ev-1"></span> of <em>State <span class="jc-state-1a"></span>'s</em> EC votes. If instead you allocated $<span class="jc-option-2"></span> to <em>State <span class="jc-state-2"></span></em>, your opponent would win <span class="jc-ev-2"></span> EC votes by allocating anything between $<span class="jc-answer-3"></span> and $100.</p>
                 <p>The seven states have electors shown in the second column. There are 139 EC votes in total; <span class="jc-highlight highlighted">70 are needed to win</span>.</p>
                 <p><span class="jc-highlight highlighted">Ties</span> in each state are decided by coin toss. You may allocate nothing to a state or the full $100 to one state.</p>
-                <p>You compete against one other person, randomly selected from our database of <span class="jc-highlight highlighted participant-count">loading…</span>. You win only if you exceed 70 EC votes.</p>
-                <p>When you’re ready, <span class="jc-highlight highlighted">enter your state spending totals below</span>. You can make changes until you submit. After playing once, refresh the page to play again.</p>
-                <div id="jc-input">
-                    <table>
+                <p>You compete against one other person, randomly selected from our database of <span class="jc-highlight highlighted participant-count">loading…</span>. You win if you reach 70 EC votes.</p>
+                <p>When you’re ready, <span class="jc-highlight highlighted">enter your state spending totals below</span>. You can make changes until you submit.</p>
+            </div>
+            <div id="jc-input">
+                <table>
+                    <thead>
                         <tr>
                             <th scope="col">State</th>
                             <th scope="col">EC Votes</th>
                             <th scope="col">Initial Vote Share</th>
                             <th scope="col">Allocation</th>
                         </tr>
+                    </thead>
+                    <tbody>
                         <tr>
                             <th scope="row">A</th>
                             <td>3</td>
                             <td>50%</td>
-                            <td><input id="jc-user-submit-inputA" type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" class="nytint-textinput jc-num" onclick="this.select()" autofocus></td>
+                            <td><span class="jc-dollar">$</span><input id="jc-user-submit-inputA" type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" class="nytint-textinput jc-num" onclick="this.select()" placeholder="0" aria-label="Allocation for State A" autofocus></td>
                         </tr>
                         <tr>
                             <th scope="row">B</th>
                             <td>5</td>
                             <td>50%</td>
-                            <td><input id="jc-user-submit-inputB" type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" class="nytint-textinput jc-num" onclick="this.select()"></td>
+                            <td><span class="jc-dollar">$</span><input id="jc-user-submit-inputB" type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" class="nytint-textinput jc-num" onclick="this.select()" placeholder="0" aria-label="Allocation for State B"></td>
                         </tr>
                         <tr>
                             <th scope="row">C</th>
                             <td>8</td>
                             <td>50%</td>
-                            <td><input id="jc-user-submit-inputC" type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" class="nytint-textinput jc-num" onclick="this.select()"></td>
+                            <td><span class="jc-dollar">$</span><input id="jc-user-submit-inputC" type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" class="nytint-textinput jc-num" onclick="this.select()" placeholder="0" aria-label="Allocation for State C"></td>
                         </tr>
                         <tr>
                             <th scope="row">D</th>
                             <td>13</td>
                             <td>50%</td>
-                            <td><input id="jc-user-submit-inputD" type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" class="nytint-textinput jc-num" onclick="this.select()"></td>
+                            <td><span class="jc-dollar">$</span><input id="jc-user-submit-inputD" type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" class="nytint-textinput jc-num" onclick="this.select()" placeholder="0" aria-label="Allocation for State D"></td>
                         </tr>
                         <tr>
                             <th scope="row">E</th>
                             <td>21</td>
                             <td>50%</td>
-                            <td><input id="jc-user-submit-inputE" type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" class="nytint-textinput jc-num" onclick="this.select()"></td>
+                            <td><span class="jc-dollar">$</span><input id="jc-user-submit-inputE" type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" class="nytint-textinput jc-num" onclick="this.select()" placeholder="0" aria-label="Allocation for State E"></td>
                         </tr>
                         <tr>
                             <th scope="row">F</th>
                             <td>34</td>
                             <td>50%</td>
-                            <td><input id="jc-user-submit-inputF" type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" class="nytint-textinput jc-num" onclick="this.select()"></td>
+                            <td><span class="jc-dollar">$</span><input id="jc-user-submit-inputF" type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" class="nytint-textinput jc-num" onclick="this.select()" placeholder="0" aria-label="Allocation for State F"></td>
                         </tr>
                         <tr>
                             <th scope="row">G</th>
                             <td>55</td>
                             <td>50%</td>
-                            <td><input id="jc-user-submit-inputG" type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" class="nytint-textinput jc-num" onclick="this.select()"></td>
+                            <td><span class="jc-dollar">$</span><input id="jc-user-submit-inputG" type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" class="nytint-textinput jc-num" onclick="this.select()" placeholder="0" aria-label="Allocation for State G"></td>
                         </tr>
+                    </tbody>
+                    <tfoot>
                         <tr>
-                            <th scope="row" colspan="3"></th>
-                            <td>
-                                <div>Amount Remaining: $<span id="jc-total-allocated">100</span></div>
-                            </td>
+                            <th scope="row" colspan="3" class="jc-remaining-label">Amount remaining</th>
+                            <td><span class="jc-remaining">$<span id="jc-total-allocated">100</span></span></td>
                         </tr>
-                    </table>
-                    <button type="button" class="jc-submit">Submit</button>
-                    <div class="jc-input-notice jc-out-of-bounds-warning jc-hidden">Please enter a number between 0 and 100.</div>
-                    <div class="jc-input-notice jc-totalHighWarning-jc-warning jc-hidden">Please adjust your allocation so it doesn't exceed $100.</div>
-                    <div class="jc-input-notice jc-totalLowWarning-jc-warning jc-hidden">You have not allocated all $100!</div>
-                </div>
-                <!-- Modal for post-game -->
-                <div id="postGame" class="modal">
-                    <div class="pg-panel">
-                        <button class="pg-close" aria-label="Close">&times;</button>
-                        <div class="pg-steps">
-                            <div class="pg-step pg-step--loading active" data-step="loading" role="dialog" aria-live="polite">
-                                <h2>Calculating your results…</h2>
-                                <div class="pg-spinner" aria-hidden="true"></div>
-                                <p class="pg-note">Contacting the server and simulating your head-to-head match.</p>
-                            </div>
-                            <div class="pg-step pg-step--result" data-step="result" role="dialog">
-                                <h2 class="pg-result-title">Your Result</h2>
-                                <p id="pg-result-summary" class="pg-summary"></p>
-                                <div id="pg-result-chart" style="height:200px;"></div>
-                                <div id="pg-state-comparison" style="height:260px;"></div>
-                                <div class="pg-score">
-                                    <div><strong>You</strong>: <span id="pg-ec-you">0</span> EC</div>
-                                    <div><strong>Opponent</strong>: <span id="pg-ec-opp">0</span> EC</div>
-                                </div>
-                                <div class="pg-winlist">
-                                    <div>You won: <span id="pg-states-you">—</span></div>
-                                    <div>Opponent won: <span id="pg-states-opp">—</span></div>
-                                </div>
-                                <button class="pg-next">Next: Compare to Everyone</button>
-                            </div>
-                            <div class="pg-step pg-step--tournament" data-step="tournament" role="dialog">
-                                <h2>Tournament Results</h2>
-                                <p class="pg-note">Your allocation plays against all other contestants.</p>
-                                <div id="pg-tournament-chart" style="height:300px;"></div>
-                                <button class="pg-next">Next: Background</button>
-                            </div>
-                            <div class="pg-step pg-step--chart" data-step="chart" role="dialog">
-                                <h2>How your allocation compares to the average</h2>
-                                <p class="pg-note">Bars show the average allocation across all participants. ● marks your allocation.</p>
-                                <div id="pg-chart" class="dataviz" style="height:320px;"></div>
-                                <div class="pg-legend">
-                                    <span class="pg-key pg-key--avg"></span> Average &nbsp;&nbsp;
-                                    <span class="pg-key pg-key--you"></span> Your allocation
-                                </div>
-                                <button class="pg-next">Next: Background</button>
-                            </div>
-                            <div class="pg-step pg-step--strategy" data-step="strategy" role="dialog">
-                                <h2>How to Win the Game</h2>
-                                <p>Notice that not all states are equal: winning larger states with many electoral votes can outweigh smaller states.</p>
-                                <p>Think about the trade-offs: concentrating resources in a few big states versus spreading them to win multiple smaller states.</p>
-                                <button class="pg-next">Next: Background</button>
-                            </div>
-                            <div class="pg-step pg-step--background" data-step="background" role="dialog">
-                                <h2>Picking a Winning Coalition</h2>
-                                <div class="jc-instructions-panel pg-bgtext">
-                                    <!-- TODO: paste your long-form Electoral College background text here -->
-                                </div>
-                                <button class="pg-close-bottom">Close</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    </tfoot>
+                </table>
+                <button type="button" class="jc-submit">Submit</button>
+                <div class="jc-input-notice jc-out-of-bounds-warning jc-hidden">Please enter a number between 0 and 100.</div>
+                <div class="jc-input-notice jc-totalHighWarning-jc-warning jc-hidden">Please adjust your allocation so it doesn't exceed $100.</div>
+                <div class="jc-input-notice jc-totalLowWarning-jc-warning jc-hidden">You have not allocated all $100!</div>
             </div>
         </div>
     </div>
+
+    <!-- Post-game results -->
+    <div id="postGame" class="modal" aria-hidden="true">
+        <div class="pg-panel" role="dialog" aria-modal="true" aria-labelledby="pg-title">
+            <header class="pg-header">
+                <div class="pg-tabs" role="tablist">
+                    <button class="pg-tab" data-step="result" role="tab"><span>1</span> Your result</button>
+                    <button class="pg-tab" data-step="field" role="tab"><span>2</span> Vs. everyone</button>
+                    <button class="pg-tab" data-step="tournament" role="tab"><span>3</span> Tournament</button>
+                    <button class="pg-tab" data-step="strategy" role="tab"><span>4</span> Strategy</button>
+                </div>
+                <button class="pg-close" aria-label="Close results">&times;</button>
+            </header>
+
+            <div class="pg-steps">
+                <section class="pg-step pg-step--loading active" data-step="loading" aria-live="polite">
+                    <div class="pg-loading">
+                        <div class="pg-spinner" aria-hidden="true"></div>
+                        <h2>Counting the votes…</h2>
+                        <p class="pg-note">Drawing your opponent and running the election.</p>
+                    </div>
+                </section>
+
+                <section class="pg-step pg-step--error" data-step="error" aria-live="polite">
+                    <div class="pg-loading">
+                        <h2>Something went wrong</h2>
+                        <p class="pg-note">We couldn’t reach the game server. Your allocation has not been lost; close this window and try submitting again.</p>
+                    </div>
+                </section>
+
+                <section class="pg-step pg-step--result" data-step="result">
+                    <div class="pg-verdict">
+                        <span class="pg-chip" id="pg-chip"></span>
+                        <h2 id="pg-title" class="pg-headline"></h2>
+                        <p id="pg-lede" class="pg-lede"></p>
+                    </div>
+                    <div class="pg-card">
+                        <h3>Electoral votes won</h3>
+                        <div id="pg-race" class="pg-chart"></div>
+                    </div>
+                    <div class="pg-card">
+                        <h3>State by state</h3>
+                        <p class="pg-note">What each of you spent in every state. The bigger spender takes all of that state’s electoral votes.</p>
+                        <div class="pg-legend">
+                            <span><i class="pg-swatch pg-swatch--you"></i>You</span>
+                            <span><i class="pg-swatch pg-swatch--opp"></i>Opponent</span>
+                        </div>
+                        <div id="pg-match" class="pg-chart"></div>
+                    </div>
+                </section>
+
+                <section class="pg-step pg-step--field" data-step="field">
+                    <h2 class="pg-headline pg-headline--sm">How your plan compares to everyone</h2>
+                    <p id="pg-field-lede" class="pg-lede"></p>
+                    <div class="pg-card">
+                        <div class="pg-legend">
+                            <span><i class="pg-swatch pg-swatch--field"></i>Each other player</span>
+                            <span><i class="pg-swatch pg-swatch--avg"></i>Average</span>
+                            <span><i class="pg-swatch pg-swatch--you"></i>You</span>
+                        </div>
+                        <div id="pg-field" class="pg-chart"></div>
+                        <p class="pg-source" id="pg-field-source"></p>
+                    </div>
+                </section>
+
+                <section class="pg-step pg-step--tournament" data-step="tournament">
+                    <h2 class="pg-headline pg-headline--sm">Your plan against the whole field</h2>
+                    <p class="pg-lede">One opponent is luck of the draw. Here your allocation plays every other entry ever submitted, and every entry plays every other one, too. Tied states count as half a coin flip, so the rates are exact.</p>
+                    <div class="pg-tiles" id="pg-tiles"></div>
+                    <div class="pg-card">
+                        <h3>Win rates of every player in the round robin</h3>
+                        <div class="pg-legend">
+                            <span><i class="pg-swatch pg-swatch--bin"></i>Players</span>
+                            <span><i class="pg-swatch pg-swatch--you"></i>Your win rate</span>
+                        </div>
+                        <div id="pg-hist" class="pg-chart"></div>
+                    </div>
+                    <div class="pg-card">
+                        <h3>The strongest plans so far</h3>
+                        <p class="pg-note">Top allocations by round-robin win rate, with yours for comparison.</p>
+                        <div class="pg-table-wrap" id="pg-top"></div>
+                    </div>
+                </section>
+
+                <section class="pg-step pg-step--strategy" data-step="strategy">
+                    <h2 class="pg-headline pg-headline--sm">Picking a winning coalition</h2>
+                    <div class="pg-prose">
+                        <p>This is a version of the <strong>Colonel Blotto game</strong>, first posed by the mathematician Émile Borel in 1921: two players split a fixed budget across several battlefields, and whoever commits more to a battlefield wins it. There is no single best allocation. Any plan can be beaten by a plan built to beat it, so a good plan is one that does well against the plans people actually choose.</p>
+                        <p>The electoral votes here (3, 5, 8, 13, 21, 34, 55) are a Fibonacci sequence: each state is worth the two smaller states before it combined. State G is the largest prize, but on its own it is 15 votes short of 70. Without G, the other six states hold only 84 votes, so you can afford to lose at most 14 of them: you need both F and E, plus 15 more from D, C, B, and A.</p>
+                        <p>That leaves only ten <strong>minimal winning coalitions</strong>, sets of states that reach 70 where losing any one state drops you below it. Every winning outcome contains at least one of them.</p>
+                    </div>
+                    <div class="pg-card">
+                        <h3>The ten minimal winning coalitions</h3>
+                        <p class="pg-note" id="pg-coal-note"></p>
+                        <div class="pg-table-wrap" id="pg-coalitions"></div>
+                    </div>
+                    <div class="pg-prose">
+                        <p><strong>Things to think about.</strong> Spending is wasted in two ways: money in a state you lose, and money beyond what it took to win. Concentrating on a cheap coalition (G plus E) wins big when your opponent spreads thin, but it loses to anyone who outbids you in just one of those two states. Spreading money across many states protects against that, but leaves you weaker everywhere.</p>
+                        <p>Real presidential campaigns face the same arithmetic. Under winner-take-all, a candidate gains nothing from running up the score in a safe state, so money and visits flow to the handful of states that could tip the Electoral College, and most voters never see a campaign at all.</p>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="pg-footer">
+                <button class="pg-back" type="button">Back</button>
+                <span class="pg-progress" aria-hidden="true"></span>
+                <button class="pg-next" type="button">Next</button>
+            </footer>
+        </div>
+    </div>
+    <div class="pg-tip" role="tooltip" aria-hidden="true"></div>
+
     <!-- Supabase client + game logic -->
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
     <script src="static/js/gameone.js"></script>
