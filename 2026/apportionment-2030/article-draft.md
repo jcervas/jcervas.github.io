@@ -10,7 +10,8 @@ Release-day checklist
 1. Download NST-EST2026-alldata.csv (popest "State Population Totals" 2020–2026).
 2. python3 project_2030.py NST-EST2026-alldata.csv
 3. Paste out/numbers.md tables below; replace [[...]] fill-ins.
-4. Re-read the "expected" claims (marked ⚠) — delete any the data contradicts.
+4. Fill the 2030 row of the regional table from out/numbers.md (or out/regions.csv).
+5. Re-read the "expected" claims (marked ⚠) — delete any the data contradicts.
 -->
 
 On [[release date]], the Census Bureau released its Vintage 2026 population
@@ -75,6 +76,64 @@ Florida, as well as Texas. Any proposal to exclude noncitizens or
 undocumented immigrants from the apportionment base would shift the
 results further. (See my earlier work on [excluding undocumented immigrants
 from apportionment](/publications/excluding-undocumented-apportionment).)
+
+## The long view: seventy years of regional shift
+
+The 2030 numbers continue one of the steadiest trends in American politics.
+Since the House was fixed at 435 seats, every reapportionment has been a
+zero-sum transfer between states. Since 1960, the first census with fifty
+states, those transfers have moved in a single direction.
+
+| Census | Northeast | Midwest | South | West | NE + MW |
+|---|---:|---:|---:|---:|---:|
+| 1960 | 108 | 125 | 133 | 69 | 233 |
+| 1970 | 104 | 121 | 134 | 76 | 225 |
+| 1980 | 95 | 113 | 142 | 85 | 208 |
+| 1990 | 88 | 105 | 149 | 93 | 193 |
+| 2000 | 83 | 100 | 154 | 98 | 183 |
+| 2010 | 78 | 94 | 161 | 102 | 172 |
+| 2020 | 76 | 91 | 164 | 104 | 167 |
+| **2030 (proj.)** | **[[ ]]** | **[[ ]]** | **[[ ]]** | **[[ ]]** | **[[ ]]** |
+
+*Seats by Census region. 1960–2020: Census Bureau apportionment series.
+2030: projection from Vintage 2026 estimates (long-run trend).*
+
+Three features of this record frame the 2030 projection.
+
+**It is a ratchet, not a cycle.** Between 1960 and 2020, 75 seats changed
+states, more than one in six seats in the House. Almost every state moved in only one
+direction over those six decades. No single reapportionment looked dramatic:
+the largest moved fewer than 20 seats. Taken together, they reshaped
+the House. In 1960, the Northeast and Midwest held a majority on their own,
+233 of 435 seats. By 2020 they held 167, or 38%. ⚠ The 2030 projection takes them to
+[[N]], [[the lowest share ever / roughly unchanged]].
+
+**The Northeast has never stopped declining.** Its share of the national
+population has fallen at every census since 1910, the only region with
+no reversal. New York alone has lost 15 seats since 1960, from 41 to 26. ⚠
+It is projected to lose [[1–2]] more.
+
+**What's new in the 2030s is the West.** For six decades the West gained
+seats alongside the South, largely because of California. California lost
+its first-ever seat in 2020, and ⚠ is projected to lose [[3–4]] more. That
+turns the West from a growth region into a [[mixed / break-even]] one:
+gains in Arizona, Utah, Idaho [[and Colorado]] are offset by
+California's losses. The South, led by Texas, Florida, North Carolina
+and Georgia, is now the main destination for reapportioned seats. ⚠ Under the
+projection, the South would hold [[N]] seats, [[x]]% of the House, compared with
+133 (31%) in 1960.
+
+This matters for the partisan story below. Earlier shifts moved seats out
+of the Northeast and Midwest and spread them across the South and West, into
+states such as California, Arizona, Nevada and Colorado that became Democratic
+strongholds or battlegrounds. The 2030 shift is more concentrated.
+California's decline means the West no longer offsets the movement toward
+Texas and Florida.
+
+I have mapped every seat that changed states between 1960 and 2020
+[here](https://jonathancervas.com/maps/regional-shifts/), and the projected
+2020–2030 changes
+[here](https://jonathancervas.com/maps/apportionment-2020-2030/).
 
 ## What it means for the Electoral College
 

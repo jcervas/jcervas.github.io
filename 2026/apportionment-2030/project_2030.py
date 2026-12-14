@@ -36,6 +36,20 @@ SEATS_2020 = {  # 2020 Census apportionment (effective 2022-2030)
  "West Virginia":2,"Wisconsin":8,"Wyoming":1}
 assert sum(SEATS_2020.values()) == 435
 
+# Census regions (DC, which has no seat, is in the South)
+NE = "Connecticut Maine Massachusetts New_Hampshire New_Jersey New_York Pennsylvania Rhode_Island Vermont"
+MW = "Illinois Indiana Iowa Kansas Michigan Minnesota Missouri Nebraska North_Dakota Ohio South_Dakota Wisconsin"
+WE = "Alaska Arizona California Colorado Hawaii Idaho Montana Nevada New_Mexico Oregon Utah Washington Wyoming"
+REGION = {s: "South" for s in SEATS_2020}
+for reg, names in (("Northeast", NE), ("Midwest", MW), ("West", WE)):
+    for n in names.split(): REGION[n.replace("_", " ")] = reg
+REGIONS = ["Northeast", "Midwest", "South", "West"]
+# Seats by region at each census, 1960-2020 (Census Bureau apportionment series,
+# via jcervas/democracys-data regional-shift lab)
+REGION_HIST = {1960: (108,125,133,69), 1970: (104,121,134,76), 1980: (95,113,142,85),
+               1990: (88,105,149,93), 2000: (83,100,154,98), 2010: (78,94,161,102),
+               2020: (76,91,164,104)}
+
 # 2024 presidential winner by state (R = Trump, D = Harris).
 # Maine and Nebraska split: ME 3D/1R (ME-2 R); NE 4R/1D (NE-2 D).
 R24 = {"Alabama","Alaska","Arizona","Arkansas","Florida","Georgia","Idaho",
@@ -141,6 +155,20 @@ def main():
         ch = [res[k][0][s]-SEATS_2020[s] for k in scen]
         if any(ch):
             md.append(f"| {s} | {SEATS_2020[s]} | " + " | ".join(f"{c:+d}" if c else "—" for c in ch) + " |")
+    md += ["", "### Seats by Census region, 1960-2030", "",
+           "| Census | " + " | ".join(REGIONS) + " | NE+MW |", "|---|" + "---:|" * 5]
+    for y, v in REGION_HIST.items():
+        md.append(f"| {y} | " + " | ".join(map(str, v)) + f" | {v[0]+v[1]} |")
+    with open("out/regions.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["scenario"] + REGIONS + ["pop_share_" + r for r in REGIONS])
+        for k in scen:
+            rs = [sum(res[k][0][s] for s in base if REGION[s] == r) for r in REGIONS]
+            tot = sum(scen[k].values())
+            ps = [round(100 * sum(scen[k][s] for s in base if REGION[s] == r) / tot, 2) for r in REGIONS]
+            w.writerow([k] + rs + ps)
+            if k in ("current", "long"):
+                lab = f"V{V} (now)" if k == "current" else "2030 proj."
+                md.append(f"| {lab} | " + " | ".join(map(str, rs)) + f" | {rs[0]+rs[1]} |")
     md += ["", "### On the bubble (long-trend scenario)", "",
            "| Seat # | State | Its seat | Margin (people) |", "|---:|---|---:|---:|"]
     for k, s, n, pv, m in margins(proj["long"], res["long"][1]):
