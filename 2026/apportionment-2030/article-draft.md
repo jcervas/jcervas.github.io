@@ -149,6 +149,8 @@ states, those transfers have moved in a single direction.
 *Seats by Census region. 1960–2020: Census Bureau apportionment series.
 2030: projection from Vintage 2026 estimates (long-run trend).*
 
+![House seats by Census region, 1960–2030 (projected)](seats-by-region.svg)
+
 Three features of this record frame the 2030 projection.
 
 **It is a ratchet, not a cycle.** Between 1960 and 2020, 75 seats changed
