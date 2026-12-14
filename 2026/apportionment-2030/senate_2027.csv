@@ -1,0 +1,53 @@
+# Senate delegation by party, 120th Congress (Jan 2027). Independents who caucus with Democrats (Sanders, King) count as D.
+# Pre-2026 delegations from the 119th Congress; 2026 flips from press reports (Nov 2026), NOT certified - verify before publishing.
+state,sen_D,sen_R,note
+Alabama,0,2,
+Alaska,1,1,2026 flip reported - VERIFY
+Arizona,2,0,
+Arkansas,0,2,
+California,2,0,
+Colorado,2,0,
+Connecticut,2,0,
+Delaware,2,0,
+Florida,0,2,
+Georgia,2,0,
+Hawaii,2,0,
+Idaho,0,2,
+Illinois,2,0,
+Indiana,0,2,
+Iowa,1,1,2026 flip reported - VERIFY
+Kansas,1,1,2026 flip reported - VERIFY
+Kentucky,0,2,
+Louisiana,0,2,
+Maine,2,0,2026 flip reported - VERIFY
+Maryland,2,0,
+Massachusetts,2,0,
+Michigan,2,0,
+Minnesota,2,0,
+Mississippi,1,1,2026 flip reported - VERIFY
+Missouri,0,2,
+Montana,0,2,
+Nebraska,0,2,
+Nevada,2,0,
+New Hampshire,2,0,
+New Jersey,2,0,
+New Mexico,2,0,
+New York,2,0,
+North Carolina,1,1,2026 flip reported - VERIFY
+North Dakota,0,2,
+Ohio,1,1,2026 flip reported - VERIFY
+Oklahoma,0,2,
+Oregon,2,0,
+Pennsylvania,1,1,
+Rhode Island,2,0,
+South Carolina,1,1,2026 flip reported - VERIFY
+South Dakota,0,2,
+Tennessee,0,2,
+Texas,1,1,2026 flip reported - VERIFY
+Utah,0,2,
+Vermont,2,0,
+Virginia,2,0,
+Washington,2,0,
+West Virginia,0,2,
+Wisconsin,1,1,
+Wyoming,0,2,

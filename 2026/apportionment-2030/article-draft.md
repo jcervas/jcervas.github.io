@@ -197,6 +197,37 @@ Antonio, the places where the 2026 Democratic margins were built.
 Reapportionment determines how much Texas is worth. Whether those votes are
 Republican is now an open question.
 
+### A thought experiment: the Senate's Electoral College
+
+One more way to read the map is to allocate each state's electoral votes by its
+Senate delegation instead of a presidential result. States with two
+Democratic senators go to the Democrats, states with two Republicans go to
+the Republicans, and the ⚠ [[ten]] states with split delegations (Alaska, Iowa,
+Kansas, Mississippi, North Carolina, Ohio, Pennsylvania, South Carolina,
+Texas and Wisconsin) are divided evenly. The District of Columbia, which has
+no senators, is counted Democratic. Senate delegations are a lagging,
+staggered measure of partisanship: every senator was elected in one of the last three
+cycles, with incumbency built in. That makes them a useful check on
+a single presidential year.
+
+[[TABLE: Electoral College by Senate delegation — from out/numbers.md]]
+
+The results show something the presidential map hides. Even before
+2026, when Republicans held the Senate 53–47, the states with two
+Democratic senators plus D.C. added up to exactly 270 electoral votes. The Senate's
+small-state bias gave Republicans the chamber, but Democratic senators
+represented the larger states. ⚠ After the 2026 elections, with Democrats
+holding [[56]] seats, states with two Democratic senators total [[274]] electoral votes
+under the current apportionment and [[N]] under the 2030 projection. When the split states are
+divided, the total is roughly [[340]] to [[198]].
+
+Texas shows the tension clearly. Under this approach, the state that gains the
+most seats in 2030 contributes ⚠ [[N]] of its electoral votes to each side,
+because the new seats come from population growth that is now electing
+Democrats statewide. Reapportionment moves electoral votes toward the
+Sun Belt, but the 2026 Senate map suggests those votes are no longer
+reliably Republican.
+
 Three points help put this in context:
 
 1. **The coalitions are not fixed.** The states gaining population are not

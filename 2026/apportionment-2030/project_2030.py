@@ -65,6 +65,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OVERSEAS = {r["state"]: int(r["overseas"]) for r in
             csv.DictReader(open(os.path.join(HERE, "apportionment_2020.csv")))}
 
+SENATE = {r["state"]: (int(r["sen_D"]), int(r["sen_R"])) for r in csv.DictReader(
+    l for l in open(os.path.join(HERE, "senate_2027.csv")) if not l.startswith("#"))}
+assert all(sum(v) == 2 for v in SENATE.values()) and len(SENATE) == 50
+
+def senate_ec(ev):
+    """Electoral votes allocated by each state's Senate delegation: both D -> all
+    D, both R -> all R, split -> half each. DC (no senators) counted D."""
+    both_d = sum(v for s, v in ev.items() if SENATE[s] == (2, 0)) + DC_EV
+    both_r = sum(v for s, v in ev.items() if SENATE[s] == (0, 2))
+    split = sum(v for s, v in ev.items() if SENATE[s] == (1, 1))
+    return both_d, both_r, split, both_d + split / 2, both_r + split / 2
+
 def hh(pops, house=435, extra=10):
     """Huntington-Hill priority list; returns seats at `house` and the
     ordered list of (seat#, state, nth seat, priority value) to house+extra."""
@@ -190,6 +202,18 @@ def main():
             r, d = tally(ev); b = bw(ev); tx = ev["Texas"]
             w.writerow([k, r, d, b, tx, d + tx])
             md.append(f"| {k} | {r} | {d} | {b} | {tx} | {d + tx} |")
+    md += ["", "### Electoral College by Senate delegation (2027 Senate)", "",
+           "| Scenario | Both senators D (+DC) | Both R | Split states | D (splits halved) | R (splits halved) |",
+           "|---|---:|---:|---:|---:|---:|"]
+    labs = [("2020 apportionment", {s: SEATS_2020[s] + 2 for s in base})] + \
+           [(k, {s: res[k][0][s] + 2 for s in base}) for k in scen]
+    with open("out/senate_ec.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["scenario","both_D_plus_DC","both_R","split","D_halved","R_halved"])
+        for lab, ev in labs:
+            v = senate_ec(ev); w.writerow([lab, *v])
+            md.append(f"| {lab} | " + " | ".join(f"{x:g}" for x in v) + " |")
+    md.append("")
+    md.append("Split delegations: " + ", ".join(s for s in sorted(SENATE) if SENATE[s] == (1, 1)))
     open("out/numbers.md", "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 
