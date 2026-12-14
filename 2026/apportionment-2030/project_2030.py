@@ -179,16 +179,17 @@ def main():
         for k, s, n, pv in res["long"][1]: w.writerow([k, s, n, round(pv)])
 
     md += ["", "### Electoral College", "",
-           "| Scenario | Trump 2024 states | Harris 2024 states | Blue wall (Harris + MI/PA/WI + NE-2) |",
-           "|---|---:|---:|---:|"]
+           "| Scenario | Trump 2024 states | Harris 2024 states | Blue wall (Harris + MI/PA/WI + NE-2) | Texas EV | Harris states + Texas |",
+           "|---|---:|---:|---:|---:|---:|"]
     _, tally, bw = electoral(SEATS_2020)
-    md.append(f"| 2024 actual (2020 apportionment) | {tally({s:SEATS_2020[s]+2 for s in base})[0]} | {tally({s:SEATS_2020[s]+2 for s in base})[1]} | {bw({s:SEATS_2020[s]+2 for s in base})} |")
+    md.append(f"| 2024 actual (2020 apportionment) | {tally({s:SEATS_2020[s]+2 for s in base})[0]} | {tally({s:SEATS_2020[s]+2 for s in base})[1]} | {bw({s:SEATS_2020[s]+2 for s in base})} | 40 | {tally({s:SEATS_2020[s]+2 for s in base})[1]+40} |")
     with open("out/electoral.csv", "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["scenario","trump2024_states","harris2024_states","blue_wall"])
+        w = csv.writer(f); w.writerow(["scenario","trump2024_states","harris2024_states","blue_wall","texas_ev","harris_plus_texas"])
         for k in scen:
             ev = {s: res[k][0][s]+2 for s in base}
-            r, d = tally(ev); b = bw(ev); w.writerow([k, r, d, b])
-            md.append(f"| {k} | {r} | {d} | {b} |")
+            r, d = tally(ev); b = bw(ev); tx = ev["Texas"]
+            w.writerow([k, r, d, b, tx, d + tx])
+            md.append(f"| {k} | {r} | {d} | {b} | {tx} | {d + tx} |")
     open("out/numbers.md", "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 

@@ -166,11 +166,42 @@ Democratic path to 270 in 2032 would require winning at least one Sun Belt
 state, such as Arizona, Georgia, Nevada or North Carolina, in addition to
 the Rust Belt. (Nevada would add 6 votes; the others gain seats themselves.)
 
+### Texas: the biggest winner, and now a battleground?
+
+The fixed-2024-map exercise assumes the states gaining seats stay
+Republican. The November 2026 midterms challenge that assumption most directly
+in the state that matters most. ⚠ [verify against certified results] Democrats won both
+top races in Texas: James Talarico defeated Ken Paxton for the U.S. Senate
+by about 12 points, the first Democratic Senate win in Texas since 1988, and
+Gina Hinojosa defeated Gov. Greg Abbott by about 7 points, the first
+Democratic governor since Ann Richards. Democrats also won the Texas House,
+as part of a national wave that gave them both chambers of Congress.
+
+Texas is the single largest beneficiary of reapportionment. It has 40 electoral
+votes now and is ⚠ projected to have [[N]] after 2030. If Texas is genuinely
+competitive, the partisan meaning of the Sun Belt shift changes. Under
+the projection, the 2024 Harris states plus Texas total [[N]] electoral
+votes, [[enough / N short of]] 270 without Michigan, Pennsylvania or
+Wisconsin. The same migration that weakens the blue wall would give
+Democrats a new path to 270 that runs through Texas.
+
+Caution is warranted. A midterm wave against the incumbent president's party is not a
+presidential baseline. Paxton was an unusually weak nominee, and
+Democrats have come close in Texas before without winning: Beto O'Rourke lost
+the 2018 Senate race by 2.6 points, and Trump carried the state by 5.6 in 2020 and
+by nearly 14 in 2024. Turnout and the electorate are different in
+presidential years. Still, the lesson for apportionment is clear:
+**seats follow people, and people do not carry fixed partisanship with them.**
+Texas's growth is concentrated in Houston, Dallas–Fort Worth, Austin and San
+Antonio, the places where the 2026 Democratic margins were built.
+Reapportionment determines how much Texas is worth. Whether those votes are
+Republican is now an open question.
+
 Three points help put this in context:
 
 1. **The coalitions are not fixed.** The states gaining population are not
    uniformly Republican. Arizona, Georgia and North Carolina are
-   competitive, and Texas's growth comes mostly from its metropolitan areas.
+   competitive, and, after 2026, perhaps Texas as well.
    Migration changes the composition of the electorate in gaining states as
    well as their size. Holding the 2024 map fixed measures where the seats
    go, not how the next election will turn out.
@@ -185,7 +216,8 @@ Three points help put this in context:
    California, New York and Illinois will be absorbed by maps drawn by
    commissions or Democratic legislatures. The mid-decade redistricting
    wars of 2025–26 suggest that every party will treat each new seat as
-   an opportunity.
+   an opportunity. A Democratic Texas House and governor would also
+   change who draws the state's new districts in 2031.
 
 ## Bottom line
 
