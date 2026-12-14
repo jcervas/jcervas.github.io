@@ -1,5 +1,5 @@
 ---
-title: "Halfway to 2030: The Census Bureau's Latest Estimates and the Next Apportionment"
+title: "The 2030 Apportionment Comes into Focus"
 author: Jonathan Cervas
 date: 2026-12-XX   # set on release day
 status: DRAFT — numbers filled from Vintage 2025 (first pass). Rerun on Vintage 2026 and update every figure.
@@ -19,8 +19,8 @@ of them when Vintage 2026 is out.
 -->
 
 On [[release date]], the Census Bureau released its Vintage 2026 population
-estimates, the sixth annual update since the 2020 Census. They are the last
-estimates before the midpoint of the decade, and they give us a reasonably
+estimates, the sixth annual update since the 2020 Census. With the next
+census a little over three years away, the trends are now established enough to give a reasonably
 clear picture of what the 2030 apportionment of the House of
 Representatives, and so the Electoral College for the 2032, 2036 and 2040
 presidential elections, is likely to look like.
