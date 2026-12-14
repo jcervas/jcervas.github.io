@@ -5,5 +5,6 @@
 3. Fill `article-draft.md` from `out/numbers.md`.
 
 Checked: the Electoral College tally of the 2020 seats reproduces 2024 (312–226; blue wall = 270).
-Huntington–Hill was checked on synthetic data. Validate it on real data by confirming that
-2020 apportionment populations reproduce the 2020 seats.
+Populations include each state's 2020 Census overseas federal count (`apportionment_2020.csv`,
+copied from jcervas/democracys-data), held constant. Each run asserts that the official 2020
+apportionment populations reproduce the 2020 seats under Huntington–Hill.

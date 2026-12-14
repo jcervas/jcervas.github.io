@@ -62,10 +62,12 @@ recent memory, the states in this range should be considered toss-ups.
 
 [[TABLE: On the bubble — from out/numbers.md]]
 
-Two caveats apply. First, these are resident populations. The official
-apportionment count also includes overseas federal employees and their
-dependents (about 350,000 people in 2020), which can decide a seat on the
-margin. Second, the estimates rely heavily on net international migration,
+Two caveats apply. First, the annual estimates count residents only, but
+the official apportionment count also includes overseas federal employees
+and their dependents (348,698 people in the 50 states in 2020). I add each
+state's 2020 overseas count to every year's estimate and hold it constant.
+That number will change by 2030, and at the margin it can decide a seat.
+Second, the estimates rely heavily on net international migration,
 which has swung sharply since 2022 and is the component most likely to be
 revised. A sustained drop in immigration slows growth most in states with
 large immigrant populations, including California, New York, New Jersey and
