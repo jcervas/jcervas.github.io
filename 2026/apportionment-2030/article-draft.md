@@ -147,7 +147,7 @@ states, those transfers have moved in a single direction.
 | **2030 (proj.)** | **72** | **88** | **173** | **102** | **160** |
 
 *Seats by Census region. 1960–2020: Census Bureau apportionment series.
-2030: projection from Vintage 2026 estimates (long-run trend).*
+2030: projection from Vintage 2025 estimates (long-run trend).*
 
 ![House seats by Census region, 1960–2030 (projected)](seats-by-region.svg)
 
