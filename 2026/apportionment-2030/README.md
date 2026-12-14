@@ -22,7 +22,7 @@ Figures and reading page: `python3 make_figures.py` (after `project_2030.py`; ne
 regenerates `seats-by-region.svg`, `seat-change-map.svg` (outlines in `state-outlines.json`, from
 jcervas/maps) and `out/draft.html`, the page published to claude.ai as "2030 apportionment draft".
 
-Interactive map: `seat-map.js` (d3 + geoAlbersUsa, after the redrawn-districts-2026 map's patterns) reads
-`states.topojson` (from jcervas/maps elections/2028) and `seat-map.json` (written by make_figures.py).
-Embed with `<div class="sm" data-geo="states.topojson" data-seats="seat-map.json"></div>` plus d3 7 and
-topojson 3. The reading page is published with index.html = out/draft.html and those three files beside it.
+Maps: `node make_map.js` (run by make_figures.py; `npm i` once here for d3-geo, topojson-client and
+topojson-simplify) draws `seat-change-map.svg` (whole country) and `seat-change-map-split.svg` (east over
+west, the split used by jcervas/maps redrawn-districts-2026 on phones) with geoAlbersUsa over
+`states.topojson` (from jcervas/maps elections/2028). The article shows the split version at 620px and below.

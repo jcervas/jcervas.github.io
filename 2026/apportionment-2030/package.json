@@ -1,0 +1,10 @@
+{
+  "name": "apportionment-2030-figures",
+  "private": true,
+  "description": "Static seat-change maps (make_map.js)",
+  "dependencies": {
+    "d3-geo": "3.1.1",
+    "topojson-client": "3.1.0",
+    "topojson-simplify": "3.0.3"
+  }
+}
