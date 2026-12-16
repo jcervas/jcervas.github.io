@@ -1,6 +1,6 @@
 #### Prof. Jonathan Cervas
 
-#### DRAFT Updated: November 25, 2026
+#### DRAFT Updated: December 16, 2026
 
 > Professor **Jonathan Cervas**  
 > Office: Posner Hall 374  
@@ -125,8 +125,8 @@ bites.](readme_files/figure-gfm/attendance-curve-1.png)
   carry the op-ed topic exchange.
 - **Student Led Topics** (9%). In a team of four or five you pick a
   topic, assign the readings, set the questions, and run one
-  eighty-minute session — plus a short reflection within three days of
-  your own.
+  eighty-minute session (8%) — plus a short reflection within three days
+  of your own (1%).
 - **Surveys** (2%). Three short surveys: August 26, October 7, and the
   final week. For the last, either my end-of-course evaluation or the
   university’s counts. Graded for completion; screenshot the
