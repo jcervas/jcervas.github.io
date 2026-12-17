@@ -1,7 +1,7 @@
 # 2030 apportionment projection (Vintage 2026)
 
 1. Download `NST-EST2026-alldata.csv` from census.gov popest state totals.
-2. `python3 project_2030.py NST-EST2026-alldata.csv`
+2. `Rscript project_2030.R NST-EST2026-ALLDATA.csv NST-EST2025-ALLDATA.csv` (base R; the second file is the prior vintage, for the comparison paragraph)
 3. Fill `article-draft.md` from `out/numbers.md`.
 
 Checked: the Electoral College tally of the 2020 seats reproduces 2024 (312–226; blue wall = 270).
@@ -18,7 +18,7 @@ Mississippi were still uncalled then; update both when they are certified.
 https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv
 (it matches the earlier county-sum build exactly). `out/` contains the Vintage 2025 run.
 
-Figures and reading page: `python3 make_figures.py` (after `project_2030.py`; needs `pip install markdown`)
+Figures and reading page: `python3 make_figures.py` (after `project_2030.R`; needs `pip install markdown`)
 regenerates `seats-by-region.svg`, the cartogram and `out/draft.html`, the page published to claude.ai
 as "2030 apportionment draft". (An earlier geographic seat-change map, make_map.js, was dropped in
 favor of the cartogram; it is in the git history.)

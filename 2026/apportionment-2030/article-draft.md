@@ -8,13 +8,18 @@ status: DRAFT — numbers filled from Vintage 2025 (first pass). Rerun on Vintag
 <!--
 Release-day checklist
 1. Download NST-EST2026-alldata.csv (popest "State Population Totals" 2020–2026).
-2. python3 project_2030.py NST-EST2026-alldata.csv
+2. Rscript project_2030.R NST-EST2026-ALLDATA.csv NST-EST2025-ALLDATA.csv
 3. Replace the Vintage 2025 tables and figures with out/numbers.md. The article
    reports one projection, the weighted linear trend (paste numbers.md's
    "Article seat table" as the seat table; "wls" rows elsewhere); the equal-weight and
    average-change results go only in the footnote on method, which must say
    where they differ. With Vintage 2026 the footnote's "seven observations"
    become eight, weighted 1-8 ("July 2026 counts eight times as much").
+3b. Rewrite the "How much has a year of data changed the picture?" paragraph
+   (after the seat-change text) from numbers.md's "Change from the Vintage 2025
+   projection" section: run the projection with the Vintage 2025 file as the
+   prior vintage. Say which projected seats differ and whether revisions to
+   earlier years or the new year of data drive it.
 4. Fill the 2030 row of the regional table from out/numbers.md (or out/regions.csv).
 5. Re-read the "expected" claims (marked ⚠) — delete any the data contradicts.
 
@@ -108,13 +113,16 @@ its first-ever seat in 2020. Illinois, Michigan, Minnesota, New York,
 Oregon, Pennsylvania, Rhode Island and Wisconsin each lose one. Rhode Island
 would be left with a single seat.
 
-These results are close to the projection on my [2020–2030 apportionment
-map](https://jonathancervas.com/maps/apportionment-2020-2030/), which fits a
-linear trend to resident population and moves 13 seats. That version also gives
-Tennessee a seat and takes a second seat from Illinois. An unweighted
-regression here, with each state's overseas count added, gives that result
-too. Weighting the recent years more heavily, Tennessee falls about 32,000 people short and
-Illinois keeps its 16th seat by about 30,000.
+How much has a year of data changed the picture? Running the same projection on
+last year's estimates (Vintage 2024) moves four seats differently. Florida's
+projected gain falls from four seats to three, and New York's projected loss
+from two seats to one. Illinois now keeps the 16th seat that projection took
+from it, and Michigan now loses the 13th seat it kept. Most of the difference
+comes from revisions rather than from the new year of data. The Census Bureau
+now puts Florida's July 2024 population about 106,000 lower than it did a year
+ago, and New York's about 134,000 higher, and neither state grew much in the
+year to July 2025. Together, these lower Florida's projected 2030 population
+by about 580,000 and raise New York's by about 520,000.
 
 ### Seats on the bubble
 
@@ -352,5 +360,5 @@ estimates point to 12 seats changing hands, a net 9-electoral-vote
 shift toward states Trump won in 2024, and a blue wall that is no longer
 enough on its own.
 
-*Data and code: [project_2030.py](project_2030.py). Projections are
-extrapolations, not forecasts. Comments and corrections are welcome.*
+*Projections are extrapolations, not forecasts. Comments and corrections are
+welcome.*

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate the figures and the reading page from the latest projection run.
 
-Run after project_2030.py:
+Run after project_2030.R:
     python3 make_figures.py
 Writes seats-by-region.svg, seat-cartogram.svg and out/draft.html (the article
 with figures inlined, for the claude.ai reading page). Needs `pip install markdown`.
@@ -10,15 +10,14 @@ import csv, html, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(HERE, *a)
-import project_2030 as pj
 
 num = open(P("out", "numbers.md")).read()
 V = re.search(r"from Vintage (\d{4})", num).group(1)
 
 # ---------- chart: seats by region ----------
 reg = {r["scenario"]: r for r in csv.DictReader(open(P("out", "regions.csv")))}["wls"]
-D = {k: list(pj.REGION_HIST[y][i] for y in sorted(pj.REGION_HIST)) + [int(reg[k])]
-     for i, k in enumerate(pj.REGIONS)}
+hist = list(csv.DictReader(open(P("out", "region_history.csv"))))
+D = {k: [int(h[k]) for h in hist] + [int(reg[k])] for k in ("Northeast", "Midwest", "South", "West")}
 C = {"South": "#c2410c", "West": "#0f766e", "Midwest": "#7c3aed", "Northeast": "#475569"}
 Y = list(range(1960, 2040, 10))
 W, H, l, r, t, b = 680, 340, 40, 96, 16, 30
