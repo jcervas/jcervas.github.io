@@ -42,6 +42,9 @@ self.onmessage({ data: { type: "solve", id: 1, params: {
 if (!result) throw new Error("solver returned nothing");
 
 // --- render ---
+const EAST = ["AL","AR","CT","DE","FL","GA","IA","IL","IN","KY","LA","MA","MD","ME","MI","MN","MO","MS",
+  "NC","NH","NJ","NY","OH","PA","RI","SC","TN","VA","VT","WI","WV"];
+const WEST = ["AK","AZ","CA","CO","HI","ID","KS","MT","ND","NE","NM","NV","OK","OR","SD","TX","UT","WA","WY"];
 const BASE = "#ecebe8", GAIN = "#1f8a70", LOSS = "#d9691e", GAIN_T = "#cfe8e0", LOSS_T = "#fbe0cc";
 const f1 = (n) => Math.round(n * 10) / 10;
 const ring = (r, q = f1) => "M" + r.map((p) => q(p[0]) + "," + q(p[1])).join("L") + "Z";
@@ -72,41 +75,82 @@ const W = payload.design.width, H = payload.design.height;
 const dw = payload.design.w, dh = payload.design.h;
 const byState = Object.fromEntries(payload.states.map((s) => [s.st, s]));
 const cellsBy = Object.fromEntries(result.cells.states.map((c) => [c.st, c]));
-const top = 40;
-let defs = "", body = "", edges = "", labs = "";
-for (const b of result.bodies) {
-  const s = byState[b.st], d = geomPath(s.outline), c = chg[b.st] || 0;
-  const tr = `translate(${b.tx.toFixed(2)},${(b.ty + top).toFixed(2)}) scale(${b.scale.toFixed(5)})`;
-  defs += `<path id="o-${b.st}" d="${d}"/><clipPath id="k-${b.st}"><use href="#o-${b.st}"/></clipPath>`;
-  const sw = (0.7 / b.scale).toFixed(3), hw = (1.6 / b.scale).toFixed(3);
-  const all = cellsBy[b.st].cells, hot = pick(all, Math.abs(c), s.centroid);
-  const cells = all.map((x, i) => (x && x.length > 2
-    ? `<path d="${ring(x, Math.round)}"${hot.has(i) ? ` fill="${c > 0 ? GAIN : LOSS}"` : ""}/>` : "")).join("");
-  body += `<g transform="${tr}"><g clip-path="url(#k-${b.st})" fill="${c > 0 ? GAIN_T : c < 0 ? LOSS_T : BASE}" stroke="#ffffff" stroke-width="${sw}">${cells}</g>` +
-    `<use href="#o-${b.st}" fill="none" stroke="#ffffff" stroke-width="${hw}" stroke-linejoin="round"/></g>`;
-  // changed states get an outline in their colour, drawn above everything
-  if (c) edges += `<use href="#o-${b.st}" transform="${tr}" fill="none" stroke="${c > 0 ? GAIN : LOSS}" ` +
-    `stroke-width="${(1.8 / b.scale).toFixed(3)}" stroke-linejoin="round"/>`;
-  let x, y;
-  if (c) { // changed states: label on the state, at its own centre
-    x = s.centroid[0] * b.scale + b.tx; y = s.centroid[1] * b.scale + b.ty;
-  } else if (s.label && result.place.mode !== "free") {
-    x = (s.label[0] / dw) * W + (b.tx - b.seedTx); y = (s.label[1] / dh) * H + (b.ty - b.seedTy);
-  } else { x = s.centroid[0] * b.scale + b.tx; y = s.centroid[1] * b.scale + b.ty; }
-  const lab = c ? `${b.st} ${c > 0 ? "+" : "−"}${Math.abs(c)}` : b.st;
-  const fs_ = c ? 12 : 10;
-  labs += `<text x="${f1(x)}" y="${f1(y + top + fs_ * 0.35)}" text-anchor="middle" font-size="${fs_}" font-weight="${c ? 700 : 500}" ` +
-    `fill="${c > 0 ? "#0b5a4c" : c < 0 ? "#9a3d0a" : "#3d4046"}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${lab}</text>`;
+const FADE = 0.38; // unchanged states fade toward the page background
+
+// Draw the states in `keep` (all when null). `k` scales label text, for the
+// phone panels, which are shrunk to fit 390px. `pre` keeps ids unique when two
+// drawings share a page. Returns the markup and its bounding box.
+function draw(keep, k = 1, pre = "") {
+  let defs = "", body = "", edges = "", labs = "";
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const b of result.bodies) {
+    if (keep && !keep.includes(b.st)) continue;
+    const s = byState[b.st], d = geomPath(s.outline), c = chg[b.st] || 0;
+    const bb = s.bbox;
+    x0 = Math.min(x0, bb[0] * b.scale + b.tx); x1 = Math.max(x1, bb[2] * b.scale + b.tx);
+    y0 = Math.min(y0, bb[1] * b.scale + b.ty); y1 = Math.max(y1, bb[3] * b.scale + b.ty);
+    const tr = `translate(${b.tx.toFixed(2)},${b.ty.toFixed(2)}) scale(${b.scale.toFixed(5)})`;
+    const id = pre + b.st;
+    defs += `<path id="o-${id}" d="${d}"/><clipPath id="k-${id}"><use href="#o-${id}"/></clipPath>`;
+    const sw = (0.7 / b.scale / k).toFixed(3), hw = (1.6 / b.scale / k).toFixed(3);
+    const all = cellsBy[b.st].cells, hot = pick(all, Math.abs(c), s.centroid);
+    const cells = all.map((x, i) => (x && x.length > 2
+      ? `<path d="${ring(x, Math.round)}"${hot.has(i) ? ` fill="${c > 0 ? GAIN : LOSS}"` : ""}/>` : "")).join("");
+    body += `<g transform="${tr}"${c ? "" : ` opacity="${FADE}"`}><g clip-path="url(#k-${id})" fill="${c > 0 ? GAIN_T : c < 0 ? LOSS_T : BASE}" stroke="#ffffff" stroke-width="${sw}">${cells}</g>` +
+      `<use href="#o-${id}" fill="none" stroke="#ffffff" stroke-width="${hw}" stroke-linejoin="round"/></g>`;
+    if (c) edges += `<use href="#o-${id}" transform="${tr}" fill="none" stroke="${c > 0 ? GAIN : LOSS}" ` +
+      `stroke-width="${(1.8 / b.scale / k).toFixed(3)}" stroke-linejoin="round"/>`;
+    let x, y;
+    if (c) { x = s.centroid[0] * b.scale + b.tx; y = s.centroid[1] * b.scale + b.ty; }
+    else if (s.label && result.place.mode !== "free") {
+      x = (s.label[0] / dw) * W + (b.tx - b.seedTx); y = (s.label[1] / dh) * H + (b.ty - b.seedTy);
+    } else { x = s.centroid[0] * b.scale + b.tx; y = s.centroid[1] * b.scale + b.ty; }
+    const lab = c ? `${b.st} ${c > 0 ? "+" : "−"}${Math.abs(c)}` : b.st;
+    const fs_ = (c ? 12 : 10) / k;
+    labs += `<text x="${f1(x)}" y="${f1(y + fs_ * 0.35)}" text-anchor="middle" font-size="${f1(fs_)}" font-weight="${c ? 700 : 500}" ` +
+      `fill="${c > 0 ? "#0b5a4c" : c < 0 ? "#9a3d0a" : "#3d4046"}"${c ? "" : ` opacity="${FADE + 0.2}"`} stroke="#ffffff" stroke-width="${f1(3 / k)}" paint-order="stroke" stroke-linejoin="round">${lab}</text>`;
+  }
+  return { defs, g: body + edges + labs, box: [x0 - 4, y0 - 4, x1 + 4, y1 + 4] };
 }
-// legend
-let leg = `<text x="0" y="14" font-size="12" font-weight="600" fill="#595959" letter-spacing="0.06em">ONE CELL PER SEAT · SEATS THAT MOVE, 2020 TO 2030</text>`;
-[[GAIN, "Seat gained"], [GAIN_T, "Kept, gaining state"], [LOSS, "Seat lost"], [LOSS_T, "Kept, losing state"], [BASE, "No change"]].forEach(([col, t], i) => {
-  leg += `<rect x="${i * 150}" y="24" width="16" height="12" fill="${col}"/>` +
-    `<text x="${i * 150 + 22}" y="34" font-size="12" fill="#3d4046">${t}</text>`;
-});
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f1(W)} ${f1(H + top)}" width="${f1(W)}" height="${f1(H + top)}" style="width:100%;height:auto" ` +
-  `font-family="Inter, 'Libre Franklin', system-ui, sans-serif" role="img" aria-label="Cartogram of the projected 2030 House apportionment, one cell per seat, with the seats gained and lost since 2020 shaded">` +
-  `<defs>${defs}</defs><g transform="translate(8,0)">${leg}</g>${body}${edges}${labs}</svg>`;
-fs.writeFileSync(path.join(__dirname, "seat-cartogram.svg"), svg);
-console.log(`seat-cartogram.svg: ${(svg.length / 1024).toFixed(0)} KB, placement ${result.place.mode}, ` +
-  `${Object.values(cellsWanted).reduce((a, b) => a + b, 0)} cells`);
+
+const KEYS = [[GAIN, "Seat gained"], [GAIN_T, "Kept, gaining state"], [LOSS, "Seat lost"], [LOSS_T, "Kept, losing state"]];
+const TITLE = "ONE CELL PER SEAT · SEATS THAT MOVE, 2020 TO 2030";
+const ARIA = "Cartogram of the projected 2030 House apportionment, one cell per seat, with the seats gained and lost since 2020 shaded";
+const open_ = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f1(w)} ${f1(h)}" width="${f1(w)}" height="${f1(h)}" style="width:100%;height:auto" ` +
+  `font-family="Inter, 'Libre Franklin', system-ui, sans-serif" role="img" aria-label="${ARIA}">`;
+const out = (f, svg) => { fs.writeFileSync(path.join(__dirname, f), svg); console.log(`${f}: ${(svg.length / 1024).toFixed(0)} KB`); };
+
+// --- whole country ---
+{
+  const top = 40, d = draw(null);
+  let leg = `<text x="0" y="14" font-size="12" font-weight="600" fill="#595959" letter-spacing="0.06em">${TITLE}</text>`;
+  KEYS.forEach(([col, t], i) => {
+    leg += `<rect x="${i * 150}" y="24" width="16" height="12" fill="${col}"/><text x="${i * 150 + 22}" y="34" font-size="12" fill="#3d4046">${t}</text>`;
+  });
+  out("seat-cartogram.svg", open_(W, H + top) + `<defs>${d.defs}</defs><g transform="translate(8,0)">${leg}</g>` +
+    `<g transform="translate(0,${top})">${d.g}</g></svg>`);
+}
+
+// --- phones: east over west, each panel scaled to the full 390px width ---
+{
+  const PW = 390, pad = 6;
+  const panels = [["EAST", EAST], ["WEST", WEST]].map(([name, sts]) => {
+    const box = draw(sts).box, k = (PW - 2 * pad) / (box[2] - box[0]);
+    return { name, k, d: draw(sts, k, name[0]), box };
+  });
+  let y = 0, inner = "", defs = "";
+  inner += `<text x="${pad}" y="14" font-size="10.5" font-weight="600" fill="#595959" letter-spacing="0.06em">${TITLE}</text>`;
+  KEYS.forEach(([col, t], i) => {
+    const x = pad + (i % 2) * 190, yy = 24 + Math.floor(i / 2) * 18;
+    inner += `<rect x="${x}" y="${yy}" width="13" height="10" fill="${col}"/><text x="${x + 18}" y="${yy + 9}" font-size="11.5" fill="#3d4046">${t}</text>`;
+  });
+  y = 70;
+  for (const p of panels) {
+    inner += `<text x="${pad}" y="${y + 12}" font-size="11" font-weight="700" fill="#595959" letter-spacing="0.08em">${p.name}</text>`;
+    y += 20;
+    defs += p.d.defs;
+    inner += `<g transform="translate(${pad},${f1(y)}) scale(${p.k.toFixed(5)}) translate(${f1(-p.box[0])},${f1(-p.box[1])})">${p.d.g}</g>`;
+    y += (p.box[3] - p.box[1]) * p.k + 14;
+  }
+  out("seat-cartogram-split.svg", open_(PW, y) + `<defs>${defs}</defs>${inner}</svg>`);
+}

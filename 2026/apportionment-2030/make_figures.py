@@ -49,6 +49,7 @@ ch = {r["state"]: int(r["chg_long"]) for r in csv.DictReader(open(P("out", "seat
 smap = open(P("seat-change-map.svg")).read()
 ssplit = open(P("seat-change-map-split.svg")).read()
 carto = open(P("seat-cartogram.svg")).read()
+csplit = open(P("seat-cartogram-split.svg")).read()
 
 xmlns = lambda v: v.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
 open(P("seats-by-region.svg"), "w").write(xmlns(chart).replace("currentColor", "#1b1d21"))
@@ -56,7 +57,7 @@ moved = sum(v for v in ch.values() if v > 0)
 caps = {
  "seats-by-region.svg": (chart, f"House seats by Census region, 1960–2020, with the 2030 projection (dashed) from Vintage {V} estimates, long-run trend."),
  "seat-change-map.svg": ('<div class="mw">' + smap + '</div><div class="mn">' + ssplit + '</div>', f"Projected change in House seats, 2020 to 2030, from Vintage {V} estimates (long-run trend, including 2020 overseas counts). Teal states gain seats, orange states lose them. {moved} seats change states."),
- "seat-cartogram.svg": (carto, f"The same projection as an equal-area cartogram: each cell is one seat, and each state is drawn in proportion to its seats. Dark teal cells are seats gained and dark orange cells seats lost; the rest of each changed state is tinted in the same color (a losing state is drawn with its 2020 seats); which cells are shaded is arbitrary. Solved with the Cartogram Studio. Vintage {V} estimates, long-run trend."),
+ "seat-cartogram.svg": ('<div class="mw">' + carto + '</div><div class="mn">' + csplit + '</div>', f"The same projection as an equal-area cartogram: each cell is one seat, and each state is drawn in proportion to its seats. Dark teal cells are seats gained and dark orange cells seats lost; the rest of each changed state is tinted in the same color, and states with no change are faded (a losing state is drawn with its 2020 seats); which cells are shaded is arbitrary. Solved with the Cartogram Studio. Vintage {V} estimates, long-run trend."),
 }
 
 # ---------- reading page ----------
