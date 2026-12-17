@@ -165,8 +165,12 @@ revised. A sustained drop in immigration slows growth most in states with
 large immigrant populations, including California, New York, New Jersey and
 Florida, as well as Texas. Any proposal to exclude noncitizens or
 undocumented immigrants from the apportionment base would shift the
-results further. (See my earlier work on [excluding undocumented immigrants
-from apportionment](/publications/excluding-undocumented-apportionment/).)
+results further. The Census Bureau has proposed counting only citizens and
+green-card holders, which I estimate would move three seats among six
+states, with Texas among those that lose. (See [my analysis of that
+proposal](https://jonathancervas.com/maps/citizen-apportionment/) and my
+earlier work on [excluding undocumented immigrants from
+apportionment](/publications/excluding-undocumented-apportionment/).)
 
 ## The long view: seventy years of regional shift
 
