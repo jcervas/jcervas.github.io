@@ -127,7 +127,7 @@ by about 580,000 and raise New York's by about 520,000.
 
 Rounding rules matter. Because seats come in whole numbers, the last few
 seats are often decided by small margins. In 2020, New York missed keeping
-a seat by 89 people. That margin was small enough that, as Bernard Grofman
+a seat by 89 people. That margin was small enough that, as Bernie Grofman
 and I showed, New York would have kept the seat if not for its
 disproportionate share of COVID-19 deaths before Census Day, which made it
 the only state whose seat count the pandemic changed.^[Jonathan R. Cervas
