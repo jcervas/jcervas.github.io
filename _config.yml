@@ -67,3 +67,4 @@ exclude:
   - cv_build.sh
   - cmu-media.csv
   - "*.sh"
+  - 2026/apportionment-2030   # working files and the unpublished draft; the article lives at /apportionment-2030/

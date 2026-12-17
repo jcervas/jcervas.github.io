@@ -30,6 +30,16 @@ and California toward the South and Mountain West is continuing, and if
 anything it is accelerating. Twelve seats are on track to change states, and
 ten of the twelve losses come from states Kamala Harris carried in 2024.
 
+The cartogram below draws each state in proportion to its seats rather than
+its land area, so every seat gets the same space. Each cell is one seat, and
+the shaded cells are the seats that move: Texas adds four, Florida three, and
+California gives up four of its 52.
+
+<picture>
+  <source media="(max-width: 1024px)" srcset="seat-cartogram-split.svg">
+  <img src="seat-cartogram.svg" alt="Cartogram of the projected 2030 House, one cell per seat, with the seats gained and lost shaded" style="width:100%;height:auto">
+</picture>
+
 ## The numbers
 
 The 50 states had an estimated 341.1 million residents on July 1, 2025, up
@@ -66,16 +76,6 @@ method the Census Bureau uses to divide the 435 seats.
 | Wisconsin | 8 | — | -1 | -1 | -1 |
 | New York | 26 | -1 | -2 | -1 | -2 |
 | California | 52 | -2 | -4 | -4 | -4 |
-
-The cartogram below draws each state in proportion to its seats rather than
-its land area, so every seat gets the same space. Each cell is one seat, and
-the shaded cells are the seats that move: Texas adds four, Florida three, and
-California gives up four of its 52.
-
-<picture>
-  <source media="(max-width: 1024px)" srcset="seat-cartogram-split.svg">
-  <img src="seat-cartogram.svg" alt="Cartogram of the projected 2030 House, one cell per seat, with the seats gained and lost shaded" style="width:100%;height:auto">
-</picture>
 
 The pattern is consistent across all three methods. Texas gains four seats,
 reaching 42, and Florida gains three, reaching 31. Arizona, Idaho, North Carolina and Utah each gain one,
