@@ -253,11 +253,11 @@ apportionment, the same states would give Trump 321 and Harris 217,
 a net swing of 9 electoral votes toward the Republican coalition,
 before a single voter changes their mind.
 
-| Scenario | Trump 2024 states | Harris 2024 states | Blue wall (Harris + MI/PA/WI + NE-2) | Texas EV | Harris states + Texas |
-|---|---:|---:|---:|---:|---:|
-| 2024 actual (2020 apportionment) | 312 | 226 | 270 | 40 | 266 |
-| If apportioned today (V2025) | 319 | 219 | 263 | 42 | 261 |
-| 2030 projection | 321 | 217 | 258 | 44 | 261 |
+| Scenario | Trump 2024 states | Harris 2024 states | Blue wall (Harris + MI/PA/WI + NE-2) |
+|---|---:|---:|---:|
+| 2024 actual (2020 apportionment) | 312 | 226 | 270 |
+| If apportioned today (V2025) | 319 | 219 | 263 |
+| 2030 projection | 321 | 217 | 258 |
 
 The bigger story concerns the Democrats' most reliable path to 270. In 2024,
 the "blue wall" (every Harris state plus Michigan, Pennsylvania, Wisconsin

@@ -100,13 +100,13 @@ V2024 projection, last in / first out:
 
 ### Electoral College
 
-| Scenario | Trump 2024 states | Harris 2024 states | Blue wall (Harris + MI/PA/WI + NE-2) | Texas EV | Harris states + Texas |
-|---|---:|---:|---:|---:|---:|
-| 2024 actual (2020 apportionment) | 312 | 226 | 270 | 40 | 266 |
-| current | 319 | 219 | 263 | 42 | 261 |
-| wls | 321 | 217 | 258 | 44 | 261 |
-| ols | 323 | 215 | 257 | 44 | 259 |
-| avg | 322 | 216 | 258 | 44 | 260 |
+| Scenario | Trump 2024 states | Harris 2024 states | Blue wall (Harris + MI/PA/WI + NE-2) |
+|---|---:|---:|---:|
+| 2024 actual (2020 apportionment) | 312 | 226 | 270 |
+| current | 319 | 219 | 263 |
+| wls | 321 | 217 | 258 |
+| ols | 323 | 215 | 257 |
+| avg | 322 | 216 | 258 |
 
 ### Electoral College by Senate delegation (2027 Senate)
 

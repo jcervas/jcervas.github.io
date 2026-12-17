@@ -246,11 +246,11 @@ ec <- function(ev) {
 }
 ev20 <- SEATS_2020[STATES] + 2
 md <- c(md, "", "### Electoral College", "",
-        "| Scenario | Trump 2024 states | Harris 2024 states | Blue wall (Harris + MI/PA/WI + NE-2) | Texas EV | Harris states + Texas |",
-        "|---|---:|---:|---:|---:|---:|",
-        row_md("2024 actual (2020 apportionment)", paste(ec(ev20), collapse = " | ")))
+        "| Scenario | Trump 2024 states | Harris 2024 states | Blue wall (Harris + MI/PA/WI + NE-2) |",
+        "|---|---:|---:|---:|",
+        row_md("2024 actual (2020 apportionment)", paste(ec(ev20)[1:3], collapse = " | ")))
 E <- t(sapply(names(scen), function(k) ec(setNames(seats[, k] + 2, STATES))))
-md <- c(md, row_md(names(scen), apply(E, 1, paste, collapse = " | ")))
+md <- c(md, row_md(names(scen), apply(E[, 1:3], 1, paste, collapse = " | ")))  # Texas columns: electoral.csv only
 write.csv(setNames(data.frame(names(scen), E), c("scenario", "trump2024_states", "harris2024_states",
                    "blue_wall", "texas_ev", "harris_plus_texas")), "out/electoral.csv", row.names = FALSE)
 
