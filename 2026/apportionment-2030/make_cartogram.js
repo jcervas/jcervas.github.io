@@ -5,7 +5,7 @@
 // Writes seat-cartogram.svg. Usage: node make_cartogram.js [scenario=long]
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const DIR = path.join(__dirname, "cartogram");
-const scen = process.argv[2] || "long";
+const scen = process.argv[2] || "wls";
 
 // --- run the studio's worker unchanged, with a tiny Web Worker shim ---
 let result = null;

@@ -23,7 +23,7 @@ regenerates `seats-by-region.svg`, the cartogram and `out/draft.html`, the page 
 as "2030 apportionment draft". (An earlier geographic seat-change map, make_map.js, was dropped in
 favor of the cartogram; it is in the git history.)
 
-Cartogram: `node make_cartogram.js [long|short|geom]` (also run by make_figures.py) draws
+Cartogram: `node make_cartogram.js [wls|ols|avg]` (also run by make_figures.py) draws
 `seat-cartogram.svg`, an equal-area cartogram with one cell per seat. Only the seats that move are
 shaded (teal gained, orange lost; losing states keep their 2020 cells so the lost seats can be
 drawn), and changed states are outlined in their color; unchanged states are faded. It also writes

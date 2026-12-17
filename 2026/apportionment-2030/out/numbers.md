@@ -2,26 +2,28 @@
 
 - Apportionment population (resident + 2020 overseas), Apr 2020 base: 331,175,267
 - Vintage 2025 (July 1, 2025): 341,439,910 (+3.10%)
-- Projected April 2030 (long-run trend): 350,726,968
+- Projected April 2030 (weighted trend): 352,008,033
 
 ### Seat changes vs. 2020 apportionment
 
-| State | 2020 | If apportioned today | 2030 (long trend) | 2030 (3-yr trend) | 2030 (compound) |
+| State | 2020 | If apportioned today | 2030 (weighted trend) | 2030 (equal weights) | 2030 (avg. change) |
 |---|---:|---:|---:|---:|---:|
 | Texas | 38 | +2 | +4 | +4 | +4 |
 | Florida | 28 | +2 | +3 | +3 | +3 |
 | Arizona | 9 | +1 | +1 | +1 | +1 |
-| Georgia | 14 | — | +1 | — | +1 |
+| Georgia | 14 | — | +1 | +1 | +1 |
 | Idaho | 2 | +1 | +1 | +1 | +1 |
 | North Carolina | 14 | — | +1 | +1 | +1 |
 | Utah | 4 | +1 | +1 | +1 | +1 |
-| Illinois | 17 | -1 | -1 | -1 | -1 |
+| Tennessee | 9 | — | — | +1 | — |
+| Illinois | 17 | -1 | -1 | -2 | -1 |
+| Michigan | 13 | — | -1 | — | — |
 | Minnesota | 8 | -1 | -1 | -1 | -1 |
+| New York | 26 | -1 | -1 | -2 | -2 |
 | Oregon | 6 | -1 | -1 | -1 | -1 |
 | Pennsylvania | 17 | — | -1 | -1 | -1 |
 | Rhode Island | 2 | -1 | -1 | -1 | -1 |
 | Wisconsin | 8 | — | -1 | -1 | -1 |
-| New York | 26 | -1 | -2 | -1 | -2 |
 | California | 52 | -2 | -4 | -4 | -4 |
 
 ### Seats by Census region, 1960-2030
@@ -36,22 +38,22 @@
 | 2010 | 78 | 94 | 161 | 102 | 172 |
 | 2020 | 76 | 91 | 164 | 104 | 167 |
 | V2025 (now) | 74 | 89 | 168 | 104 | 163 |
-| 2030 proj. | 72 | 88 | 173 | 102 | 160 |
+| 2030 proj. | 73 | 87 | 173 | 102 | 160 |
 
-### On the bubble (long-trend scenario)
+### On the bubble (weighted-trend projection)
 
 | Seat # | State | Its seat | Margin (people) |
 |---:|---|---:|---:|
-| 431 | North Carolina | 15 | keeps unless 157,205 fewer |
-| 432 | Texas | 42 | keeps unless 446,291 fewer |
-| 433 | Georgia | 15 | keeps unless 109,072 fewer |
-| 434 | Illinois | 16 | keeps unless 86,122 fewer |
-| 435 | Michigan | 13 | keeps unless 60,423 fewer |
-| 436 | Tennessee | 10 | needs 45,894 more |
-| 437 | New York | 25 | needs 127,629 more |
-| 438 | California | 49 | needs 311,115 more |
-| 439 | Wisconsin | 8 | needs 51,098 more |
-| 440 | Texas | 43 | needs 569,480 more |
+| 431 | Texas | 42 | keeps unless 381,743 fewer |
+| 432 | North Carolina | 15 | keeps unless 110,166 fewer |
+| 433 | Georgia | 15 | keeps unless 66,065 fewer |
+| 434 | Illinois | 16 | keeps unless 30,099 fewer |
+| 435 | New York | 25 | keeps unless 15,391 fewer |
+| 436 | Michigan | 13 | needs 7,848 more |
+| 437 | Tennessee | 10 | needs 31,917 more |
+| 438 | California | 49 | needs 234,313 more |
+| 439 | Wisconsin | 8 | needs 49,041 more |
+| 440 | Florida | 32 | needs 262,002 more |
 
 ### Electoral College
 
@@ -59,9 +61,9 @@
 |---|---:|---:|---:|---:|---:|
 | 2024 actual (2020 apportionment) | 312 | 226 | 270 | 40 | 266 |
 | current | 319 | 219 | 263 | 42 | 261 |
-| long | 322 | 216 | 258 | 44 | 260 |
-| short | 321 | 217 | 259 | 44 | 261 |
-| geom | 322 | 216 | 258 | 44 | 260 |
+| wls | 321 | 217 | 258 | 44 | 261 |
+| ols | 323 | 215 | 257 | 44 | 259 |
+| avg | 322 | 216 | 258 | 44 | 260 |
 
 ### Electoral College by Senate delegation (2027 Senate)
 
@@ -69,8 +71,8 @@
 |---|---:|---:|---:|---:|---:|
 | 2020 apportionment | 274 | 132 | 132 | 340 | 198 |
 | current | 268 | 136 | 134 | 335 | 203 |
-| long | 266 | 137 | 135 | 333.5 | 204.5 |
-| short | 266 | 137 | 135 | 333.5 | 204.5 |
-| geom | 266 | 137 | 135 | 333.5 | 204.5 |
+| wls | 266 | 137 | 135 | 333.5 | 204.5 |
+| ols | 265 | 138 | 135 | 332.5 | 205.5 |
+| avg | 266 | 137 | 135 | 333.5 | 204.5 |
 
 Split delegations: Alaska, Iowa, Kansas, Mississippi, North Carolina, Ohio, Pennsylvania, South Carolina, Texas, Wisconsin

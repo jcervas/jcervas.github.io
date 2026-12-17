@@ -16,7 +16,7 @@ num = open(P("out", "numbers.md")).read()
 V = re.search(r"from Vintage (\d{4})", num).group(1)
 
 # ---------- chart: seats by region ----------
-reg = {r["scenario"]: r for r in csv.DictReader(open(P("out", "regions.csv")))}["long"]
+reg = {r["scenario"]: r for r in csv.DictReader(open(P("out", "regions.csv")))}["wls"]
 D = {k: list(pj.REGION_HIST[y][i] for y in sorted(pj.REGION_HIST)) + [int(reg[k])]
      for i, k in enumerate(pj.REGIONS)}
 C = {"South": "#c2410c", "West": "#0f766e", "Midwest": "#7c3aed", "Northeast": "#475569"}
@@ -44,7 +44,7 @@ chart = "".join(s)
 # ---------- cartogram: drawn by make_cartogram.js (Cartogram Studio solver) ----------
 import subprocess
 subprocess.run(["node", P("make_cartogram.js")], check=True)
-ch = {r["state"]: int(r["chg_long"]) for r in csv.DictReader(open(P("out", "seats.csv")))}
+ch = {r["state"]: int(r["chg_wls"]) for r in csv.DictReader(open(P("out", "seats.csv")))}
 carto = open(P("seat-cartogram.svg")).read()
 csplit = open(P("seat-cartogram-split.svg")).read()
 
@@ -52,8 +52,8 @@ xmlns = lambda v: v.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ',
 open(P("seats-by-region.svg"), "w").write(xmlns(chart).replace("currentColor", "#1b1d21"))
 moved = sum(v for v in ch.values() if v > 0)
 caps = {
- "seats-by-region.svg": (chart, f"House seats by Census region, 1960–2020, with the 2030 projection (dashed) from Vintage {V} estimates, long-run trend."),
- "seat-cartogram.svg": ('<div class="mw">' + carto + '</div><div class="mn">' + csplit + '</div>', f"The same projection as an equal-area cartogram: each cell is one seat, and each state is drawn in proportion to its seats. Teal cells are seats gained and orange cells seats lost (a losing state is drawn with its 2020 seats); where in the state they sit means nothing. {moved} seats change states. Solved with the Cartogram Studio. Vintage {V} estimates, long-run trend."),
+ "seats-by-region.svg": (chart, f"House seats by Census region, 1960–2020, with the 2030 projection (dashed) from Vintage {V} estimates, weighted linear trend."),
+ "seat-cartogram.svg": ('<div class="mw">' + carto + '</div><div class="mn">' + csplit + '</div>', f"The same projection as an equal-area cartogram: each cell is one seat, and each state is drawn in proportion to its seats. Teal cells are seats gained and orange cells seats lost (a losing state is drawn with its 2020 seats); where in the state they sit means nothing. {moved} seats change states. Solved with the Cartogram Studio. Vintage {V} estimates, weighted linear trend."),
 }
 
 # ---------- reading page ----------

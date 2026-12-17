@@ -10,9 +10,11 @@ Release-day checklist
 1. Download NST-EST2026-alldata.csv (popest "State Population Totals" 2020–2026).
 2. python3 project_2030.py NST-EST2026-alldata.csv
 3. Replace the Vintage 2025 tables and figures with out/numbers.md. The article
-   reports one projection, the long trend (numbers.md's "2030 (long trend)"
-   column and long-run rows); the 3-yr and compound results go only in the
-   footnote on method, which must say where they differ.
+   reports one projection, the weighted linear trend (numbers.md's
+   "2030 (weighted trend)" column and "wls" rows); the equal-weight and
+   average-change results go only in the footnote on method, which must say
+   where they differ. With Vintage 2026 there are eight points, so the footnote's
+   weights become 1-8 and "July 2026 counts eight times as much".
 4. Fill the 2030 row of the regional table from out/numbers.md (or out/regions.csv).
 5. Re-read the "expected" claims (marked ⚠) — delete any the data contradicts.
 
@@ -31,7 +33,7 @@ presidential elections, is likely to look like.
 The short version: the shift of political power from the Northeast, Midwest
 and California toward the South and Mountain West is continuing, and if
 anything it is accelerating. Twelve seats are on track to change states, and
-ten of the twelve losses come from states Kamala Harris carried in 2024.
+nine of the twelve losses come from states Kamala Harris carried in 2024.
 
 The cartogram below draws each state in proportion to its seats rather than
 its land area, so every seat gets the same space. Each cell is one seat, and
@@ -56,13 +58,19 @@ Virginia, Hawaii and Mississippi.
 
 Apportionment, however, depends on relative rather than absolute growth. A
 state can grow and still lose a seat if others grow faster. To project to
-April 1, 2030, I extend each state's average annual change since 2020 forward
-to census day, then apply the Huntington–Hill method the Census Bureau uses to
-divide the 435 seats.^[I also tried two alternatives: the average change over
-just the last three years, which captures the post-pandemic rebound in
-immigration and its recent slowdown, and constant percentage (compound) growth.
-They move the same seats, with two exceptions under the three-year trend:
-Georgia does not gain a seat and New York loses one instead of two.]
+April 1, 2030, I fit a straight line to each state's population using every
+estimate since the 2020 Census, giving the most recent years the most weight,
+and extend that line to census day. I then apply the Huntington–Hill method
+the Census Bureau uses to divide the 435 seats.^[The fit uses the April 2020
+estimates base and each July estimate from 2020 to 2025, weighted 1, 2, 3 and
+so on in date order, so July 2025 counts seven times as much as the 2020 base.
+Weighting recent years more heavily lets the trend reflect the post-pandemic
+rebound in immigration and its recent slowdown without discarding the earlier
+years. Two alternatives move the same seats except at the margin. With equal
+weights, New York and Illinois each lose a second seat, Tennessee gains one,
+and Michigan keeps its 13th. Extending each state's average annual change
+since 2020 also takes a second seat from New York instead of Michigan's
+13th.]
 
 | State | 2020 seats | If apportioned today | Projected 2030 change |
 |---|---:|---:|---:|
@@ -74,27 +82,29 @@ Georgia does not gain a seat and New York loses one instead of two.]
 | North Carolina | 14 | — | +1 |
 | Utah | 4 | +1 | +1 |
 | Illinois | 17 | -1 | -1 |
+| Michigan | 13 | — | -1 |
 | Minnesota | 8 | -1 | -1 |
+| New York | 26 | -1 | -1 |
 | Oregon | 6 | -1 | -1 |
 | Pennsylvania | 17 | — | -1 |
 | Rhode Island | 2 | -1 | -1 |
 | Wisconsin | 8 | — | -1 |
-| New York | 26 | -1 | -2 |
 | California | 52 | -2 | -4 |
 
 Texas gains four seats, reaching 42, and Florida gains three, reaching 31.
 Arizona, Georgia, Idaho, North Carolina and Utah each gain one. California loses four seats, the largest loss in its
 history and the second decade in a row it has lost representation, after losing
-its first-ever seat in 2020. New York loses two. Illinois, Minnesota,
+its first-ever seat in 2020. Illinois, Michigan, Minnesota, New York,
 Oregon, Pennsylvania, Rhode Island and Wisconsin each lose one. Rhode Island
 would be left with a single seat.
 
 These results are close to the projection on my [2020–2030 apportionment
 map](https://jonathancervas.com/maps/apportionment-2020-2030/), which fits a
 linear trend to resident population and moves 13 seats. That version also gives
-Tennessee a seat and takes a second seat from Illinois. Here, with each state's
-overseas count added, Tennessee is the first state left out and Illinois keeps
-its 16th seat, both by small margins.
+Tennessee a seat and takes a second seat from Illinois. Fitting the same line
+here, with each state's overseas count added, gives that result too. Weighting
+the recent years more heavily, Tennessee falls about 32,000 people short and
+Illinois keeps its 16th seat by about 30,000.
 
 ### Seats on the bubble
 
@@ -108,25 +118,26 @@ and Bernard Grofman, "[The Unanticipated Effect of COVID-19 on House
 Apportionment](/publications/covid-house-apportionment/)," *Social Science
 Quarterly* 102, no. 5 (2021): 2432–2434,
 <https://doi.org/10.1111/ssqu.13058>.] Under the projection, the 435th seat goes to
-Michigan, which keeps its 13th seat with about 60,000 people to spare. The first
-state left out is Tennessee, which would need roughly 46,000 more residents
-for a 10th seat. Wisconsin would need about 51,000 more to keep its 8th seat. Next come New York (25th seat, about 128,000 short) and
-Illinois, which keeps its 16th by about 86,000. With three and a half years of growth still to
+New York, which keeps its 25th seat with only about 15,000 people to spare. The
+first state left out is Michigan, which would need roughly 8,000 more residents
+to keep its 13th seat. Next come Tennessee, about 32,000 short of a 10th seat;
+Illinois, which keeps its 16th by about 30,000; and Wisconsin, which would need
+about 49,000 more to keep its 8th. With three and a half years of growth still to
 come, and with immigration policy changing faster than at any time in
 recent memory, the states in this range should be considered toss-ups.
 
 | Seat # | State | Its seat | Margin (people) |
 |---:|---|---:|---:|
-| 431 | North Carolina | 15 | keeps unless 157,205 fewer |
-| 432 | Texas | 42 | keeps unless 446,291 fewer |
-| 433 | Georgia | 15 | keeps unless 109,072 fewer |
-| 434 | Illinois | 16 | keeps unless 86,122 fewer |
-| 435 | Michigan | 13 | keeps unless 60,423 fewer |
-| 436 | Tennessee | 10 | needs 45,894 more |
-| 437 | New York | 25 | needs 127,629 more |
-| 438 | California | 49 | needs 311,115 more |
-| 439 | Wisconsin | 8 | needs 51,098 more |
-| 440 | Texas | 43 | needs 569,480 more |
+| 431 | Texas | 42 | keeps unless 381,743 fewer |
+| 432 | North Carolina | 15 | keeps unless 110,166 fewer |
+| 433 | Georgia | 15 | keeps unless 66,065 fewer |
+| 434 | Illinois | 16 | keeps unless 30,099 fewer |
+| 435 | New York | 25 | keeps unless 15,391 fewer |
+| 436 | Michigan | 13 | needs 7,848 more |
+| 437 | Tennessee | 10 | needs 31,917 more |
+| 438 | California | 49 | needs 234,313 more |
+| 439 | Wisconsin | 8 | needs 49,041 more |
+| 440 | Florida | 32 | needs 262,002 more |
 
 Two caveats apply. First, the annual estimates count residents only, but
 the official apportionment count also includes overseas federal employees
@@ -158,7 +169,7 @@ states, those transfers have moved in a single direction.
 | 2000 | 83 | 100 | 154 | 98 | 183 |
 | 2010 | 78 | 94 | 161 | 102 | 172 |
 | 2020 | 76 | 91 | 164 | 104 | 167 |
-| **2030 (proj.)** | **72** | **88** | **173** | **102** | **160** |
+| **2030 (proj.)** | **73** | **87** | **173** | **102** | **160** |
 
 *Seats by Census region. 1960–2020: Census Bureau apportionment series.
 2030: projection from Vintage 2025 estimates.*
@@ -178,7 +189,7 @@ the House. In 1960, the Northeast and Midwest held a majority on their own,
 **The Northeast has never stopped declining.** Its share of the national
 population has fallen at every census since 1910, the only region with
 no reversal. New York alone has lost 15 seats since 1960, from 41 to 26. 
-It is projected to lose one or two more.
+It is projected to lose one more.
 
 **What's new in the 2030s is the West.** For six decades the West gained
 seats alongside the South, largely because of California. California lost
@@ -211,15 +222,15 @@ in the 2032 presidential election.
 The simplest way to measure the partisan consequences is to hold the 2024
 map fixed and apply the new allocation. In 2024, Donald Trump won 312
 electoral votes to Kamala Harris's 226. Under the projected 2030
-apportionment, the same states would give Trump 322 and Harris 216,
-a net swing of 10 electoral votes toward the Republican coalition,
+apportionment, the same states would give Trump 321 and Harris 217,
+a net swing of 9 electoral votes toward the Republican coalition,
 before a single voter changes their mind.
 
 | Scenario | Trump 2024 states | Harris 2024 states | Blue wall (Harris + MI/PA/WI + NE-2) | Texas EV | Harris states + Texas |
 |---|---:|---:|---:|---:|---:|
 | 2024 actual (2020 apportionment) | 312 | 226 | 270 | 40 | 266 |
 | If apportioned today (V2025) | 319 | 219 | 263 | 42 | 261 |
-| 2030 projection | 322 | 216 | 258 | 44 | 260 |
+| 2030 projection | 321 | 217 | 258 | 44 | 261 |
 
 The bigger story concerns the Democrats' most reliable path to 270. In 2024,
 the "blue wall" (every Harris state plus Michigan, Pennsylvania, Wisconsin
@@ -244,8 +255,8 @@ as part of a national wave that gave them both chambers of Congress.
 Texas is the single largest beneficiary of reapportionment. It has 40 electoral
 votes now and is projected to have 44 after 2030. If Texas is genuinely
 competitive, the partisan meaning of the Sun Belt shift changes. Under
-the projection, the 2024 Harris states plus Texas total 260 electoral
-votes, 10 short of 270, compared with 258 for the blue wall. Adding Michigan to
+the projection, the 2024 Harris states plus Texas total 261 electoral
+votes, 9 short of 270, compared with 258 for the blue wall. Adding Michigan to
 Texas would be enough: 275. The same migration that weakens the blue wall would give
 Democrats a new path to 270 that runs through Texas.
 
@@ -327,7 +338,7 @@ Three points help put this in context:
 
 With four years of data left before the 2030 Census, the direction is clear,
 and only the exact margins remain uncertain. The Census Bureau's 2026
-estimates point to 12 seats changing hands, a net 10-electoral-vote
+estimates point to 12 seats changing hands, a net 9-electoral-vote
 shift toward states Trump won in 2024, and a blue wall that is no longer
 enough on its own.
 
