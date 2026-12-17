@@ -207,8 +207,7 @@ the House. In 1960, the Northeast and Midwest held a majority on their own,
 160, or 36.8%, the lowest share in the history of the 435-seat House.
 
 **The Northeast has never stopped declining.** Its share of the national
-population has fallen at every census since 1910, the only region with
-no reversal. New York alone has lost 15 seats since 1960, from 41 to 26. 
+population has fallen at every census since 1910. New York alone has lost 15 seats since 1960, from 41 to 26. 
 It is projected to lose one more.
 
 **What's new in the 2030s is the West.** For six decades the West gained
