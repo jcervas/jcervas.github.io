@@ -52,10 +52,11 @@ Georgia (+589,000). Seven states had fewer residents than in 2020: New York
 Virginia, Hawaii and Mississippi.</p>
 <p>Apportionment, however, depends on relative rather than absolute growth. A
 state can grow and still lose a seat if others grow faster. To project to
-April 1, 2030, I fit a straight line to each state's population using every
-estimate since the 2020 Census, giving the most recent years the most weight,
-and extend that line to census day. I then apply the Huntington–Hill method
-the Census Bureau uses to divide the 435 seats.<sup id="r1"><a href="#n1">1</a></sup></p>
+April 1, 2030, I regress each state's population on time, using every
+estimate since the 2020 Census and weighting the most recent years most
+heavily, and use the fitted model to predict the state's population on census
+day. I then apply the Huntington–Hill method the Census Bureau uses to divide
+the 435 seats.<sup id="r1"><a href="#n1">1</a></sup></p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -221,9 +222,9 @@ would be left with a single seat.</p>
 <p>These results are close to the projection on my <a href="https://jonathancervas.com/maps/apportionment-2020-2030/">2020–2030 apportionment
 map</a>, which fits a
 linear trend to resident population and moves 13 seats. That version also gives
-Tennessee a seat and takes a second seat from Illinois. Fitting the same line
-here, with each state's overseas count added, gives that result too. Weighting
-the recent years more heavily, Tennessee falls about 32,000 people short and
+Tennessee a seat and takes a second seat from Illinois. An unweighted
+regression here, with each state's overseas count added, gives that result
+too. Weighting the recent years more heavily, Tennessee falls about 32,000 people short and
 Illinois keeps its 16th seat by about 30,000.</p>
 <h3>Seats on the bubble</h3>
 <p>Rounding rules matter. Because seats come in whole numbers, the last few
@@ -623,16 +624,17 @@ shift toward states Trump won in 2024, and a blue wall that is no longer
 enough on its own.</p>
 <p><em>Data and code: <a href="project_2030.py">project_2030.py</a>. Projections are
 extrapolations, not forecasts. Comments and corrections are welcome.</em></p>
-<ol class="notes"><li id="n1">The fit uses the April 2020
-estimates base and each July estimate from 2020 to 2025, weighted 1, 2, 3 and
-so on in date order, so July 2025 counts seven times as much as the 2020 base.
-Weighting recent years more heavily lets the trend reflect the post-pandemic
-rebound in immigration and its recent slowdown without discarding the earlier
-years. Two alternatives move the same seats except at the margin. With equal
-weights, New York and Illinois each lose a second seat, Tennessee gains one,
-and Michigan keeps its 13th. Extending each state's average annual change
-since 2020 also takes a second seat from New York instead of Michigan's
-13th. <a href="#r1">↩</a></li><li id="n2">Jonathan R. Cervas
+<ol class="notes"><li id="n1">For each state I fit a weighted least-squares linear
+regression to seven observations: the April 2020 estimates base and each July
+estimate from 2020 to 2025. The weights are 1, 2, 3 and so on in date order,
+so July 2025 counts seven times as much as the 2020 base. Weighting recent
+years more heavily lets the trend reflect the post-pandemic rebound in
+immigration and its recent slowdown without discarding the earlier years. Two
+alternatives move the same seats except at the margin. An unweighted
+(ordinary least squares) regression takes a second seat each from New York
+and Illinois, gives Tennessee one, and leaves Michigan its 13th. Extending
+each state's average annual change since 2020 also takes a second seat from
+New York instead of Michigan's 13th. <a href="#r1">↩</a></li><li id="n2">Jonathan R. Cervas
 and Bernard Grofman, "<a href="https://jonathancervas.com/publications/covid-house-apportionment/">The Unanticipated Effect of COVID-19 on House
 Apportionment</a>," <em>Social Science
 Quarterly</em> 102, no. 5 (2021): 2432–2434,

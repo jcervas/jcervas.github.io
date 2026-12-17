@@ -13,8 +13,8 @@ Release-day checklist
    reports one projection, the weighted linear trend (paste numbers.md's
    "Article seat table" as the seat table; "wls" rows elsewhere); the equal-weight and
    average-change results go only in the footnote on method, which must say
-   where they differ. With Vintage 2026 there are eight points, so the footnote's
-   weights become 1-8 and "July 2026 counts eight times as much".
+   where they differ. With Vintage 2026 the footnote's "seven observations"
+   become eight, weighted 1-8 ("July 2026 counts eight times as much").
 4. Fill the 2030 row of the regional table from out/numbers.md (or out/regions.csv).
 5. Re-read the "expected" claims (marked ⚠) — delete any the data contradicts.
 
@@ -58,19 +58,21 @@ Virginia, Hawaii and Mississippi.
 
 Apportionment, however, depends on relative rather than absolute growth. A
 state can grow and still lose a seat if others grow faster. To project to
-April 1, 2030, I fit a straight line to each state's population using every
-estimate since the 2020 Census, giving the most recent years the most weight,
-and extend that line to census day. I then apply the Huntington–Hill method
-the Census Bureau uses to divide the 435 seats.^[The fit uses the April 2020
-estimates base and each July estimate from 2020 to 2025, weighted 1, 2, 3 and
-so on in date order, so July 2025 counts seven times as much as the 2020 base.
-Weighting recent years more heavily lets the trend reflect the post-pandemic
-rebound in immigration and its recent slowdown without discarding the earlier
-years. Two alternatives move the same seats except at the margin. With equal
-weights, New York and Illinois each lose a second seat, Tennessee gains one,
-and Michigan keeps its 13th. Extending each state's average annual change
-since 2020 also takes a second seat from New York instead of Michigan's
-13th.]
+April 1, 2030, I regress each state's population on time, using every
+estimate since the 2020 Census and weighting the most recent years most
+heavily, and use the fitted model to predict the state's population on census
+day. I then apply the Huntington–Hill method the Census Bureau uses to divide
+the 435 seats.^[For each state I fit a weighted least-squares linear
+regression to seven observations: the April 2020 estimates base and each July
+estimate from 2020 to 2025. The weights are 1, 2, 3 and so on in date order,
+so July 2025 counts seven times as much as the 2020 base. Weighting recent
+years more heavily lets the trend reflect the post-pandemic rebound in
+immigration and its recent slowdown without discarding the earlier years. Two
+alternatives move the same seats except at the margin. An unweighted
+(ordinary least squares) regression takes a second seat each from New York
+and Illinois, gives Tennessee one, and leaves Michigan its 13th. Extending
+each state's average annual change since 2020 also takes a second seat from
+New York instead of Michigan's 13th.]
 
 | State | 2020<br>seats | Change<br>now | Proj. change<br>by 2030 | Proj. pop.<br>2030 | Proj. growth<br>2020⁠–⁠30 |
 |---|---:|---:|---:|---:|---:|
@@ -109,9 +111,9 @@ would be left with a single seat.
 These results are close to the projection on my [2020–2030 apportionment
 map](https://jonathancervas.com/maps/apportionment-2020-2030/), which fits a
 linear trend to resident population and moves 13 seats. That version also gives
-Tennessee a seat and takes a second seat from Illinois. Fitting the same line
-here, with each state's overseas count added, gives that result too. Weighting
-the recent years more heavily, Tennessee falls about 32,000 people short and
+Tennessee a seat and takes a second seat from Illinois. An unweighted
+regression here, with each state's overseas count added, gives that result
+too. Weighting the recent years more heavily, Tennessee falls about 32,000 people short and
 Illinois keeps its 16th seat by about 30,000.
 
 ### Seats on the bubble
