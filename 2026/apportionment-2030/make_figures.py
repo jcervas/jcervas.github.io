@@ -77,6 +77,8 @@ for f, (svg, cap) in caps.items():
                   lambda m: f'<figure style="margin:20px 0">{svg}<figcaption style="font:13px/1.4 Inter,system-ui,sans-serif;opacity:.75">{cap}</figcaption></figure>', body)
 h = markdown.markdown(body, extensions=["tables"])
 h = re.sub(r"\[\[(.*?)\]\]", r"<mark>[\1]</mark>", h)
+# bubble table: a heavier rule under seat 435, the last seat assigned
+h = h.replace('<tr>\n<td style="text-align: right;">435</td>', '<tr class="cut">\n<td style="text-align: right;">435</td>', 1)
 h = h.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
 fnh = "".join(f'<li id="n{n}">{markdown.markdown(t)[3:-4]} <a href="#r{n}">↩</a></li>' for n, t in enumerate(notes, 1))
 h, fnh = (z.replace('href="/publications', 'href="https://jonathancervas.com/publications') for z in (h, fnh))
