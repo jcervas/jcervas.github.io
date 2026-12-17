@@ -45,7 +45,7 @@ if (!result) throw new Error("solver returned nothing");
 const EAST = ["AL","AR","CT","DE","FL","GA","IA","IL","IN","KY","LA","MA","MD","ME","MI","MN","MO","MS",
   "NC","NH","NJ","NY","OH","PA","RI","SC","TN","VA","VT","WI","WV"];
 const WEST = ["AK","AZ","CA","CO","HI","ID","KS","MT","ND","NE","NM","NV","OK","OR","SD","TX","UT","WA","WY"];
-const BASE = "#d9d6d0", BASE_LINE = "#c9c6c0", GAIN = "#1f8a70", LOSS = "#d9691e", GAIN_T = "#cfe8e0", LOSS_T = "#fbe0cc";
+const BASE = "#c8c8c8", BASE_LINE = "#c4c4c4", GAIN = "#1f8a70", LOSS = "#d9691e", GAIN_T = "#a9d9ca", LOSS_T = "#f8c9a6";
 const f1 = (n) => Math.round(n * 10) / 10;
 const ring = (r, q = f1) => "M" + r.map((p) => q(p[0]) + "," + q(p[1])).join("L") + "Z";
 const geomPath = (g) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates)
