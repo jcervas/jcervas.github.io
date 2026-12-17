@@ -350,12 +350,15 @@ Three points help put this in context:
    Migration changes the composition of the electorate in gaining states as
    well as their size. Holding the 2024 map fixed measures where the seats
    go, not how the next election will turn out.
-2. **The Electoral College bias is distinct from apportionment.**
+2. **Apportionment and Electoral College bias interact.**
    Apportionment shifts which states matter. The Electoral College's
-   partisan bias depends on how close the tipping-point state is relative to the
-   national vote. Moving seats from safe blue California to safe red Texas
-   leaves the tipping point unchanged but raises the vote threshold
-   Democrats need in their remaining battlegrounds.
+   partisan bias depends on how the tipping-point state votes relative to the
+   nation. Moving seats from safe blue California to a safe red Texas leaves
+   the tipping point where it is but raises the bar Democrats must clear in
+   their remaining battlegrounds. If Texas becomes competitive, though, those
+   seats land in a swing state. With 44 electoral votes, Texas could become the
+   tipping point itself, and the bias would then turn on how Texas votes
+   relative to the nation.
 3. **The House follows the same pattern, mediated by redistricting.** New seats in Texas and
    Florida will be drawn by Republican legislatures, and the losses in
    California, New York and Illinois will be absorbed by maps drawn by
