@@ -139,7 +139,7 @@ function draw(keep, k = 1, pre = "") {
   return { defs, g: body + edges + labs, box: [x0 - 4, y0 - 4, x1 + 4, y1 + 4] };
 }
 
-const KEYS = [[GAIN, "Seat gained"], [GAIN_T, "Other seats, gaining state"], [LOSS, "Seat lost"], [LOSS_T, "Other seats, losing state"]];
+const KEYS = [[GAIN, "Seat gained"], [LOSS, "Seat lost"]];
 const TITLE = "ONE CELL PER SEAT · SEATS THAT MOVE, 2020 TO 2030";
 const ARIA = "Cartogram of the projected 2030 House apportionment, one cell per seat, with the seats gained and lost since 2020 shaded";
 const open_ = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f1(w)} ${f1(h)}" width="${f1(w)}" height="${f1(h)}" style="width:100%;height:auto" ` +
@@ -169,10 +169,10 @@ const out = (f, svg) => { fs.writeFileSync(path.join(__dirname, f), svg); consol
   let y = 0, inner = "", defs = "";
   inner += `<text x="${pad}" y="14" font-size="10.5" font-weight="600" fill="#595959" letter-spacing="0.06em">${TITLE}</text>`;
   KEYS.forEach(([col, t], i) => {
-    const x = pad + (i % 2) * 190, yy = 24 + Math.floor(i / 2) * 18;
+    const x = pad + i * 120, yy = 24;
     inner += `<rect x="${x}" y="${yy}" width="13" height="10" fill="${col}"/><text x="${x + 18}" y="${yy + 9}" font-size="11.5" fill="#3d4046">${t}</text>`;
   });
-  y = 70;
+  y = 50;
   for (const p of panels) {
     inner += `<text x="${pad}" y="${y + 12}" font-size="11" font-weight="700" fill="#595959" letter-spacing="0.08em">${p.name}</text>`;
     y += 20;
