@@ -19,13 +19,9 @@ https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/
 (it matches the earlier county-sum build exactly). `out/` contains the Vintage 2025 run.
 
 Figures and reading page: `python3 make_figures.py` (after `project_2030.py`; needs `pip install markdown`)
-regenerates `seats-by-region.svg`, `seat-change-map.svg` (outlines in `state-outlines.json`, from
-jcervas/maps) and `out/draft.html`, the page published to claude.ai as "2030 apportionment draft".
-
-Maps: `node make_map.js` (run by make_figures.py; `npm i` once here for d3-geo, topojson-client and
-topojson-simplify) draws `seat-change-map.svg` (whole country) and `seat-change-map-split.svg` (east over
-west, the split used by jcervas/maps redrawn-districts-2026 on phones) with geoAlbersUsa over
-`states.topojson` (from jcervas/maps elections/2028). The article shows the split version at 1024px and below.
+regenerates `seats-by-region.svg`, the cartogram and `out/draft.html`, the page published to claude.ai
+as "2030 apportionment draft". (An earlier geographic seat-change map, make_map.js, was dropped in
+favor of the cartogram; it is in the git history.)
 
 Cartogram: `node make_cartogram.js [long|short|geom]` (also run by make_figures.py) draws
 `seat-cartogram.svg`, an equal-area cartogram with one cell per seat. Only the seats that move are
@@ -39,7 +35,7 @@ custom seat counts, using the studio's default settings (hand-drawn slots, paddi
 
 Publishing. On jonathancervas.com (Jekyll) use `article-draft.md` as is: the two `<picture>`
 elements show the split (east over west) map and cartogram on screens up to 1024px and the
-whole-country versions on wider ones; copy the four `seat-*.svg` files and `seats-by-region.svg`
+whole-country versions on wider ones; copy the two `seat-cartogram*.svg` files and `seats-by-region.svg`
 next to the post. Medium takes neither SVG nor screen-size switching, so `export_png.js` (run by
 make_figures.py, uses Playwright) writes PNG copies of every figure to `png/`: whole-country
 versions at 2x, split versions at 3x. Upload one version of each figure to Medium.

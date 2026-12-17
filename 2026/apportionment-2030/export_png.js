@@ -2,7 +2,7 @@
 // screen-size switching (Medium). Written to png/ at 2x for sharp screens.
 // Usage: node export_png.js   (run by make_figures.py)
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
-const FIGS = ["seat-change-map", "seat-change-map-split", "seat-cartogram", "seat-cartogram-split", "seats-by-region"];
+const FIGS = ["seat-cartogram", "seat-cartogram-split", "seats-by-region"];
 (async () => {
   const out = path.join(__dirname, "png"); fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch();

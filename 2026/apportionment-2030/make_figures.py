@@ -3,7 +3,7 @@
 
 Run after project_2030.py:
     python3 make_figures.py
-Writes seats-by-region.svg, seat-change-map.svg, seat-cartogram.svg and out/draft.html (the article
+Writes seats-by-region.svg, seat-cartogram.svg and out/draft.html (the article
 with figures inlined, for the claude.ai reading page). Needs `pip install markdown`.
 """
 import csv, html, json, os, re
@@ -41,13 +41,10 @@ for k, v in D.items():
 s.append("</svg>")
 chart = "".join(s)
 
-# ---------- maps: drawn by make_map.js (d3-geo, geoAlbersUsa) ----------
+# ---------- cartogram: drawn by make_cartogram.js (Cartogram Studio solver) ----------
 import subprocess
-subprocess.run(["node", P("make_map.js")], check=True)
 subprocess.run(["node", P("make_cartogram.js")], check=True)
 ch = {r["state"]: int(r["chg_long"]) for r in csv.DictReader(open(P("out", "seats.csv")))}
-smap = open(P("seat-change-map.svg")).read()
-ssplit = open(P("seat-change-map-split.svg")).read()
 carto = open(P("seat-cartogram.svg")).read()
 csplit = open(P("seat-cartogram-split.svg")).read()
 
@@ -56,8 +53,7 @@ open(P("seats-by-region.svg"), "w").write(xmlns(chart).replace("currentColor", "
 moved = sum(v for v in ch.values() if v > 0)
 caps = {
  "seats-by-region.svg": (chart, f"House seats by Census region, 1960–2020, with the 2030 projection (dashed) from Vintage {V} estimates, long-run trend."),
- "seat-change-map.svg": ('<div class="mw">' + smap + '</div><div class="mn">' + ssplit + '</div>', f"Projected change in House seats, 2020 to 2030, from Vintage {V} estimates (long-run trend, including 2020 overseas counts). Teal states gain seats, orange states lose them. {moved} seats change states."),
- "seat-cartogram.svg": ('<div class="mw">' + carto + '</div><div class="mn">' + csplit + '</div>', f"The same projection as an equal-area cartogram: each cell is one seat, and each state is drawn in proportion to its seats. Teal cells are seats gained and orange cells seats lost (a losing state is drawn with its 2020 seats); where in the state they sit means nothing. Solved with the Cartogram Studio. Vintage {V} estimates, long-run trend."),
+ "seat-cartogram.svg": ('<div class="mw">' + carto + '</div><div class="mn">' + csplit + '</div>', f"The same projection as an equal-area cartogram: each cell is one seat, and each state is drawn in proportion to its seats. Teal cells are seats gained and orange cells seats lost (a losing state is drawn with its 2020 seats); where in the state they sit means nothing. {moved} seats change states. Solved with the Cartogram Studio. Vintage {V} estimates, long-run trend."),
 }
 
 # ---------- reading page ----------
@@ -76,7 +72,6 @@ while (j := body.find("^[", i)) >= 0:
     notes.append(body[j+2:k]); n = len(notes)
     out += f'<sup id="r{n}"><a href="#n{n}">{n}</a></sup>'; i = k + 1
 body = (out + body[i:]).replace("⚠", "<mark>⚠ check</mark>")
-body = re.sub(r"<picture>.*?seat-change-map\.svg.*?</picture>", "![map](seat-change-map.svg)", body, flags=re.S)
 body = re.sub(r"<picture>.*?seat-cartogram\.svg.*?</picture>", "![cartogram](seat-cartogram.svg)", body, flags=re.S)
 for f, (svg, cap) in caps.items():
     body = re.sub(r"!\[[^\]]*\]\(" + re.escape(f) + r"\)",
@@ -89,7 +84,7 @@ h, fnh = (z.replace('href="/publications', 'href="https://jonathancervas.com/pub
 css = open(P("page.css")).read()
 page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2030 apportionment draft</title>
-<meta name="claude:search" content="A draft article projecting the 2030 U.S. House apportionment from Census Bureau population estimates. Readers scroll through seat changes by state, a map, regional trends since 1960, and Electoral College consequences, set in a plain editorial layout with tables.">
+<meta name="claude:search" content="A draft article projecting the 2030 U.S. House apportionment from Census Bureau population estimates. Readers scroll through seat changes by state, a cartogram, regional trends since 1960, and Electoral College consequences, set in a plain editorial layout with tables.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;600&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{css}
 .mw svg,.mn svg{{width:100%;height:auto;display:block}}.mn{{display:none}}
@@ -102,4 +97,4 @@ page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 </body></html>'''
 open(P("out", "draft.html"), "w").write(page)
 subprocess.run(["node", P("export_png.js")], check=True)
-print(f"Vintage {V}: wrote seats-by-region.svg, seat-change-map.svg, out/draft.html")
+print(f"Vintage {V}: wrote seats-by-region.svg, seat-cartogram.svg, out/draft.html")

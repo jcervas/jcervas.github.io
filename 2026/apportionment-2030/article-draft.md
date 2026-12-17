@@ -67,16 +67,10 @@ method the Census Bureau uses to divide the 435 seats.
 | New York | 26 | -1 | -2 | -1 | -2 |
 | California | 52 | -2 | -4 | -4 | -4 |
 
-<picture>
-  <source media="(max-width: 1024px)" srcset="seat-change-map-split.svg">
-  <img src="seat-change-map.svg" alt="Map of projected change in House seats by state, 2020 to 2030" style="width:100%;height:auto">
-</picture>
-
-A conventional map exaggerates the empty West and shrinks the crowded
-Northeast. Drawn instead as a cartogram, with every seat given the same area,
-the scale of the shift is easier to see. Each cell is one seat. The shaded
-cells are the seats that move: Texas adds four, Florida three, and California
-gives up four of its 52.
+The cartogram below draws each state in proportion to its seats rather than
+its land area, so every seat gets the same space. Each cell is one seat, and
+the shaded cells are the seats that move: Texas adds four, Florida three, and
+California gives up four of its 52.
 
 <picture>
   <source media="(max-width: 1024px)" srcset="seat-cartogram-split.svg">
