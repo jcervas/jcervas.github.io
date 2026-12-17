@@ -1,9 +1,9 @@
 # Senate delegation by caucus, 120th Congress (Jan 2027). Independents caucusing with Democrats count as D.
 # Source: jcervas/maps elections/2028/data/senate2028.json (chamber.all_seats; control checked vs NBC/CBS/CNN Nov 5, 2026).
-# Alaska and Mississippi were uncalled when that file was built (Nov 5, 2026) - update when certified.
+# Alaska and Mississippi were uncalled on Nov 5, 2026; both went to the Democrats (Peltola, AP call Nov 18; Colom, Nov 11). Checked Dec 17, 2026.
 state,sen_D,sen_R,note
 Alabama,0,2,
-Alaska,1,1,UNCALLED: Mary Peltola (D) leads by 0.3 pts over Dan Sullivan
+Alaska,1,1,Mary Peltola (D) defeated Dan Sullivan; Murkowski (R) remains
 Arizona,2,0,
 Arkansas,0,2,
 California,2,0,
@@ -25,7 +25,7 @@ Maryland,2,0,
 Massachusetts,2,0,
 Michigan,2,0,
 Minnesota,2,0,
-Mississippi,1,1,UNCALLED: Scott Colom (D) leads by 0.1 pts over Cindy Hyde-Smith
+Mississippi,1,1,Scott Colom (D) defeated Cindy Hyde-Smith; Wicker (R) remains
 Missouri,0,2,
 Montana,0,2,
 Nebraska,0,2,
