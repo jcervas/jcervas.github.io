@@ -3,6 +3,30 @@ layout: default
 title: Home
 ---
 
+{% comment %}
+  Closable announcement banner. To post a new one, change data-id (so it shows
+  again for people who closed the last one) and the text. Delete the block to
+  remove it.
+{% endcomment %}
+<div class="site-banner" id="site-banner" data-id="vintage-2026-projections" role="region" aria-label="Announcement">
+  <div class="wrap site-banner__inner">
+    <p><span class="site-banner__tag">New</span>
+      <a href="/maps/apportionment/vintage-2026-projections/">New Census data suggest big shifts in representation</a>:
+      a projected 12 House seats move in 2030.</p>
+    <button type="button" class="site-banner__close" aria-label="Close announcement">&times;</button>
+  </div>
+</div>
+<script>
+(function () {
+  var b = document.getElementById("site-banner"), key = "banner-closed:" + b.dataset.id;
+  try { if (localStorage.getItem(key)) { b.remove(); return; } } catch (e) {}
+  b.querySelector(".site-banner__close").addEventListener("click", function () {
+    b.remove();
+    try { localStorage.setItem(key, "1"); } catch (e) {}
+  });
+})();
+</script>
+
 <section class="hero">
   <div class="hero__inner">
     <img class="hero__photo" src="{{ '/assets/photos/photo7.jpeg' | relative_url }}"

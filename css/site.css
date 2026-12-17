@@ -471,3 +471,48 @@ img { max-width: 100%; height: auto; }
   .nav-toggle:checked ~ .site-nav { display: flex; }
   .site-nav a { padding: .6rem 0; border-bottom: 1px solid var(--line); }
 }
+
+/* ---------------------------------------------------------------
+   Closable announcement banner (homepage)
+   --------------------------------------------------------------- */
+.site-banner {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--line);
+  font-size: .95rem;
+}
+.site-banner__inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: .6rem;
+  padding-bottom: .6rem;
+}
+.site-banner p { margin: 0; flex: 1; line-height: 1.45; }
+.site-banner a { color: var(--red); font-weight: 600; }
+.site-banner__tag {
+  display: inline-block;
+  margin-right: .5em;
+  padding: .05em .5em;
+  border-radius: 3px;
+  background: var(--red);
+  color: #fff;
+  font-size: .75em;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  vertical-align: .1em;
+}
+[data-theme="dark"] .site-banner__tag { color: #16181c; }
+.site-banner__close {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.site-banner__close:hover, .site-banner__close:focus-visible { background: var(--line); color: var(--ink); }

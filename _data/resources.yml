@@ -18,6 +18,10 @@ sections:
     title: "Interactive Maps &amp; Visualizations"
     intro: "Maps and cartograms I build for research and teaching. Explore a few below, or browse the full collection."
     links:
+      - title: "New Census data suggest big shifts in representation"
+        url: "/maps/apportionment/vintage-2026-projections/"
+        note: "The Census Bureau's Vintage 2026 estimates project 12 House seats moving in 2030, with Texas gaining four and California losing four."
+        internal: true
       - title: "Who counts in 2030"
         url: "/maps/citizen-apportionment/"
         note: "If apportionment counted only citizens and green-card holders, three seats would move — and Texas would lose one."
