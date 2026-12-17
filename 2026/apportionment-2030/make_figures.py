@@ -100,8 +100,8 @@ subprocess.run(["node", P("make_cartogram.js"), "long"], check=True)
 ch = {r["state"]: int(r["chg_wls"]) for r in csv.DictReader(open(P("out", "seats.csv")))}
 carto = open(P("seat-cartogram.svg")).read()
 csplit = open(P("seat-cartogram-split.svg")).read()
-hist = open(P("seat-cartogram-1960.svg")).read()
-hsplit = open(P("seat-cartogram-1960-split.svg")).read()
+hist = open(P("seat-cartogram-1960-2030.svg")).read()
+hsplit = open(P("seat-cartogram-1960-2030-split.svg")).read()
 
 xmlns = lambda v: v.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
 open(P("seats-by-region.svg"), "w").write(xmlns(chart).replace("currentColor", "#1b1d21"))
@@ -131,7 +131,7 @@ while (j := body.find("^[", i)) >= 0:
     notes.append(body[j+2:k]); n = len(notes)
     out += f'<sup id="r{n}"><a href="#n{n}">{n}</a></sup>'; i = k + 1
 body = (out + body[i:]).replace("⚠", "<mark>⚠ check</mark>")
-body = re.sub(r"<picture>\s*<source[^>]*seat-cartogram-1960-split\.svg.*?</picture>", "![cartogram 1960](seat-cartogram-1960.svg)", body, flags=re.S)
+body = re.sub(r"<picture>\s*<source[^>]*seat-cartogram-1960-2030-split\.svg.*?</picture>", "![cartogram 1960](seat-cartogram-1960.svg)", body, flags=re.S)
 body = re.sub(r"<picture>.*?seat-cartogram\.svg.*?</picture>", "![cartogram](seat-cartogram.svg)", body, flags=re.S)
 # the 1960 map's caption is the italic paragraph under it in the article
 m = re.search(r"(!\[cartogram 1960\]\(seat-cartogram-1960\.svg\))\s*\n\s*\n\*(.+?)\*\n", body, re.S)
