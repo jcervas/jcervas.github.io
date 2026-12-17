@@ -64,7 +64,7 @@ V2025 projection, last in / first out:
 - #434 Illinois seat 16: keeps unless 30,099 fewer
 - #435 New York seat 25: keeps unless 15,391 fewer
 - #436 Michigan seat 13: needs 7,848 more
-- #437 Tennessee seat 10: needs 31,917 more
+- #437 Tennessee seat 10: needs 31,918 more
 
 ### Seats by Census region, 1960-2030
 
@@ -89,10 +89,10 @@ V2025 projection, last in / first out:
 | 433 | Illinois | 16 | keeps unless 51,225 fewer |
 | 434 | Georgia | 15 | keeps unless 46,644 fewer |
 | 435 | Michigan | 13 | keeps unless 33,642 fewer |
-| 436 | New York | 25 | needs 65,976 more |
+| 436 | New York | 25 | needs 65,977 more |
 | 437 | Tennessee | 10 | needs 61,218 more |
 | 438 | California | 49 | needs 322,885 more |
-| 439 | Wisconsin | 8 | needs 54,911 more |
+| 439 | Wisconsin | 8 | needs 54,912 more |
 | 440 | Rhode Island | 2 | needs 18,541 more |
 
 ### Electoral College
