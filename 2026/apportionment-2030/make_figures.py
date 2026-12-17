@@ -43,15 +43,19 @@ chart = "".join(s)
 # ---------- cartogram: drawn by make_cartogram.js (Cartogram Studio solver) ----------
 import subprocess
 subprocess.run(["node", P("make_cartogram.js")], check=True)
+subprocess.run(["node", P("make_cartogram.js"), "hist"], check=True)
 ch = {r["state"]: int(r["chg_wls"]) for r in csv.DictReader(open(P("out", "seats.csv")))}
 carto = open(P("seat-cartogram.svg")).read()
 csplit = open(P("seat-cartogram-split.svg")).read()
+hist = open(P("seat-cartogram-1960.svg")).read()
+hsplit = open(P("seat-cartogram-1960-split.svg")).read()
 
 xmlns = lambda v: v.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
 open(P("seats-by-region.svg"), "w").write(xmlns(chart).replace("currentColor", "#1b1d21"))
 moved = sum(v for v in ch.values() if v > 0)
 caps = {
  "seats-by-region.svg": (chart, f"House seats by Census region, 1960–2020, with the 2030 projection (dashed) from Vintage {V} estimates, weighted linear trend."),
+ "seat-cartogram-1960.svg": ('<div class="mw">' + hist + '</div><div class="mn">' + hsplit + '</div>', ""),
  "seat-cartogram.svg": ('<div class="mw">' + carto + '</div><div class="mn">' + csplit + '</div>', f"The same projection as an equal-area cartogram: each cell is one seat, and each state is drawn in proportion to its seats. Teal cells are seats gained and orange cells seats lost (a losing state is drawn with its 2020 seats); where in the state they sit means nothing. {moved} seats change states. Solved with the Cartogram Studio. Vintage {V} estimates, weighted linear trend."),
 }
 
@@ -71,7 +75,13 @@ while (j := body.find("^[", i)) >= 0:
     notes.append(body[j+2:k]); n = len(notes)
     out += f'<sup id="r{n}"><a href="#n{n}">{n}</a></sup>'; i = k + 1
 body = (out + body[i:]).replace("⚠", "<mark>⚠ check</mark>")
+body = re.sub(r"<picture>\s*<source[^>]*seat-cartogram-1960-split\.svg.*?</picture>", "![cartogram 1960](seat-cartogram-1960.svg)", body, flags=re.S)
 body = re.sub(r"<picture>.*?seat-cartogram\.svg.*?</picture>", "![cartogram](seat-cartogram.svg)", body, flags=re.S)
+# the 1960 map's caption is the italic paragraph under it in the article
+m = re.search(r"(!\[cartogram 1960\]\(seat-cartogram-1960\.svg\))\s*\n\s*\n\*(.+?)\*\n", body, re.S)
+if m:
+    caps["seat-cartogram-1960.svg"] = (caps["seat-cartogram-1960.svg"][0], markdown.markdown(" ".join(m.group(2).split()))[3:-4])
+    body = body[:m.start()] + m.group(1) + "\n" + body[m.end():]
 for f, (svg, cap) in caps.items():
     body = re.sub(r"!\[[^\]]*\]\(" + re.escape(f) + r"\)",
                   lambda m: f'<figure style="margin:20px 0">{svg}<figcaption style="font:13px/1.4 Inter,system-ui,sans-serif;opacity:.75">{cap}</figcaption></figure>', body)

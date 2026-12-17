@@ -2,7 +2,10 @@
 // the Cartogram Studio solver (jonathancervas.com/maps/cartogram-studio/), run
 // headless in Node. Each state is sized by its projected 2030 seats, carved into
 // one cell per seat, and shaded by its gain or loss from 2020.
-// Writes seat-cartogram.svg. Usage: node make_cartogram.js [scenario=long]
+// Writes seat-cartogram.svg and seat-cartogram-split.svg.
+// Usage: node make_cartogram.js [scenario=wls]
+//        node make_cartogram.js hist   (1960 to 2020, from seats_1960_2020.csv;
+//                                       writes seat-cartogram-1960*.svg)
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const DIR = path.join(__dirname, "cartogram");
 const scen = process.argv[2] || "wls";
@@ -19,14 +22,17 @@ if (!self.CartogramSolver && ctx.CartogramSolver) self.CartogramSolver = ctx.Car
 
 const payload = JSON.parse(fs.readFileSync(path.join(DIR, "studio.json"), "utf8"));
 const names = JSON.parse(fs.readFileSync(path.join(__dirname, "state-names.json"), "utf8"));
-const rows = fs.readFileSync(path.join(__dirname, "out/seats.csv"), "utf8").trim().split("\n");
-const hdr = rows[0].split(",");
+const HIST = scen === "hist";
+const unq = (x) => x.replace(/^"|"$/g, "");
+const rows = fs.readFileSync(path.join(__dirname, HIST ? "seats_1960_2020.csv" : "out/seats.csv"), "utf8")
+  .trim().split(/\r?\n/).filter((l) => !l.startsWith("#"));
+const hdr = rows[0].split(",").map(unq);
 const seats = {}, chg = {};
 for (const r of rows.slice(1)) {
-  const v = r.split(","), st = names[v[0]];
+  const v = r.split(",").map(unq), st = names[v[0]];
   if (!st) continue;
-  seats[st] = +v[hdr.indexOf("seats_" + scen)];
-  chg[st] = +v[hdr.indexOf("chg_" + scen)];
+  seats[st] = +v[hdr.indexOf(HIST ? "seats2020" : "seats_" + scen)];
+  chg[st] = +v[hdr.indexOf(HIST ? "chg" : "chg_" + scen)];
 }
 
 // A losing state keeps its 2020 cells so the seats it loses can be drawn;
@@ -36,7 +42,7 @@ const cellsWanted = Object.fromEntries(Object.keys(seats).map((st) => [st, seats
 self.onmessage({ data: { type: "init", payload } });
 self.onmessage({ data: { type: "solve", id: 1, params: {
   seatKey: "custom", customSeats: cellsWanted, cellMode: "balanced", colourBy: "none",
-  areaDivisor: 2.9, padding: 2, pointsPerSeat: 200, balanceIters: 40, seed: 20221108,
+  areaDivisor: HIST ? 3.2 : 2.9, padding: 2, // 3.2: the 1960 map has 510 cells, and the slots only fit at that size pointsPerSeat: 200, balanceIters: 40, seed: 20221108,
   placement: "auto", gravity: 0.005, linkStrength: 0.05, tweaks: true, groupNE: true,
 } } });
 if (!result) throw new Error("solver returned nothing");
@@ -68,8 +74,10 @@ function inside(pt, geom) {
 function pick(cells, n, ctr, outline) {
   if (!n) return new Set();
   const m = cells.map((c) => (c && c.length > 2 ? mid(c) : null));
-  let seed = -1, far = -1;
-  m.forEach((q, i) => { if (q) { const d = Math.hypot(q[0] - ctr[0], q[1] - ctr[1]); if (d > far) { far = d; seed = i; } } });
+  // seeds, farthest from the centre first; a seed on a small piece of the state
+  // (an island) may not reach n touching cells, so the next one is tried
+  const seeds = m.map((q, i) => [q ? Math.hypot(q[0] - ctr[0], q[1] - ctr[1]) : -1, i])
+    .filter(([d]) => d >= 0).sort((x, y) => y[0] - x[0]).map(([, i]) => i);
   // Neighbours: two cells touch when they share an edge, i.e. two vertices.
   const near = (p, q) => Math.abs(p[0] - q[0]) < 0.5 && Math.abs(p[1] - q[1]) < 0.5;
   // ...and that shared edge lies inside the state: raw cells run past the
@@ -82,6 +90,12 @@ function pick(cells, n, ctr, outline) {
     return false;
   };
   // grow the cluster one touching cell at a time, taking the one nearest its centre
+  for (const seed of seeds) {
+    const got = grow(seed);
+    if (got) return new Set(got);
+  }
+  throw new Error("no touching cluster of " + n + " cells");
+  function grow(seed) {
   const got = [seed];
   while (got.length < n) {
     const cx = got.reduce((t, i) => t + m[i][0], 0) / got.length, cy = got.reduce((t, i) => t + m[i][1], 0) / got.length;
@@ -90,10 +104,11 @@ function pick(cells, n, ctr, outline) {
       if (!q || got.includes(i) || !got.some((j) => touch(cells[i], cells[j]))) return;
       const d = Math.hypot(q[0] - cx, q[1] - cy); if (d < bd) { bd = d; best = i; }
     });
-    if (best < 0) throw new Error("no touching cell to add");
+    if (best < 0) return null;
     got.push(best);
   }
-  return new Set(got);
+  return got;
+  }
 }
 
 const W = payload.design.width, H = payload.design.height;
@@ -115,7 +130,7 @@ function draw(keep, k = 1, pre = "") {
     x0 = Math.min(x0, bb[0] * b.scale + b.tx); x1 = Math.max(x1, bb[2] * b.scale + b.tx);
     y0 = Math.min(y0, bb[1] * b.scale + b.ty); y1 = Math.max(y1, bb[3] * b.scale + b.ty);
     const tr = `translate(${b.tx.toFixed(2)},${b.ty.toFixed(2)}) scale(${b.scale.toFixed(5)})`;
-    const id = pre + b.st;
+    const id = (HIST ? "h" : "") + pre + b.st;
     defs += `<path id="o-${id}" d="${d}"/><clipPath id="k-${id}"><use href="#o-${id}"/></clipPath>`;
     const sw = (0.7 / b.scale / k).toFixed(3), hw = (1.6 / b.scale / k).toFixed(3);
     const all = cellsBy[b.st].cells, hot = pick(all, Math.abs(c), s.centroid, s.outline);
@@ -140,8 +155,10 @@ function draw(keep, k = 1, pre = "") {
 }
 
 const KEYS = [[GAIN, "Seat gained"], [LOSS, "Seat lost"]];
-const TITLE = "ONE CELL PER SEAT · SEATS THAT MOVE, 2020 TO 2030";
-const ARIA = "Cartogram of the projected 2030 House apportionment, one cell per seat, with the seats gained and lost since 2020 shaded";
+const TITLE = HIST ? "ONE CELL PER SEAT · SEATS THAT MOVED, 1960 TO 2020" : "ONE CELL PER SEAT · SEATS THAT MOVE, 2020 TO 2030";
+const ARIA = HIST ? "Cartogram of the 2020 House apportionment, one cell per seat, with the seats gained and lost since 1960 shaded"
+  : "Cartogram of the projected 2030 House apportionment, one cell per seat, with the seats gained and lost since 2020 shaded";
+const STEM = HIST ? "seat-cartogram-1960" : "seat-cartogram";
 const open_ = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f1(w)} ${f1(h)}" width="${f1(w)}" height="${f1(h)}" style="width:100%;height:auto" ` +
   `font-family="Inter, 'Libre Franklin', system-ui, sans-serif" role="img" aria-label="${ARIA}">`;
 const out = (f, svg) => { fs.writeFileSync(path.join(__dirname, f), svg); console.log(`${f}: ${(svg.length / 1024).toFixed(0)} KB`); };
@@ -155,7 +172,7 @@ const out = (f, svg) => { fs.writeFileSync(path.join(__dirname, f), svg); consol
     leg += `<rect x="${lx}" y="24" width="16" height="12" fill="${col}"/><text x="${lx + 22}" y="34" font-size="12" fill="#3d4046">${t}</text>`;
     lx += 22 + t.length * 6.6 + 22;
   });
-  out("seat-cartogram.svg", open_(W, H + top) + `<defs>${d.defs}</defs><g transform="translate(8,0)">${leg}</g>` +
+  out(STEM + ".svg", open_(W, H + top) + `<defs>${d.defs}</defs><g transform="translate(8,0)">${leg}</g>` +
     `<g transform="translate(0,${top})">${d.g}</g></svg>`);
 }
 
@@ -180,5 +197,5 @@ const out = (f, svg) => { fs.writeFileSync(path.join(__dirname, f), svg); consol
     inner += `<g transform="translate(${pad},${f1(y)}) scale(${p.k.toFixed(5)}) translate(${f1(-p.box[0])},${f1(-p.box[1])})">${p.d.g}</g>`;
     y += (p.box[3] - p.box[1]) * p.k + 14;
   }
-  out("seat-cartogram-split.svg", open_(PW, y) + `<defs>${defs}</defs>${inner}</svg>`);
+  out(STEM + "-split.svg", open_(PW, y) + `<defs>${defs}</defs>${inner}</svg>`);
 }
