@@ -40,8 +40,11 @@ next to the post. Medium takes neither SVG nor screen-size switching, so `export
 make_figures.py, uses Playwright) writes PNG copies of every figure to `png/`: whole-country
 versions at 2x, split versions at 3x. Upload one version of each figure to Medium.
 
-The public page is `/apportionment-2030/` (`apportionment-2030/index.md` at the site root), a
-"coming soon" placeholder for now. This working folder is excluded from the Jekyll build in
-`_config.yml`, so the draft and scripts never publish. To publish the article, replace the
-placeholder's body with the article (front matter: layout page, permalink /apportionment-2030/)
-and copy `seat-cartogram.svg`, `seat-cartogram-split.svg` and `seats-by-region.svg` next to it.
+The public page is jonathancervas.com/maps/apportionment/vintage-2026-projections/, in the
+jcervas/maps repository (`apportionment/vintage-2026-projections/index.md`), a "coming soon"
+placeholder for now; `/maps/apportionment/` indexes the apportionment pages, and
+jonathancervas.com/apportionment-2030/ redirects to the article. This working folder is excluded
+from this site's Jekyll build in `_config.yml`, so the draft and scripts never publish. To publish
+the article, replace the placeholder's body in jcervas/maps with the article (keep its front
+matter), copy `seat-cartogram.svg`, `seat-cartogram-split.svg` and `seats-by-region.svg` next to
+it, and drop "coming soon" from the /maps/apportionment/ index.
