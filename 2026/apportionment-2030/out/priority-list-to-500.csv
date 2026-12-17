@@ -1,451 +1,451 @@
-Seat,State,Priority Rank Value,Next Seat Number
-51,California,27731117,2
-52,Texas,23984703,2
-53,Florida,17851358,2
-54,California,16010568,3
-55,New York,14074993,2
-56,Texas,13847575,3
-57,California,11321181,4
-58,Florida,10306487,3
-59,Texas,9791714,4
-60,Pennsylvania,9263837,2
-61,Illinois,8938029,2
-62,California,8769349,5
-63,Ohio,8490075,2
-64,North Carolina,8397704,2
-65,Georgia,8359860,2
-66,New York,8126201,3
-67,Texas,7584629,5
-68,Florida,7287787,4
-69,Michigan,7200655,2
-70,California,7160144,6
-71,New Jersey,6918320,2
-72,Virginia,6439100,2
-73,Texas,6192824,6
-74,California,6051426,7
-75,Washington,5833276,2
-76,New York,5746092,4
-77,Florida,5645095,5
-78,Arizona,5636653,2
-79,Tennessee,5426002,2
-80,Pennsylvania,5348479,3
-81,California,5240689,8
-82,Texas,5233891,7
-83,Illinois,5160373,3
-84,Massachusetts,5142791,2
-85,Indiana,5051178,2
-86,Ohio,4901747,3
-87,North Carolina,4848416,3
-88,Georgia,4826568,3
-89,California,4621853,9
-90,Florida,4609201,6
-91,Texas,4532683,8
-92,Missouri,4505651,2
-93,Maryland,4487612,2
-94,New York,4450904,5
-95,Colorado,4384380,2
-96,Wisconsin,4275406,2
-97,South Carolina,4231784,2
-98,Minnesota,4200548,2
-99,Michigan,4157300,3
-100,California,4133911,10
-101,Texas,3997450,9
-102,New Jersey,3994294,3
-103,Florida,3895486,7
-104,Alabama,3782839,2
-105,Pennsylvania,3781946,4
-106,California,3739263,11
-107,Virginia,3717616,3
-108,Illinois,3648935,4
-109,New York,3634148,6
-110,Texas,3575428,10
-111,Ohio,3466059,4
-112,North Carolina,3428348,4
-113,California,3413465,12
-114,Georgia,3412899,4
-115,Florida,3373590,8
-116,Washington,3367844,3
-117,Kentucky,3326956,2
-118,Arizona,3254323,3
-119,Louisiana,3247093,2
-120,Texas,3234097,11
-121,California,3139931,13
-122,Tennessee,3132704,3
-123,New York,3071415,7
-124,Oregon,3033829,2
-125,Oklahoma,3011296,2
-126,Florida,2975226,9
-127,Massachusetts,2969192,3
-128,Texas,2952313,12
-129,Michigan,2939655,4
-130,Pennsylvania,2929483,5
-131,Indiana,2916299,3
-132,California,2907011,14
-133,Illinois,2826453,5
-134,New Jersey,2824392,4
-135,Texas,2715733,13
-136,California,2706280,15
-137,Ohio,2684797,5
-138,Connecticut,2663831,2
-139,Florida,2661123,10
-140,New York,2659924,8
-141,Utah,2658208,2
-142,North Carolina,2655587,5
-143,Georgia,2643620,5
-144,Virginia,2628752,4
-145,Missouri,2601339,3
-146,Maryland,2590924,3
-147,California,2531493,16
-148,Colorado,2531323,3
-149,Texas,2514280,14
-150,Wisconsin,2468407,3
-151,South Carolina,2443222,3
-152,Minnesota,2425188,3
-153,Nevada,2421445,2
-154,Florida,2407077,11
-155,Pennsylvania,2391912,6
-156,Washington,2381425,4
-157,California,2377924,17
-158,New York,2345832,9
-159,Texas,2340667,15
-160,Iowa,2320656,2
-161,Illinois,2307789,6
-162,Arizona,2301154,4
-163,Michigan,2277047,5
-164,Arkansas,2265587,2
-165,California,2241928,18
-166,Tennessee,2215156,4
-167,Florida,2197350,12
-168,Ohio,2192128,6
-169,Texas,2189494,16
-170,New Jersey,2187765,5
-171,Alabama,2184023,3
-172,North Carolina,2168278,6
-173,Georgia,2158507,6
-174,Kansas,2132342,2
-175,California,2120652,19
-176,Massachusetts,2099536,4
-177,New York,2098176,10
-178,Mississippi,2086098,2
-179,Indiana,2062135,4
-180,Texas,2056671,17
-181,Virginia,2036222,5
-182,Pennsylvania,2021535,7
-183,Florida,2021268,13
-184,California,2011827,20
-185,Illinois,1950438,7
-186,Texas,1939048,18
-187,Kentucky,1920819,3
-188,California,1913629,21
-189,New York,1897872,11
-190,Louisiana,1874710,3
-191,Florida,1871331,14
-192,Michigan,1859201,6
-193,Ohio,1852686,7
-194,Washington,1844644,5
-195,Missouri,1839424,4
-196,Texas,1834156,19
-197,North Carolina,1832529,7
-198,Maryland,1832060,4
-199,California,1824574,22
-200,Georgia,1824271,7
-201,Colorado,1789916,4
-202,New Jersey,1786302,6
-203,Arizona,1782466,5
-204,Oregon,1751582,3
-205,Pennsylvania,1750701,8
-206,Wisconsin,1745427,4
-207,California,1743440,23
-208,Florida,1742114,15
-209,Texas,1740033,20
-210,Oklahoma,1738572,3
-211,New York,1732512,12
-212,South Carolina,1727618,4
-213,Tennessee,1715853,5
-214,Minnesota,1714867,4
-215,Illinois,1689129,8
-216,California,1669217,24
-217,Virginia,1662569,6
-218,Texas,1655102,21
-219,Florida,1629599,16
-220,Massachusetts,1626293,5
-221,Ohio,1604473,8
-222,California,1601057,25
-223,Indiana,1597323,5
-224,New York,1593679,13
-225,North Carolina,1587017,8
-226,Georgia,1579865,8
-227,Texas,1578078,22
-228,Michigan,1571312,7
-229,Idaho,1545292,2
-230,Alabama,1544338,4
-231,Pennsylvania,1543973,9
-232,California,1538246,26
-233,Connecticut,1537963,3
-234,Utah,1534717,3
-235,Florida,1530741,17
-236,New Jersey,1509701,7
-237,Texas,1507905,23
-238,Washington,1506145,6
-239,New Mexico,1499500,2
-240,Illinois,1489671,9
-241,California,1480178,27
-242,New York,1475460,14
-243,Nebraska,1460698,2
-244,Arizona,1455378,6
-245,Texas,1443709,24
-246,Florida,1443197,18
-247,California,1426335,28
-248,Missouri,1424812,5
-249,Maryland,1419108,5
-250,Ohio,1415012,9
-251,Virginia,1405127,7
-252,Tennessee,1400988,6
-253,North Carolina,1399617,9
-254,Nevada,1398022,3
-255,Georgia,1393310,9
-256,Colorado,1386463,5
-257,Texas,1384757,25
-258,Pennsylvania,1380971,10
-259,California,1376272,29
-260,New York,1373579,15
-261,Florida,1365127,19
-262,Michigan,1360796,8
-263,Kentucky,1358224,4
-264,Wisconsin,1352002,5
-265,Iowa,1339831,3
-266,South Carolina,1338208,5
-267,Illinois,1332403,10
-268,Texas,1330432,26
-269,California,1329605,30
-270,Minnesota,1328330,5
-271,Massachusetts,1327863,6
-272,Louisiana,1325620,4
-273,Arkansas,1308038,3
-274,New Jersey,1307440,8
-275,Indiana,1304209,6
-276,Florida,1295074,20
-277,California,1286000,31
-278,New York,1284865,16
-279,Texas,1280209,27
-280,Washington,1272925,7
-281,Ohio,1265626,10
-282,North Carolina,1251856,10
-283,Pennsylvania,1249136,11
-284,Georgia,1246214,10
-285,California,1245164,32
-286,Oregon,1238555,4
-287,West Virginia,1234351,2
-288,Texas,1233640,28
-289,Florida,1231861,21
-290,Kansas,1231108,3
-291,Arizona,1230019,7
-292,Oklahoma,1229356,4
-293,Virginia,1216876,8
-294,New York,1206921,17
-295,California,1206842,33
-296,Illinois,1205204,11
-297,Mississippi,1204409,3
-298,Michigan,1200109,9
-299,Alabama,1196239,5
-300,Texas,1190341,29
-301,Tennessee,1184051,7
-302,Florida,1174533,22
-303,California,1170809,34
-304,Missouri,1163354,6
-305,Maryland,1158697,6
-306,New Jersey,1153053,9
-307,Texas,1149978,30
-308,Ohio,1144801,11
-309,Pennsylvania,1140300,12
-310,New York,1137896,18
-311,California,1136865,35
-312,North Carolina,1132346,11
-313,Colorado,1132042,6
-314,Georgia,1127243,11
-315,Florida,1122305,23
-316,Massachusetts,1122249,7
-317,Texas,1112264,31
-318,California,1104834,36
-319,Wisconsin,1103905,6
-320,Washington,1102386,8
-321,Indiana,1102257,7
-322,Illinois,1100195,12
-323,South Carolina,1092642,6
-324,Connecticut,1087504,4
-325,Utah,1085209,4
-326,Minnesota,1084577,6
-327,Texas,1076945,32
-328,New York,1076342,19
-329,California,1074559,37
-330,Florida,1074526,24
-331,Michigan,1073410,10
-332,Virginia,1073183,9
-333,Arizona,1065227,8
-334,Kentucky,1052076,5
-335,Pennsylvania,1048923,13
-336,California,1045899,38
-337,Ohio,1045056,12
-338,Texas,1043800,33
-339,North Carolina,1033686,12
-340,New Jersey,1031322,10
-341,Florida,1030649,25
-342,Georgia,1029028,12
-343,Louisiana,1026821,5
-344,Tennessee,1025418,8
-345,Maine,1024767,2
-346,New Hampshire,1023164,2
-347,New York,1021107,20
-348,California,1018728,39
-349,Texas,1012635,34
-350,Illinois,1012032,13
-351,Hawaii,1004578,2
-352,California,992933,40
-353,Florida,990215,26
-354,Nevada,988551,4
-355,Texas,983277,35
-356,Missouri,983214,7
-357,Maryland,979277,7
-358,Alabama,976725,6
-359,Washington,972213,9
-360,Massachusetts,971896,8
-361,New York,971267,21
-362,Pennsylvania,971114,14
-363,Michigan,970936,11
-364,California,968413,41
-365,Ohio,961312,13
-366,Virginia,959884,10
-367,Oregon,959381,5
-368,Colorado,956750,7
-369,Texas,955573,36
-370,Indiana,954583,8
-371,Florida,952835,27
-372,Oklahoma,952255,5
-373,North Carolina,950853,13
-374,Iowa,947404,4
-375,Georgia,946568,13
-376,California,945074,42
-377,Arizona,939442,9
-378,Illinois,936960,14
-379,Wisconsin,932970,7
-380,New Jersey,932866,11
-381,Texas,929388,37
-382,New York,926067,22
-383,Arkansas,924922,4
-384,South Carolina,923451,7
-385,California,922834,43
-386,Florida,918175,28
-387,Minnesota,916635,7
-388,Texas,904600,38
-389,Tennessee,904334,9
-390,Pennsylvania,904058,15
-391,California,901616,44
-392,Idaho,892175,3
-393,Ohio,890002,14
-394,Michigan,886339,12
-395,Florida,885948,29
-396,New York,884887,23
-397,California,881353,45
-398,Texas,881100,39
-399,North Carolina,880319,14
-400,Georgia,876351,14
-401,Illinois,872262,15
-402,Kansas,870525,4
-403,Washington,869573,10
-404,Virginia,868248,11
-405,New Mexico,865737,3
-406,California,861980,46
-407,Kentucky,859016,6
-408,Texas,858790,40
-409,Massachusetts,857132,9
-410,Florida,855907,30
-411,Mississippi,851646,4
-412,New Jersey,851586,12
-413,Missouri,851488,8
-414,Maryland,848079,8
-415,New York,847215,24
-416,Pennsylvania,845669,16
-417,California,843441,47
-418,Nebraska,843334,3
-419,Connecticut,842377,5
-420,Indiana,841863,9
-421,Montana,841237,2
-422,Utah,840599,5
-423,Arizona,840263,10
-424,Louisiana,838396,6
-425,Texas,837582,41
-426,Colorado,828570,8
-427,Ohio,828546,15
-428,Florida,827837,31
-429,California,825682,48
-430,Alabama,825483,7
-431,North Carolina,819532,15
-432,Texas,817396,42
-433,Illinois,815927,16
-434,Georgia,815839,15
-435,Michigan,815314,13
-436,New York,812620,25
-437,Tennessee,808861,10
-438,California,808656,49
-439,Wisconsin,807976,8
-440,Rhode Island,802203,2
-441,Florida,801550,32
-442,South Carolina,799732,8
-443,Texas,798161,43
-444,Pennsylvania,794367,17
-445,Delaware,794223,2
-446,Minnesota,793829,8
-447,Virginia,792598,12
-448,California,792318,50
-449,Washington,786559,11
-450,New Jersey,783345,13
-451,Oregon,783331,6
-452,New York,780740,26
-453,Texas,779810,44
-454,Oklahoma,777513,6
-455,Florida,776881,33
-456,California,776627,51
-457,Ohio,775034,16
-458,Massachusetts,766642,10
-459,North Carolina,766602,16
-460,Illinois,766430,17
-461,Nevada,765728,5
-462,Georgia,763147,16
-463,Texas,762284,45
-464,California,761545,52
-465,Arizona,760046,11
-466,Michigan,754834,14
-467,Florida,753685,34
-468,Indiana,752985,10
-469,New York,751268,27
-470,Missouri,750942,9
-471,Pennsylvania,748937,18
-472,Maryland,747935,9
-473,California,747038,53
-474,Texas,745528,46
-475,Iowa,733856,5
-476,California,733074,54
-477,Florida,731834,35
-478,Tennessee,731642,11
-479,Colorado,730730,9
-480,Texas,729494,47
-481,Virginia,729085,13
-482,Ohio,728018,17
-483,Kentucky,726001,7
-484,New Jersey,725237,14
-485,New York,723940,28
-486,Illinois,722597,18
-487,North Carolina,720097,17
-488,California,719622,55
-489,Washington,718027,12
-490,Georgia,716852,17
-491,Arkansas,716442,5
-492,Alabama,714889,8
-493,Texas,714134,48
-494,West Virginia,712653,3
-495,Wisconsin,712568,9
-496,Florida,711215,36
-497,Louisiana,708574,7
-498,Pennsylvania,708423,19
-499,California,706654,56
-500,South Carolina,705297,9
+"State","Priority Value Rank","Next Seat Number","Priority Value"
+"California",51,2,27731117
+"Texas",52,2,23984703
+"Florida",53,2,17851358
+"California",54,3,16010568
+"New York",55,2,14074993
+"Texas",56,3,13847575
+"California",57,4,11321181
+"Florida",58,3,10306487
+"Texas",59,4,9791714
+"Pennsylvania",60,2,9263837
+"Illinois",61,2,8938029
+"California",62,5,8769349
+"Ohio",63,2,8490075
+"North Carolina",64,2,8397704
+"Georgia",65,2,8359860
+"New York",66,3,8126201
+"Texas",67,5,7584629
+"Florida",68,4,7287787
+"Michigan",69,2,7200655
+"California",70,6,7160144
+"New Jersey",71,2,6918320
+"Virginia",72,2,6439100
+"Texas",73,6,6192824
+"California",74,7,6051426
+"Washington",75,2,5833276
+"New York",76,4,5746092
+"Florida",77,5,5645095
+"Arizona",78,2,5636653
+"Tennessee",79,2,5426002
+"Pennsylvania",80,3,5348479
+"California",81,8,5240689
+"Texas",82,7,5233891
+"Illinois",83,3,5160373
+"Massachusetts",84,2,5142791
+"Indiana",85,2,5051178
+"Ohio",86,3,4901747
+"North Carolina",87,3,4848416
+"Georgia",88,3,4826568
+"California",89,9,4621853
+"Florida",90,6,4609201
+"Texas",91,8,4532683
+"Missouri",92,2,4505651
+"Maryland",93,2,4487612
+"New York",94,5,4450904
+"Colorado",95,2,4384380
+"Wisconsin",96,2,4275406
+"South Carolina",97,2,4231784
+"Minnesota",98,2,4200548
+"Michigan",99,3,4157300
+"California",100,10,4133911
+"Texas",101,9,3997450
+"New Jersey",102,3,3994294
+"Florida",103,7,3895486
+"Alabama",104,2,3782839
+"Pennsylvania",105,4,3781946
+"California",106,11,3739263
+"Virginia",107,3,3717616
+"Illinois",108,4,3648935
+"New York",109,6,3634148
+"Texas",110,10,3575428
+"Ohio",111,4,3466059
+"North Carolina",112,4,3428348
+"California",113,12,3413465
+"Georgia",114,4,3412899
+"Florida",115,8,3373590
+"Washington",116,3,3367844
+"Kentucky",117,2,3326956
+"Arizona",118,3,3254323
+"Louisiana",119,2,3247093
+"Texas",120,11,3234097
+"California",121,13,3139931
+"Tennessee",122,3,3132704
+"New York",123,7,3071415
+"Oregon",124,2,3033829
+"Oklahoma",125,2,3011296
+"Florida",126,9,2975226
+"Massachusetts",127,3,2969192
+"Texas",128,12,2952313
+"Michigan",129,4,2939655
+"Pennsylvania",130,5,2929483
+"Indiana",131,3,2916299
+"California",132,14,2907011
+"Illinois",133,5,2826453
+"New Jersey",134,4,2824392
+"Texas",135,13,2715733
+"California",136,15,2706280
+"Ohio",137,5,2684797
+"Connecticut",138,2,2663831
+"Florida",139,10,2661123
+"New York",140,8,2659924
+"Utah",141,2,2658208
+"North Carolina",142,5,2655587
+"Georgia",143,5,2643620
+"Virginia",144,4,2628752
+"Missouri",145,3,2601339
+"Maryland",146,3,2590924
+"California",147,16,2531493
+"Colorado",148,3,2531323
+"Texas",149,14,2514280
+"Wisconsin",150,3,2468407
+"South Carolina",151,3,2443222
+"Minnesota",152,3,2425188
+"Nevada",153,2,2421445
+"Florida",154,11,2407077
+"Pennsylvania",155,6,2391912
+"Washington",156,4,2381425
+"California",157,17,2377924
+"New York",158,9,2345832
+"Texas",159,15,2340667
+"Iowa",160,2,2320656
+"Illinois",161,6,2307789
+"Arizona",162,4,2301154
+"Michigan",163,5,2277047
+"Arkansas",164,2,2265587
+"California",165,18,2241928
+"Tennessee",166,4,2215156
+"Florida",167,12,2197350
+"Ohio",168,6,2192128
+"Texas",169,16,2189494
+"New Jersey",170,5,2187765
+"Alabama",171,3,2184023
+"North Carolina",172,6,2168278
+"Georgia",173,6,2158507
+"Kansas",174,2,2132342
+"California",175,19,2120652
+"Massachusetts",176,4,2099536
+"New York",177,10,2098176
+"Mississippi",178,2,2086098
+"Indiana",179,4,2062135
+"Texas",180,17,2056671
+"Virginia",181,5,2036222
+"Pennsylvania",182,7,2021535
+"Florida",183,13,2021268
+"California",184,20,2011827
+"Illinois",185,7,1950438
+"Texas",186,18,1939048
+"Kentucky",187,3,1920819
+"California",188,21,1913629
+"New York",189,11,1897872
+"Louisiana",190,3,1874710
+"Florida",191,14,1871331
+"Michigan",192,6,1859201
+"Ohio",193,7,1852686
+"Washington",194,5,1844644
+"Missouri",195,4,1839424
+"Texas",196,19,1834156
+"North Carolina",197,7,1832529
+"Maryland",198,4,1832060
+"California",199,22,1824574
+"Georgia",200,7,1824271
+"Colorado",201,4,1789916
+"New Jersey",202,6,1786302
+"Arizona",203,5,1782466
+"Oregon",204,3,1751582
+"Pennsylvania",205,8,1750701
+"Wisconsin",206,4,1745427
+"California",207,23,1743440
+"Florida",208,15,1742114
+"Texas",209,20,1740033
+"Oklahoma",210,3,1738572
+"New York",211,12,1732512
+"South Carolina",212,4,1727618
+"Tennessee",213,5,1715853
+"Minnesota",214,4,1714867
+"Illinois",215,8,1689129
+"California",216,24,1669217
+"Virginia",217,6,1662569
+"Texas",218,21,1655102
+"Florida",219,16,1629599
+"Massachusetts",220,5,1626293
+"Ohio",221,8,1604473
+"California",222,25,1601057
+"Indiana",223,5,1597323
+"New York",224,13,1593679
+"North Carolina",225,8,1587017
+"Georgia",226,8,1579865
+"Texas",227,22,1578078
+"Michigan",228,7,1571312
+"Idaho",229,2,1545292
+"Alabama",230,4,1544338
+"Pennsylvania",231,9,1543973
+"California",232,26,1538246
+"Connecticut",233,3,1537963
+"Utah",234,3,1534717
+"Florida",235,17,1530741
+"New Jersey",236,7,1509701
+"Texas",237,23,1507905
+"Washington",238,6,1506145
+"New Mexico",239,2,1499500
+"Illinois",240,9,1489671
+"California",241,27,1480178
+"New York",242,14,1475460
+"Nebraska",243,2,1460698
+"Arizona",244,6,1455378
+"Texas",245,24,1443709
+"Florida",246,18,1443197
+"California",247,28,1426335
+"Missouri",248,5,1424812
+"Maryland",249,5,1419108
+"Ohio",250,9,1415012
+"Virginia",251,7,1405127
+"Tennessee",252,6,1400988
+"North Carolina",253,9,1399617
+"Nevada",254,3,1398022
+"Georgia",255,9,1393310
+"Colorado",256,5,1386463
+"Texas",257,25,1384757
+"Pennsylvania",258,10,1380971
+"California",259,29,1376272
+"New York",260,15,1373579
+"Florida",261,19,1365127
+"Michigan",262,8,1360796
+"Kentucky",263,4,1358224
+"Wisconsin",264,5,1352002
+"Iowa",265,3,1339831
+"South Carolina",266,5,1338208
+"Illinois",267,10,1332403
+"Texas",268,26,1330432
+"California",269,30,1329605
+"Minnesota",270,5,1328330
+"Massachusetts",271,6,1327863
+"Louisiana",272,4,1325620
+"Arkansas",273,3,1308038
+"New Jersey",274,8,1307440
+"Indiana",275,6,1304209
+"Florida",276,20,1295074
+"California",277,31,1286000
+"New York",278,16,1284865
+"Texas",279,27,1280209
+"Washington",280,7,1272925
+"Ohio",281,10,1265626
+"North Carolina",282,10,1251856
+"Pennsylvania",283,11,1249136
+"Georgia",284,10,1246214
+"California",285,32,1245164
+"Oregon",286,4,1238555
+"West Virginia",287,2,1234351
+"Texas",288,28,1233640
+"Florida",289,21,1231861
+"Kansas",290,3,1231108
+"Arizona",291,7,1230019
+"Oklahoma",292,4,1229356
+"Virginia",293,8,1216876
+"New York",294,17,1206921
+"California",295,33,1206842
+"Illinois",296,11,1205204
+"Mississippi",297,3,1204409
+"Michigan",298,9,1200109
+"Alabama",299,5,1196239
+"Texas",300,29,1190341
+"Tennessee",301,7,1184051
+"Florida",302,22,1174533
+"California",303,34,1170809
+"Missouri",304,6,1163354
+"Maryland",305,6,1158697
+"New Jersey",306,9,1153053
+"Texas",307,30,1149978
+"Ohio",308,11,1144801
+"Pennsylvania",309,12,1140300
+"New York",310,18,1137896
+"California",311,35,1136865
+"North Carolina",312,11,1132346
+"Colorado",313,6,1132042
+"Georgia",314,11,1127243
+"Florida",315,23,1122305
+"Massachusetts",316,7,1122249
+"Texas",317,31,1112264
+"California",318,36,1104834
+"Wisconsin",319,6,1103905
+"Washington",320,8,1102386
+"Indiana",321,7,1102257
+"Illinois",322,12,1100195
+"South Carolina",323,6,1092642
+"Connecticut",324,4,1087504
+"Utah",325,4,1085209
+"Minnesota",326,6,1084577
+"Texas",327,32,1076945
+"New York",328,19,1076342
+"California",329,37,1074559
+"Florida",330,24,1074526
+"Michigan",331,10,1073410
+"Virginia",332,9,1073183
+"Arizona",333,8,1065227
+"Kentucky",334,5,1052076
+"Pennsylvania",335,13,1048923
+"California",336,38,1045899
+"Ohio",337,12,1045056
+"Texas",338,33,1043800
+"North Carolina",339,12,1033686
+"New Jersey",340,10,1031322
+"Florida",341,25,1030649
+"Georgia",342,12,1029028
+"Louisiana",343,5,1026821
+"Tennessee",344,8,1025418
+"Maine",345,2,1024767
+"New Hampshire",346,2,1023164
+"New York",347,20,1021107
+"California",348,39,1018728
+"Texas",349,34,1012635
+"Illinois",350,13,1012032
+"Hawaii",351,2,1004578
+"California",352,40,992933
+"Florida",353,26,990215
+"Nevada",354,4,988551
+"Texas",355,35,983277
+"Missouri",356,7,983214
+"Maryland",357,7,979277
+"Alabama",358,6,976725
+"Washington",359,9,972213
+"Massachusetts",360,8,971896
+"New York",361,21,971267
+"Pennsylvania",362,14,971114
+"Michigan",363,11,970936
+"California",364,41,968413
+"Ohio",365,13,961312
+"Virginia",366,10,959884
+"Oregon",367,5,959381
+"Colorado",368,7,956750
+"Texas",369,36,955573
+"Indiana",370,8,954583
+"Florida",371,27,952835
+"Oklahoma",372,5,952255
+"North Carolina",373,13,950853
+"Iowa",374,4,947404
+"Georgia",375,13,946568
+"California",376,42,945074
+"Arizona",377,9,939442
+"Illinois",378,14,936960
+"Wisconsin",379,7,932970
+"New Jersey",380,11,932866
+"Texas",381,37,929388
+"New York",382,22,926067
+"Arkansas",383,4,924922
+"South Carolina",384,7,923451
+"California",385,43,922834
+"Florida",386,28,918175
+"Minnesota",387,7,916635
+"Texas",388,38,904600
+"Tennessee",389,9,904334
+"Pennsylvania",390,15,904058
+"California",391,44,901616
+"Idaho",392,3,892175
+"Ohio",393,14,890002
+"Michigan",394,12,886339
+"Florida",395,29,885948
+"New York",396,23,884887
+"California",397,45,881353
+"Texas",398,39,881100
+"North Carolina",399,14,880319
+"Georgia",400,14,876351
+"Illinois",401,15,872262
+"Kansas",402,4,870525
+"Washington",403,10,869573
+"Virginia",404,11,868248
+"New Mexico",405,3,865737
+"California",406,46,861980
+"Kentucky",407,6,859016
+"Texas",408,40,858790
+"Massachusetts",409,9,857132
+"Florida",410,30,855907
+"Mississippi",411,4,851646
+"New Jersey",412,12,851586
+"Missouri",413,8,851488
+"Maryland",414,8,848079
+"New York",415,24,847215
+"Pennsylvania",416,16,845669
+"California",417,47,843441
+"Nebraska",418,3,843334
+"Connecticut",419,5,842377
+"Indiana",420,9,841863
+"Montana",421,2,841237
+"Utah",422,5,840599
+"Arizona",423,10,840263
+"Louisiana",424,6,838396
+"Texas",425,41,837582
+"Colorado",426,8,828570
+"Ohio",427,15,828546
+"Florida",428,31,827837
+"California",429,48,825682
+"Alabama",430,7,825483
+"North Carolina",431,15,819532
+"Texas",432,42,817396
+"Illinois",433,16,815927
+"Georgia",434,15,815839
+"Michigan",435,13,815314
+"New York",436,25,812620
+"Tennessee",437,10,808861
+"California",438,49,808656
+"Wisconsin",439,8,807976
+"Rhode Island",440,2,802203
+"Florida",441,32,801550
+"South Carolina",442,8,799732
+"Texas",443,43,798161
+"Pennsylvania",444,17,794367
+"Delaware",445,2,794223
+"Minnesota",446,8,793829
+"Virginia",447,12,792598
+"California",448,50,792318
+"Washington",449,11,786559
+"New Jersey",450,13,783345
+"Oregon",451,6,783331
+"New York",452,26,780740
+"Texas",453,44,779810
+"Oklahoma",454,6,777513
+"Florida",455,33,776881
+"California",456,51,776627
+"Ohio",457,16,775034
+"Massachusetts",458,10,766642
+"North Carolina",459,16,766602
+"Illinois",460,17,766430
+"Nevada",461,5,765728
+"Georgia",462,16,763147
+"Texas",463,45,762284
+"California",464,52,761545
+"Arizona",465,11,760046
+"Michigan",466,14,754834
+"Florida",467,34,753685
+"Indiana",468,10,752985
+"New York",469,27,751268
+"Missouri",470,9,750942
+"Pennsylvania",471,18,748937
+"Maryland",472,9,747935
+"California",473,53,747038
+"Texas",474,46,745528
+"Iowa",475,5,733856
+"California",476,54,733074
+"Florida",477,35,731834
+"Tennessee",478,11,731642
+"Colorado",479,9,730730
+"Texas",480,47,729494
+"Virginia",481,13,729085
+"Ohio",482,17,728018
+"Kentucky",483,7,726001
+"New Jersey",484,14,725237
+"New York",485,28,723940
+"Illinois",486,18,722597
+"North Carolina",487,17,720097
+"California",488,55,719622
+"Washington",489,12,718027
+"Georgia",490,17,716852
+"Arkansas",491,5,716442
+"Alabama",492,8,714889
+"Texas",493,48,714134
+"West Virginia",494,3,712653
+"Wisconsin",495,9,712568
+"Florida",496,36,711215
+"Louisiana",497,7,708574
+"Pennsylvania",498,19,708423
+"California",499,56,706654
+"South Carolina",500,9,705297

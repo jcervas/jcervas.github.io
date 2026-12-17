@@ -240,6 +240,10 @@ stopifnot(identical(ord500$state[seq_len(nrow(res$wls$order))], res$wls$order$st
 write.csv(data.frame(seat = ord500$seat, state = ord500$state,
                      nth_seat = ord500$nth, priority_value = round(ord500$pv)),
           "out/priority.csv", row.names = FALSE)
+# The same list laid out like the Census Bureau's Table B1.
+write.csv(setNames(data.frame(ord500$state, ord500$seat, ord500$nth, round(ord500$pv)),
+                   c("State", "Priority Value Rank", "Next Seat Number", "Priority Value")),
+          "out/priority-list-to-500.csv", row.names = FALSE)
 
 # Electoral College on the 2024 map
 ec <- function(ev) {
