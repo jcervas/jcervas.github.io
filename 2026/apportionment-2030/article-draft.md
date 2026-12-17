@@ -9,7 +9,10 @@ status: DRAFT — numbers filled from Vintage 2025 (first pass). Rerun on Vintag
 Release-day checklist
 1. Download NST-EST2026-alldata.csv (popest "State Population Totals" 2020–2026).
 2. python3 project_2030.py NST-EST2026-alldata.csv
-3. Replace the Vintage 2025 tables and figures with out/numbers.md.
+3. Replace the Vintage 2025 tables and figures with out/numbers.md. The article
+   reports one projection, the long trend (numbers.md's "2030 (long trend)"
+   column and long-run rows); the 3-yr and compound results go only in the
+   footnote on method, which must say where they differ.
 4. Fill the 2030 row of the regional table from out/numbers.md (or out/regions.csv).
 5. Re-read the "expected" claims (marked ⚠) — delete any the data contradicts.
 
@@ -53,35 +56,36 @@ Virginia, Hawaii and Mississippi.
 
 Apportionment, however, depends on relative rather than absolute growth. A
 state can grow and still lose a seat if others grow faster. To project to
-April 1, 2030, I extend the observed trends forward three ways: the average
-annual change since 2020; the average over just the last three years, which
-captures the post-pandemic rebound in immigration and its recent slowdown;
-and a compound-growth version. I then apply the Huntington–Hill
-method the Census Bureau uses to divide the 435 seats.
+April 1, 2030, I extend each state's average annual change since 2020 forward
+to census day, then apply the Huntington–Hill method the Census Bureau uses to
+divide the 435 seats.^[I also tried two alternatives: the average change over
+just the last three years, which captures the post-pandemic rebound in
+immigration and its recent slowdown, and constant percentage (compound) growth.
+They move the same seats, with two exceptions under the three-year trend:
+Georgia does not gain a seat and New York loses one instead of two.]
 
-| State | 2020 | If apportioned today | 2030 (long trend) | 2030 (3-yr trend) | 2030 (compound) |
-|---|---:|---:|---:|---:|---:|
-| Texas | 38 | +2 | +4 | +4 | +4 |
-| Florida | 28 | +2 | +3 | +3 | +3 |
-| Arizona | 9 | +1 | +1 | +1 | +1 |
-| Georgia | 14 | — | +1 | — | +1 |
-| Idaho | 2 | +1 | +1 | +1 | +1 |
-| North Carolina | 14 | — | +1 | +1 | +1 |
-| Utah | 4 | +1 | +1 | +1 | +1 |
-| Illinois | 17 | -1 | -1 | -1 | -1 |
-| Minnesota | 8 | -1 | -1 | -1 | -1 |
-| Oregon | 6 | -1 | -1 | -1 | -1 |
-| Pennsylvania | 17 | — | -1 | -1 | -1 |
-| Rhode Island | 2 | -1 | -1 | -1 | -1 |
-| Wisconsin | 8 | — | -1 | -1 | -1 |
-| New York | 26 | -1 | -2 | -1 | -2 |
-| California | 52 | -2 | -4 | -4 | -4 |
+| State | 2020 seats | If apportioned today | Projected 2030 change |
+|---|---:|---:|---:|
+| Texas | 38 | +2 | +4 |
+| Florida | 28 | +2 | +3 |
+| Arizona | 9 | +1 | +1 |
+| Georgia | 14 | — | +1 |
+| Idaho | 2 | +1 | +1 |
+| North Carolina | 14 | — | +1 |
+| Utah | 4 | +1 | +1 |
+| Illinois | 17 | -1 | -1 |
+| Minnesota | 8 | -1 | -1 |
+| Oregon | 6 | -1 | -1 |
+| Pennsylvania | 17 | — | -1 |
+| Rhode Island | 2 | -1 | -1 |
+| Wisconsin | 8 | — | -1 |
+| New York | 26 | -1 | -2 |
+| California | 52 | -2 | -4 |
 
-The pattern is consistent across all three methods. Texas gains four seats,
-reaching 42, and Florida gains three, reaching 31. Arizona, Idaho, North Carolina and Utah each gain one,
-and Georgia gains one under two of the three methods. California loses four seats, the largest loss in its
+Texas gains four seats, reaching 42, and Florida gains three, reaching 31.
+Arizona, Georgia, Idaho, North Carolina and Utah each gain one. California loses four seats, the largest loss in its
 history and the second decade in a row it has lost representation, after losing
-its first-ever seat in 2020. New York loses one or two. Illinois, Minnesota,
+its first-ever seat in 2020. New York loses two. Illinois, Minnesota,
 Oregon, Pennsylvania, Rhode Island and Wisconsin each lose one. Rhode Island
 would be left with a single seat.
 
@@ -103,7 +107,7 @@ the only state whose seat count the pandemic changed.^[Jonathan R. Cervas
 and Bernard Grofman, "[The Unanticipated Effect of COVID-19 on House
 Apportionment](/publications/covid-house-apportionment/)," *Social Science
 Quarterly* 102, no. 5 (2021): 2432–2434,
-<https://doi.org/10.1111/ssqu.13058>.] Under the long-run trend, the 435th seat goes to
+<https://doi.org/10.1111/ssqu.13058>.] Under the projection, the 435th seat goes to
 Michigan, which keeps its 13th seat with about 60,000 people to spare. The first
 state left out is Tennessee, which would need roughly 46,000 more residents
 for a 10th seat. Wisconsin would need about 51,000 more to keep its 8th seat. Next come New York (25th seat, about 128,000 short) and
@@ -157,7 +161,7 @@ states, those transfers have moved in a single direction.
 | **2030 (proj.)** | **72** | **88** | **173** | **102** | **160** |
 
 *Seats by Census region. 1960–2020: Census Bureau apportionment series.
-2030: projection from Vintage 2025 estimates (long-run trend).*
+2030: projection from Vintage 2025 estimates.*
 
 ![House seats by Census region, 1960–2030 (projected)](seats-by-region.svg)
 
@@ -215,9 +219,7 @@ before a single voter changes their mind.
 |---|---:|---:|---:|---:|---:|
 | 2024 actual (2020 apportionment) | 312 | 226 | 270 | 40 | 266 |
 | If apportioned today (V2025) | 319 | 219 | 263 | 42 | 261 |
-| 2030, long-run trend | 322 | 216 | 258 | 44 | 260 |
-| 2030, 3-yr trend | 321 | 217 | 259 | 44 | 261 |
-| 2030, compound | 322 | 216 | 258 | 44 | 260 |
+| 2030 projection | 322 | 216 | 258 | 44 | 260 |
 
 The bigger story concerns the Democrats' most reliable path to 270. In 2024,
 the "blue wall" (every Harris state plus Michigan, Pennsylvania, Wisconsin
@@ -279,9 +281,7 @@ a single presidential year.
 |---|---:|---:|---:|---:|---:|
 | 2020 apportionment | 274 | 132 | 132 | 340 | 198 |
 | If apportioned today (V2025) | 268 | 136 | 134 | 335 | 203 |
-| 2030, long-run trend | 266 | 137 | 135 | 333.5 | 204.5 |
-| 2030, 3-yr trend | 266 | 137 | 135 | 333.5 | 204.5 |
-| 2030, compound | 266 | 137 | 135 | 333.5 | 204.5 |
+| 2030 projection | 266 | 137 | 135 | 333.5 | 204.5 |
 
 The results show something the presidential map hides. Even before
 2026, when Republicans held the Senate 53–47, the states with two
