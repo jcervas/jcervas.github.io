@@ -36,3 +36,10 @@ drawn), and changed states are outlined in their color; unchanged states are fad
 `solver.*.js`, `studio.worker.*.js`, `studio.json`) headless in Node with the projected seats as
 custom seat counts, using the studio's default settings (hand-drawn slots, padding 2, area divisor
 2.9, 200 sample points per seat, seed 20221108).
+
+Publishing. On jonathancervas.com (Jekyll) use `article-draft.md` as is: the two `<picture>`
+elements show the split (east over west) map and cartogram on screens up to 1024px and the
+whole-country versions on wider ones; copy the four `seat-*.svg` files and `seats-by-region.svg`
+next to the post. Medium takes neither SVG nor screen-size switching, so `export_png.js` (run by
+make_figures.py, uses Playwright) writes PNG copies of every figure to `png/`: whole-country
+versions at 2x, split versions at 3x. Upload one version of each figure to Medium.

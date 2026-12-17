@@ -78,7 +78,10 @@ the scale of the shift is easier to see. Each cell is one seat. The shaded
 cells are the seats that move: Texas adds four, Florida three, and California
 gives up four of its 52.
 
-![Cartogram of the projected 2030 House, one cell per seat](seat-cartogram.svg)
+<picture>
+  <source media="(max-width: 1024px)" srcset="seat-cartogram-split.svg">
+  <img src="seat-cartogram.svg" alt="Cartogram of the projected 2030 House, one cell per seat, with the seats gained and lost shaded" style="width:100%;height:auto">
+</picture>
 
 The pattern is consistent across all three methods. Texas gains four seats,
 reaching 42, and Florida gains three, reaching 31. Arizona, Idaho, North Carolina and Utah each gain one,

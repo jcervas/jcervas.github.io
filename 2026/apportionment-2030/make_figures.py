@@ -77,6 +77,7 @@ while (j := body.find("^[", i)) >= 0:
     out += f'<sup id="r{n}"><a href="#n{n}">{n}</a></sup>'; i = k + 1
 body = (out + body[i:]).replace("⚠", "<mark>⚠ check</mark>")
 body = re.sub(r"<picture>.*?seat-change-map\.svg.*?</picture>", "![map](seat-change-map.svg)", body, flags=re.S)
+body = re.sub(r"<picture>.*?seat-cartogram\.svg.*?</picture>", "![cartogram](seat-cartogram.svg)", body, flags=re.S)
 for f, (svg, cap) in caps.items():
     body = re.sub(r"!\[[^\]]*\]\(" + re.escape(f) + r"\)",
                   lambda m: f'<figure style="margin:20px 0">{svg}<figcaption style="font:13px/1.4 Inter,system-ui,sans-serif;opacity:.75">{cap}</figcaption></figure>', body)
@@ -100,4 +101,5 @@ page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 </main>
 </body></html>'''
 open(P("out", "draft.html"), "w").write(page)
+subprocess.run(["node", P("export_png.js")], check=True)
 print(f"Vintage {V}: wrote seats-by-region.svg, seat-change-map.svg, out/draft.html")
