@@ -208,7 +208,7 @@ the House. In 1960, the Northeast and Midwest held a majority on their own,
 
 **The Northeast has never stopped declining.** Its share of the national
 population has fallen at every census since 1910. New York alone has lost 15 seats since 1960, from 41 to 26. 
-It is projected to lose one more.
+It is projected to lose one more, and possibly two.
 
 **What's new in the 2030s is the West.** For six decades the West gained
 seats alongside the South, largely because of California. California lost
