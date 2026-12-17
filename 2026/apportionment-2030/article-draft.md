@@ -30,6 +30,11 @@ Bureau's NST-EST2025-ALLDATA.csv. Replace all
 of them when Vintage 2026 is out.
 -->
 
+<div class="dev-note" style="margin:0 0 1.5em;padding:.75em 1em;border-left:4px solid #b3261e;background:rgba(179,38,30,.06);font:15px/1.5 Inter,system-ui,sans-serif">
+<span style="display:inline-block;margin:0 .5em .25em 0;padding:.15em .6em;border-radius:4px;background:#b3261e;color:#fff;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Developing story</span>
+This story has not yet been published. If you'd like to run it in your publication, please contact Jonathan Cervas at <a href="mailto:cervas@cmu.edu">cervas@cmu.edu</a>.
+</div>
+
 On [[release date]], the Census Bureau released its Vintage 2026 population
 estimates, the sixth annual update since the 2020 Census. With the next
 census a little over three years away, the trends are now established enough to give a reasonably
