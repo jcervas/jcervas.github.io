@@ -1,0 +1,335 @@
+---
+title: "The 2030 Apportionment Comes into Focus"
+author: Jonathan Cervas
+date: 2026-12-XX   # set on release day
+status: DRAFT — numbers filled from Vintage 2025 (first pass). Rerun on Vintage 2026 and update every figure.
+---
+
+<!--
+Release-day checklist
+1. Download NST-EST2026-alldata.csv (popest "State Population Totals" 2020–2026).
+2. python3 project_2030.py NST-EST2026-alldata.csv
+3. Replace the Vintage 2025 tables and figures with out/numbers.md.
+4. Fill the 2030 row of the regional table from out/numbers.md (or out/regions.csv).
+5. Re-read the "expected" claims (marked ⚠) — delete any the data contradicts.
+
+FIRST PASS: every number below is from Vintage 2025 (July 1, 2025), from the Census
+Bureau's NST-EST2025-ALLDATA.csv. Replace all
+of them when Vintage 2026 is out.
+-->
+
+On [[release date]], the Census Bureau released its Vintage 2026 population
+estimates, the sixth annual update since the 2020 Census. With the next
+census a little over three years away, the trends are now established enough to give a reasonably
+clear picture of what the 2030 apportionment of the House of
+Representatives, and so the Electoral College for the 2032, 2036 and 2040
+presidential elections, is likely to look like.
+
+The short version: the shift of political power from the Northeast, Midwest
+and California toward the South and Mountain West is continuing, and if
+anything it is accelerating. Twelve seats are on track to change states, and
+ten of the twelve losses come from states Kamala Harris carried in 2024.
+
+The cartogram below draws each state in proportion to its seats rather than
+its land area, so every seat gets the same space. Each cell is one seat, and
+the shaded cells are the seats that move: Texas adds four, Florida three, and
+California gives up four of its 52.
+
+<picture>
+  <source media="(max-width: 1024px)" srcset="seat-cartogram-split.svg">
+  <img src="seat-cartogram.svg" alt="Cartogram of the projected 2030 House, one cell per seat, with the seats gained and lost shaded" style="width:100%;height:auto">
+</picture>
+
+## The numbers
+
+The 50 states had an estimated 341.1 million residents on July 1, 2025, up
+3.1% from the April 2020 estimates base. Growth was uneven. Idaho (+10.4%),
+Florida (+8.9%), South Carolina and Texas (+8.8% each) and Utah (+8.2%) grew
+fastest in percentage terms, while Texas (+2.56 million) and Florida (+1.92
+million) added the most people, followed by North Carolina (+757,000) and
+Georgia (+589,000). Seven states had fewer residents than in 2020: New York
+(−201,000), California (−200,000), Illinois (−103,000), Louisiana, West
+Virginia, Hawaii and Mississippi.
+
+Apportionment, however, depends on relative rather than absolute growth. A
+state can grow and still lose a seat if others grow faster. To project to
+April 1, 2030, I extend the observed trends forward three ways: the average
+annual change since 2020; the average over just the last three years, which
+captures the post-pandemic rebound in immigration and its recent slowdown;
+and a compound-growth version. I then apply the Huntington–Hill
+method the Census Bureau uses to divide the 435 seats.
+
+| State | 2020 | If apportioned today | 2030 (long trend) | 2030 (3-yr trend) | 2030 (compound) |
+|---|---:|---:|---:|---:|---:|
+| Texas | 38 | +2 | +4 | +4 | +4 |
+| Florida | 28 | +2 | +3 | +3 | +3 |
+| Arizona | 9 | +1 | +1 | +1 | +1 |
+| Georgia | 14 | — | +1 | — | +1 |
+| Idaho | 2 | +1 | +1 | +1 | +1 |
+| North Carolina | 14 | — | +1 | +1 | +1 |
+| Utah | 4 | +1 | +1 | +1 | +1 |
+| Illinois | 17 | -1 | -1 | -1 | -1 |
+| Minnesota | 8 | -1 | -1 | -1 | -1 |
+| Oregon | 6 | -1 | -1 | -1 | -1 |
+| Pennsylvania | 17 | — | -1 | -1 | -1 |
+| Rhode Island | 2 | -1 | -1 | -1 | -1 |
+| Wisconsin | 8 | — | -1 | -1 | -1 |
+| New York | 26 | -1 | -2 | -1 | -2 |
+| California | 52 | -2 | -4 | -4 | -4 |
+
+The pattern is consistent across all three methods. Texas gains four seats,
+reaching 42, and Florida gains three, reaching 31. Arizona, Idaho, North Carolina and Utah each gain one,
+and Georgia gains one under two of the three methods. California loses four seats, the largest loss in its
+history and the second decade in a row it has lost representation, after losing
+its first-ever seat in 2020. New York loses one or two. Illinois, Minnesota,
+Oregon, Pennsylvania, Rhode Island and Wisconsin each lose one. Rhode Island
+would be left with a single seat.
+
+These results are close to the projection on my [2020–2030 apportionment
+map](https://jonathancervas.com/maps/apportionment-2020-2030/), which fits a
+linear trend to resident population and moves 13 seats. That version also gives
+Tennessee a seat and takes a second seat from Illinois. Here, with each state's
+overseas count added, Tennessee is the first state left out and Illinois keeps
+its 16th seat, both by small margins.
+
+### Seats on the bubble
+
+Rounding rules matter. Because seats come in whole numbers, the last few
+seats are often decided by small margins. In 2020, New York missed keeping
+a seat by 89 people. That margin was small enough that, as Bernard Grofman
+and I showed, New York would have kept the seat if not for its
+disproportionate share of COVID-19 deaths before Census Day, which made it
+the only state whose seat count the pandemic changed.^[Jonathan R. Cervas
+and Bernard Grofman, "[The Unanticipated Effect of COVID-19 on House
+Apportionment](/publications/covid-house-apportionment/)," *Social Science
+Quarterly* 102, no. 5 (2021): 2432–2434,
+<https://doi.org/10.1111/ssqu.13058>.] Under the long-run trend, the 435th seat goes to
+Michigan, which keeps its 13th seat with about 60,000 people to spare. The first
+state left out is Tennessee, which would need roughly 46,000 more residents
+for a 10th seat. Wisconsin would need about 51,000 more to keep its 8th seat. Next come New York (25th seat, about 128,000 short) and
+Illinois, which keeps its 16th by about 86,000. With three and a half years of growth still to
+come, and with immigration policy changing faster than at any time in
+recent memory, the states in this range should be considered toss-ups.
+
+| Seat # | State | Its seat | Margin (people) |
+|---:|---|---:|---:|
+| 431 | North Carolina | 15 | keeps unless 157,205 fewer |
+| 432 | Texas | 42 | keeps unless 446,291 fewer |
+| 433 | Georgia | 15 | keeps unless 109,072 fewer |
+| 434 | Illinois | 16 | keeps unless 86,122 fewer |
+| 435 | Michigan | 13 | keeps unless 60,423 fewer |
+| 436 | Tennessee | 10 | needs 45,894 more |
+| 437 | New York | 25 | needs 127,629 more |
+| 438 | California | 49 | needs 311,115 more |
+| 439 | Wisconsin | 8 | needs 51,098 more |
+| 440 | Texas | 43 | needs 569,480 more |
+
+Two caveats apply. First, the annual estimates count residents only, but
+the official apportionment count also includes overseas federal employees
+and their dependents (348,698 people in the 50 states in 2020). I add each
+state's 2020 overseas count to every year's estimate and hold it constant.
+That number will change by 2030, and at the margin it can decide a seat.
+Second, the estimates rely heavily on net international migration,
+which has swung sharply since 2022 and is the component most likely to be
+revised. A sustained drop in immigration slows growth most in states with
+large immigrant populations, including California, New York, New Jersey and
+Florida, as well as Texas. Any proposal to exclude noncitizens or
+undocumented immigrants from the apportionment base would shift the
+results further. (See my earlier work on [excluding undocumented immigrants
+from apportionment](/publications/excluding-undocumented-apportionment/).)
+
+## The long view: seventy years of regional shift
+
+The 2030 numbers continue one of the steadiest trends in American politics.
+Since the House was fixed at 435 seats, every reapportionment has been a
+zero-sum transfer between states. Since 1960, the first census with fifty
+states, those transfers have moved in a single direction.
+
+| Census | Northeast | Midwest | South | West | NE + MW |
+|---|---:|---:|---:|---:|---:|
+| 1960 | 108 | 125 | 133 | 69 | 233 |
+| 1970 | 104 | 121 | 134 | 76 | 225 |
+| 1980 | 95 | 113 | 142 | 85 | 208 |
+| 1990 | 88 | 105 | 149 | 93 | 193 |
+| 2000 | 83 | 100 | 154 | 98 | 183 |
+| 2010 | 78 | 94 | 161 | 102 | 172 |
+| 2020 | 76 | 91 | 164 | 104 | 167 |
+| **2030 (proj.)** | **72** | **88** | **173** | **102** | **160** |
+
+*Seats by Census region. 1960–2020: Census Bureau apportionment series.
+2030: projection from Vintage 2025 estimates (long-run trend).*
+
+![House seats by Census region, 1960–2030 (projected)](seats-by-region.svg)
+
+Three features of this record frame the 2030 projection.
+
+**It is a ratchet, not a cycle.** Between 1960 and 2020, 75 seats changed
+states, more than one in six seats in the House. Almost every state moved in only one
+direction over those six decades. No single reapportionment looked dramatic:
+the largest moved fewer than 20 seats. Taken together, they reshaped
+the House. In 1960, the Northeast and Midwest held a majority on their own,
+233 of 435 seats. By 2020 they held 167, or 38%. The 2030 projection takes them to
+160, or 36.8%, the lowest share in the history of the 435-seat House.
+
+**The Northeast has never stopped declining.** Its share of the national
+population has fallen at every census since 1910, the only region with
+no reversal. New York alone has lost 15 seats since 1960, from 41 to 26. 
+It is projected to lose one or two more.
+
+**What's new in the 2030s is the West.** For six decades the West gained
+seats alongside the South, largely because of California. California lost
+its first-ever seat in 2020, and is projected to lose four more. Oregon,
+which gained a seat in 2020, gives one back. For the first time since at
+least 1910, the West as a whole is projected to *lose* seats, falling from 104 to 102. Gains
+in Arizona, Idaho and Utah are not enough to offset California. The South, led by Texas, Florida, North Carolina
+and Georgia, is now the main destination for reapportioned seats. Under the
+projection, the South gains nine seats and holds 173, or 39.8% of the House, compared with
+133 (31%) in 1960. It is the only region that gains.
+
+This matters for the partisan story below. Earlier shifts moved seats out
+of the Northeast and Midwest and spread them across the South and West, into
+states such as California, Arizona, Nevada and Colorado that became Democratic
+strongholds or battlegrounds. The 2030 shift is more concentrated.
+California's decline means the West no longer offsets the movement toward
+Texas and Florida.
+
+I have mapped every seat that changed states between 1960 and 2020
+[here](https://jonathancervas.com/maps/regional-shifts/), and the projected
+2020–2030 changes
+[here](https://jonathancervas.com/maps/apportionment-2020-2030/).
+
+## What it means for the Electoral College
+
+Each state's electoral votes equal its House seats plus two, so every seat
+that moves also moves one electoral vote. The new numbers would first apply
+in the 2032 presidential election.
+
+The simplest way to measure the partisan consequences is to hold the 2024
+map fixed and apply the new allocation. In 2024, Donald Trump won 312
+electoral votes to Kamala Harris's 226. Under the projected 2030
+apportionment, the same states would give Trump 322 and Harris 216,
+a net swing of 10 electoral votes toward the Republican coalition,
+before a single voter changes their mind.
+
+| Scenario | Trump 2024 states | Harris 2024 states | Blue wall (Harris + MI/PA/WI + NE-2) | Texas EV | Harris states + Texas |
+|---|---:|---:|---:|---:|---:|
+| 2024 actual (2020 apportionment) | 312 | 226 | 270 | 40 | 266 |
+| If apportioned today (V2025) | 319 | 219 | 263 | 42 | 261 |
+| 2030, long-run trend | 322 | 216 | 258 | 44 | 260 |
+| 2030, 3-yr trend | 321 | 217 | 259 | 44 | 261 |
+| 2030, compound | 322 | 216 | 258 | 44 | 260 |
+
+The bigger story concerns the Democrats' most reliable path to 270. In 2024,
+the "blue wall" (every Harris state plus Michigan, Pennsylvania, Wisconsin
+and Nebraska's 2nd District) was worth exactly 270 electoral votes, the bare
+minimum. Under the projection it is worth 258, twelve short. **For the first time
+in decades, a Democrat could sweep the industrial Midwest and still lose.** A
+Democratic path to 270 in 2032 would require winning at least one Sun Belt
+state, such as Arizona, Georgia, Nevada or North Carolina, in addition to
+the Rust Belt. (Nevada would add 6 votes; the others gain seats themselves.)
+
+### Texas: the biggest winner, and now a battleground?
+
+The fixed-2024-map exercise assumes the states gaining seats stay
+Republican. The November 2026 midterms challenge that assumption most directly
+in the state that matters most. ⚠ [verify against certified results] Democrats won both
+top races in Texas: James Talarico defeated Ken Paxton for the U.S. Senate
+by about 12 points, the first Democratic Senate win in Texas since 1988, and
+Gina Hinojosa defeated Gov. Greg Abbott by about 7 points, the first
+Democratic governor since Ann Richards. Democrats also won the Texas House,
+as part of a national wave that gave them both chambers of Congress.
+
+Texas is the single largest beneficiary of reapportionment. It has 40 electoral
+votes now and is projected to have 44 after 2030. If Texas is genuinely
+competitive, the partisan meaning of the Sun Belt shift changes. Under
+the projection, the 2024 Harris states plus Texas total 260 electoral
+votes, 10 short of 270, compared with 258 for the blue wall. Adding Michigan to
+Texas would be enough: 275. The same migration that weakens the blue wall would give
+Democrats a new path to 270 that runs through Texas.
+
+Caution is warranted. A midterm wave against the incumbent president's party is not a
+presidential baseline. Paxton was an unusually weak nominee, and
+Democrats have come close in Texas before without winning: Beto O'Rourke lost
+the 2018 Senate race by 2.6 points, and Trump carried the state by 5.6 in 2020 and
+by nearly 14 in 2024. Turnout and the electorate are different in
+presidential years. Still, the lesson for apportionment is clear:
+**seats follow people, and people do not carry fixed partisanship with them.**
+Texas's growth is concentrated in Houston, Dallas–Fort Worth, Austin and San
+Antonio, the places where the 2026 Democratic margins were built.
+Reapportionment determines how much Texas is worth. Whether those votes are
+Republican is now an open question.
+
+### A thought experiment: the Senate's Electoral College
+
+One more way to read the map is to allocate each state's electoral votes by its
+Senate delegation instead of a presidential result. States with two
+Democratic senators go to the Democrats, states with two Republicans go to
+the Republicans, and the ten states with split delegations (Alaska, Iowa,
+Kansas, Mississippi, North Carolina, Ohio, Pennsylvania, South Carolina,
+Texas and Wisconsin) are divided evenly. The District of Columbia, which has
+no senators, is counted Democratic. ⚠ [Update when certified: Mississippi's
+Class II race was separated by about 0.1 points, and Alaska went to
+ranked-choice tabulation. If Hyde-Smith holds Mississippi, it moves to
+the Republican column and the split-state list shrinks to nine.] Senate delegations are a lagging,
+staggered measure of partisanship: every senator was elected in one of the last three
+cycles, with incumbency built in. That makes them a useful check on
+a single presidential year.
+
+| Scenario | Both senators D (+DC) | Both R | Split states | D (splits halved) | R (splits halved) |
+|---|---:|---:|---:|---:|---:|
+| 2020 apportionment | 274 | 132 | 132 | 340 | 198 |
+| If apportioned today (V2025) | 268 | 136 | 134 | 335 | 203 |
+| 2030, long-run trend | 266 | 137 | 135 | 333.5 | 204.5 |
+| 2030, 3-yr trend | 266 | 137 | 135 | 333.5 | 204.5 |
+| 2030, compound | 266 | 137 | 135 | 333.5 | 204.5 |
+
+The results show something the presidential map hides. Even before
+2026, when Republicans held the Senate 53–47, the states with two
+Democratic senators plus D.C. added up to exactly 270 electoral votes. The Senate's
+small-state bias gave Republicans the chamber, but Democratic senators
+represented the larger states. After the 2026 elections, with Democrats
+holding 56 seats, states with two Democratic senators total 274 electoral votes
+under the current apportionment, but only 266 under the 2030 projection, falling below
+270. When the split states are divided, the total is 333.5 to 204.5, down from
+340 to 198. Reapportionment cuts the Democratic Senate map by roughly
+seven electoral votes.
+
+Texas shows the tension clearly. Under this approach, the state that gains the
+most seats in 2030 contributes 22 of its projected 44 electoral votes to each side,
+because the new seats come from population growth that is now electing
+Democrats statewide. Reapportionment moves electoral votes toward the
+Sun Belt, but the 2026 Senate map suggests those votes are no longer
+reliably Republican.
+
+Three points help put this in context:
+
+1. **The coalitions are not fixed.** The states gaining population are not
+   uniformly Republican. Arizona, Georgia and North Carolina are
+   competitive, and, after 2026, perhaps Texas as well.
+   Migration changes the composition of the electorate in gaining states as
+   well as their size. Holding the 2024 map fixed measures where the seats
+   go, not how the next election will turn out.
+2. **The Electoral College bias is distinct from apportionment.**
+   Apportionment shifts which states matter. The Electoral College's
+   partisan bias depends on how close the tipping-point state is relative to the
+   national vote. Moving seats from safe blue California to safe red Texas
+   leaves the tipping point unchanged but raises the vote threshold
+   Democrats need in their remaining battlegrounds.
+3. **The House follows the same pattern, mediated by redistricting.** New seats in Texas and
+   Florida will be drawn by Republican legislatures, and the losses in
+   California, New York and Illinois will be absorbed by maps drawn by
+   commissions or Democratic legislatures. The mid-decade redistricting
+   wars of 2025–26 suggest that every party will treat each new seat as
+   an opportunity. A Democratic Texas House and governor would also
+   change who draws the state's new districts in 2031.
+
+## Bottom line
+
+With four years of data left before the 2030 Census, the direction is clear,
+and only the exact margins remain uncertain. The Census Bureau's 2026
+estimates point to 12 seats changing hands, a net 10-electoral-vote
+shift toward states Trump won in 2024, and a blue wall that is no longer
+enough on its own.
+
+*Data and code: [project_2030.py](project_2030.py). Projections are
+extrapolations, not forecasts. Comments and corrections are welcome.*
