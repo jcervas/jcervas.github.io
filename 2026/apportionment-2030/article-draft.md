@@ -21,6 +21,8 @@ Release-day checklist
    prior vintage. Say which projected seats differ and how the
    projected populations moved.
 4. Fill the 2030 row of the regional table from out/numbers.md (or out/regions.csv).
+4b. When pasting into the website page (jcervas/maps apportionment/vintage-2026-projections/index.md),
+   keep its <style> block: it caps the class="carto" cartogram images at 400px below 1024px.
 5. Re-read the "expected" claims (marked ⚠) — delete any the data contradicts.
 
 FIRST PASS: every number below is from Vintage 2025 (July 1, 2025), from the Census
@@ -47,7 +49,7 @@ California gives up four of its 52.
 
 <picture>
   <source media="(max-width: 1024px)" srcset="seat-cartogram-split.svg">
-  <img src="seat-cartogram.svg" alt="Cartogram of the projected 2030 House, one cell per seat, with the seats gained and lost shaded" style="width:100%;height:auto">
+  <img class="carto" src="seat-cartogram.svg" alt="Cartogram of the projected 2030 House, one cell per seat, with the seats gained and lost shaded" style="width:100%;height:auto">
 </picture>
 
 ## The numbers
@@ -232,7 +234,7 @@ The cartogram below shows every seat that changed states between 1960 and
 
 <picture>
   <source media="(max-width: 1024px)" srcset="seat-cartogram-1960-split.svg">
-  <img src="seat-cartogram-1960.svg" alt="Cartogram of the House, one cell per seat, with the seats gained and lost between the 1960 and 2020 apportionments shaded" style="width:100%;height:auto">
+  <img class="carto" src="seat-cartogram-1960.svg" alt="Cartogram of the House, one cell per seat, with the seats gained and lost between the 1960 and 2020 apportionments shaded" style="width:100%;height:auto">
 </picture>
 
 *Each cell is one seat. Teal cells are seats gained and orange cells seats lost
