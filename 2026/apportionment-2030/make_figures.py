@@ -60,15 +60,17 @@ if os.path.exists(P("out", "prior_vintage.csv")):
         if len(pick) >= 14: break
         pick.add(q["st"])
     rows = sorted([q for q in rows if q["st"] in pick], key=lambda q: q["d"])
-    m = max(1, max(abs(q["d"]) for q in rows) * 1.3)
-    lo, hi, step = -m, m, (1 if m <= 4.5 else 2)
+    dmin, dmax = min(q["d"] for q in rows), max(q["d"] for q in rows)
+    lo, hi = min(0, dmin) * 1.3, max(0, dmax) * 1.3
+    span = max(hi - lo, 1); lo, hi = min(lo, -0.35 * span), max(hi, 0.35 * span)
+    m = max(-lo, hi); step = 1 if hi - lo <= 4.5 else 2
     W, l, r, t, rh = 640, 195, 30, 32, 26
     H = t + rh * len(rows) + 30
     xs = lambda v: l + (v - lo) / (hi - lo) * (W - l - r)
     INK = "currentColor"
     mn = lambda v, f: f.format(v).replace("-", "\u2212")
     s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Revision to each state\'s projected 2020 to 2030 growth, Vintage {PV} to Vintage {V}, in percentage points" style="width:100%;height:auto;font:13px Inter,system-ui,sans-serif">']
-    v = -(m // step) * step
+    v = -((-lo) // step) * step
     while v <= hi + 1e-9:
         s.append(f'<line x1="{xs(v):.1f}" x2="{xs(v):.1f}" y1="{t-6}" y2="{H-30}" stroke="{INK}" stroke-opacity="{.5 if v == 0 else .12}"/>'
                  f'<text x="{xs(v):.1f}" y="{H-14}" text-anchor="middle" fill="{INK}" fill-opacity=".6">{"0" if v == 0 else mn(v, "{:+.0f}")}</text>')
@@ -151,8 +153,8 @@ page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <style>{css}
 .mw svg,.mn svg{{width:100%;height:auto;display:block}}.mn{{display:none}}
 @media(max-width:1024px){{.mw{{display:none}}.mn{{display:block;max-width:400px;margin:0 auto}}}}</style></head><body><main>
-<div class="draft"><b>Draft.</b> Figures are from the Census Bureau's Vintage {V} estimates. Highlighted items still need checking.</div>
-<h1>{html.escape(title)}</h1><div class="by">Jonathan Cervas · draft, December 2026</div>
+<div class="draft">Figures are from the Census Bureau's Vintage {V} estimates, released December 17, 2026.</div>
+<h1>{html.escape(title)}</h1><div class="by">Jonathan Cervas · December 17, 2026</div>
 {h}
 <ol class="notes">{fnh}</ol>
 </main>
