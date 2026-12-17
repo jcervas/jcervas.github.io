@@ -42,7 +42,7 @@ self.onmessage({ data: { type: "solve", id: 1, params: {
 if (!result) throw new Error("solver returned nothing");
 
 // --- render ---
-const BASE = "#ecebe8", GAIN = "#1f8a70", LOSS = "#d9691e";
+const BASE = "#ecebe8", GAIN = "#1f8a70", LOSS = "#d9691e", GAIN_T = "#cfe8e0", LOSS_T = "#fbe0cc";
 const f1 = (n) => Math.round(n * 10) / 10;
 const ring = (r, q = f1) => "M" + r.map((p) => q(p[0]) + "," + q(p[1])).join("L") + "Z";
 const geomPath = (g) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates)
@@ -82,7 +82,7 @@ for (const b of result.bodies) {
   const all = cellsBy[b.st].cells, hot = pick(all, Math.abs(c), s.centroid);
   const cells = all.map((x, i) => (x && x.length > 2
     ? `<path d="${ring(x, Math.round)}"${hot.has(i) ? ` fill="${c > 0 ? GAIN : LOSS}"` : ""}/>` : "")).join("");
-  body += `<g transform="${tr}"><g clip-path="url(#k-${b.st})" fill="${BASE}" stroke="#ffffff" stroke-width="${sw}">${cells}</g>` +
+  body += `<g transform="${tr}"><g clip-path="url(#k-${b.st})" fill="${c > 0 ? GAIN_T : c < 0 ? LOSS_T : BASE}" stroke="#ffffff" stroke-width="${sw}">${cells}</g>` +
     `<use href="#o-${b.st}" fill="none" stroke="#ffffff" stroke-width="${hw}" stroke-linejoin="round"/></g>`;
   // changed states get an outline in their colour, drawn above everything
   if (c) edges += `<use href="#o-${b.st}" transform="${tr}" fill="none" stroke="${c > 0 ? GAIN : LOSS}" ` +
@@ -100,9 +100,9 @@ for (const b of result.bodies) {
 }
 // legend
 let leg = `<text x="0" y="14" font-size="12" font-weight="600" fill="#595959" letter-spacing="0.06em">ONE CELL PER SEAT · SEATS THAT MOVE, 2020 TO 2030</text>`;
-[[GAIN, "Seat gained"], [LOSS, "Seat lost"], [BASE, "Seat kept"]].forEach(([col, t], i) => {
-  leg += `<rect x="${i * 120}" y="24" width="16" height="12" fill="${col}"/>` +
-    `<text x="${i * 120 + 22}" y="34" font-size="12" fill="#3d4046">${t}</text>`;
+[[GAIN, "Seat gained"], [GAIN_T, "Kept, gaining state"], [LOSS, "Seat lost"], [LOSS_T, "Kept, losing state"], [BASE, "No change"]].forEach(([col, t], i) => {
+  leg += `<rect x="${i * 150}" y="24" width="16" height="12" fill="${col}"/>` +
+    `<text x="${i * 150 + 22}" y="34" font-size="12" fill="#3d4046">${t}</text>`;
 });
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f1(W)} ${f1(H + top)}" width="${f1(W)}" height="${f1(H + top)}" style="width:100%;height:auto" ` +
   `font-family="Inter, 'Libre Franklin', system-ui, sans-serif" role="img" aria-label="Cartogram of the projected 2030 House apportionment, one cell per seat, with the seats gained and lost since 2020 shaded">` +
