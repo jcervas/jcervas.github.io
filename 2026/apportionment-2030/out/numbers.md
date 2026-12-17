@@ -26,6 +26,28 @@
 | Wisconsin | 8 | — | -1 | -1 | -1 |
 | California | 52 | -2 | -4 | -4 | -4 |
 
+### Article seat table (weighted trend)
+
+| State | 2020 seats | Change now | Change by 2030 | 2030 pop. | Growth since 2020 |
+|---|---:|---:|---:|---:|---:|
+| Texas | 38 | +2 | +4 | 34.2M | +17.3% |
+| Florida | 28 | +2 | +3 | 25.5M | +18.0% |
+| Arizona | 9 | +1 | +1 | 8.1M | +12.5% |
+| Idaho | 2 | +1 | +1 | 2.2M | +19.4% |
+| Utah | 4 | +1 | +1 | 3.8M | +15.8% |
+| Georgia | 14 | — | +1 | 11.9M | +10.9% |
+| North Carolina | 14 | — | +1 | 11.9M | +14.2% |
+| Michigan | 13 | — | -1 | 10.2M | +1.1% |
+| Pennsylvania | 17 | — | -1 | 13.1M | +0.9% |
+| Wisconsin | 8 | — | -1 | 6.1M | +2.8% |
+| Illinois | 17 | -1 | -1 | 12.7M | -1.2% |
+| Minnesota | 8 | -1 | -1 | 6.0M | +4.2% |
+| New York | 26 | -1 | -1 | 20.0M | -1.0% |
+| Oregon | 6 | -1 | -1 | 4.3M | +1.5% |
+| Rhode Island | 2 | -1 | -1 | 1.1M | +3.2% |
+| California | 52 | -2 | -4 | 39.4M | -0.5% |
+| *All 50 states* | *435* | | | *352.0M* | *+6.3%* |
+
 ### Seats by Census region, 1960-2030
 
 | Census | Northeast | Midwest | South | West | NE+MW |

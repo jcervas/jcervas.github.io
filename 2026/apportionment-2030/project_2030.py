@@ -181,6 +181,17 @@ def main():
         ch = [res[k][0][s]-SEATS_2020[s] for k in scen]
         if any(ch):
             md.append(f"| {s} | {SEATS_2020[s]} | " + " | ".join(f"{c:+d}" if c else "—" for c in ch) + " |")
+    md += ["", "### Article seat table (weighted trend)", "",
+           "| State | 2020 seats | Change now | Change by 2030 | 2030 pop. | Growth since 2020 |",
+           "|---|---:|---:|---:|---:|---:|"]
+    fmt = lambda c: f"{c:+d}" if c else "—"
+    for s in sorted(base, key=lambda s: (-(res["wls"][0][s]-SEATS_2020[s]), -(res["current"][0][s]-SEATS_2020[s]), s)):
+        cw, cc = res["wls"][0][s]-SEATS_2020[s], res["current"][0][s]-SEATS_2020[s]
+        if cw or cc:
+            pw = proj["wls"][s]
+            md.append(f"| {s} | {SEATS_2020[s]} | {fmt(cc)} | {fmt(cw)} | {pw/1e6:.1f}M | {(pw/base[s][0]-1)*100:+.1f}% |")
+    tw, tb = sum(proj["wls"].values()), sum(b for b, _ in base.values())
+    md.append(f"| *All 50 states* | *435* | | | *{tw/1e6:.1f}M* | *{(tw/tb-1)*100:+.1f}%* |")
     md += ["", "### Seats by Census region, 1960-2030", "",
            "| Census | " + " | ".join(REGIONS) + " | NE+MW |", "|---|" + "---:|" * 5]
     for y, v in REGION_HIST.items():

@@ -10,8 +10,8 @@ Release-day checklist
 1. Download NST-EST2026-alldata.csv (popest "State Population Totals" 2020–2026).
 2. python3 project_2030.py NST-EST2026-alldata.csv
 3. Replace the Vintage 2025 tables and figures with out/numbers.md. The article
-   reports one projection, the weighted linear trend (numbers.md's
-   "2030 (weighted trend)" column and "wls" rows); the equal-weight and
+   reports one projection, the weighted linear trend (paste numbers.md's
+   "Article seat table" as the seat table; "wls" rows elsewhere); the equal-weight and
    average-change results go only in the footnote on method, which must say
    where they differ. With Vintage 2026 there are eight points, so the footnote's
    weights become 1-8 and "July 2026 counts eight times as much".
@@ -72,24 +72,30 @@ and Michigan keeps its 13th. Extending each state's average annual change
 since 2020 also takes a second seat from New York instead of Michigan's
 13th.]
 
-| State | 2020 seats | If apportioned today | Projected 2030 change |
-|---|---:|---:|---:|
-| Texas | 38 | +2 | +4 |
-| Florida | 28 | +2 | +3 |
-| Arizona | 9 | +1 | +1 |
-| Georgia | 14 | — | +1 |
-| Idaho | 2 | +1 | +1 |
-| North Carolina | 14 | — | +1 |
-| Utah | 4 | +1 | +1 |
-| Illinois | 17 | -1 | -1 |
-| Michigan | 13 | — | -1 |
-| Minnesota | 8 | -1 | -1 |
-| New York | 26 | -1 | -1 |
-| Oregon | 6 | -1 | -1 |
-| Pennsylvania | 17 | — | -1 |
-| Rhode Island | 2 | -1 | -1 |
-| Wisconsin | 8 | — | -1 |
-| California | 52 | -2 | -4 |
+| State | 2020 seats | Change now | Change by 2030 | 2030 pop. | Growth since 2020 |
+|---|---:|---:|---:|---:|---:|
+| Texas | 38 | +2 | +4 | 34.2M | +17.3% |
+| Florida | 28 | +2 | +3 | 25.5M | +18.0% |
+| Arizona | 9 | +1 | +1 | 8.1M | +12.5% |
+| Idaho | 2 | +1 | +1 | 2.2M | +19.4% |
+| Utah | 4 | +1 | +1 | 3.8M | +15.8% |
+| Georgia | 14 | — | +1 | 11.9M | +10.9% |
+| North Carolina | 14 | — | +1 | 11.9M | +14.2% |
+| Michigan | 13 | — | -1 | 10.2M | +1.1% |
+| Pennsylvania | 17 | — | -1 | 13.1M | +0.9% |
+| Wisconsin | 8 | — | -1 | 6.1M | +2.8% |
+| Illinois | 17 | -1 | -1 | 12.7M | -1.2% |
+| Minnesota | 8 | -1 | -1 | 6.0M | +4.2% |
+| New York | 26 | -1 | -1 | 20.0M | -1.0% |
+| Oregon | 6 | -1 | -1 | 4.3M | +1.5% |
+| Rhode Island | 2 | -1 | -1 | 1.1M | +3.2% |
+| California | 52 | -2 | -4 | 39.4M | -0.5% |
+| *All 50 states* | *435* | | | *352.0M* | *+6.3%* |
+
+*"Change now" is the seat change if the House were apportioned on the July
+2025 estimates. "2030 pop." is the projected apportionment population on
+April 1, 2030, including each state's 2020 overseas count; growth is from the
+April 2020 estimates base.*
 
 Texas gains four seats, reaching 42, and Florida gains three, reaching 31.
 Arizona, Georgia, Idaho, North Carolina and Utah each gain one. California loses four seats, the largest loss in its
