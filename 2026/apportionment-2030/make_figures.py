@@ -40,6 +40,57 @@ for k, v in D.items():
 s.append("</svg>")
 chart = "".join(s)
 
+# ---------- arrow plot: how a year of data moved each state's projection ----------
+# Projected 2030 growth since the April 2020 base under the prior vintage (open
+# dot) and this vintage (arrowhead). Shows the states whose projected seats
+# differ between the two runs plus the largest revisions, sorted by revision.
+vchart = None
+if os.path.exists(P("out", "prior_vintage.csv")):
+    pv = list(csv.DictReader(open(P("out", "prior_vintage.csv"))))
+    base = {r["state"]: int(r["base2020_incl_overseas"]) for r in csv.DictReader(open(P("out", "projections.csv")))}
+    PV = re.search(r"seats_V(\d{4})", ",".join(pv[0])).group(1)
+    rows = []
+    for r in pv:
+        b0 = base[r["state"]]
+        a, z = (int(r[f"proj2030_V{PV}"]) / b0 - 1) * 100, (int(r[f"proj2030_V{V}"]) / b0 - 1) * 100
+        rows.append(dict(st=r["state"], a=a, z=z, d=z - a, sa=int(r[f"seats_V{PV}"]), sz=int(r[f"seats_V{V}"]),
+                         n=int(r[f"proj2030_V{V}"]) - int(r[f"proj2030_V{PV}"])))
+    pick = {q["st"] for q in rows if q["sa"] != q["sz"]}
+    for q in sorted(rows, key=lambda q: -abs(q["d"])):
+        if len(pick) >= 14: break
+        pick.add(q["st"])
+    rows = sorted([q for q in rows if q["st"] in pick], key=lambda q: q["d"])
+    lo = min(min(q["a"], q["z"]) for q in rows); hi = max(max(q["a"], q["z"]) for q in rows)
+    step = 5 if hi - lo > 12 else 2
+    lo, hi = (lo // step) * step, -(-hi // step) * step
+    W, l, r, t, rh = 700, 195, 70, 30, 26
+    H = t + rh * len(rows) + 30
+    xs = lambda v: l + (v - lo) / (hi - lo) * (W - l - r)
+    INK = "currentColor"
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Projected 2030 population growth since 2020 by state, Vintage {PV} versus Vintage {V}" style="width:100%;height:auto;font:13px Inter,system-ui,sans-serif">',
+         f'<defs><marker id="vah" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="{INK}"/></marker></defs>']
+    v = lo
+    while v <= hi + 1e-9:
+        s.append(f'<line x1="{xs(v):.1f}" x2="{xs(v):.1f}" y1="{t-6}" y2="{H-30}" stroke="{INK}" stroke-opacity="{.35 if v == 0 else .12}"/>'
+                 f'<text x="{xs(v):.1f}" y="{H-14}" text-anchor="middle" fill="{INK}" fill-opacity=".6">{v:+.0f}%</text>')
+        v += step
+    s.append(f'<text x="{l}" y="13" fill="{INK}" fill-opacity=".7">○ Vintage {PV}   ▶ Vintage {V}   · projected growth, 2020–2030</text>')
+    for i, q in enumerate(rows):
+        y = t + rh * i + rh / 2
+        seat = f' · {q["sa"]}→{q["sz"]} seats' if q["sa"] != q["sz"] else ""
+        s.append(f'<g><title>{q["st"]}: {q["a"]:+.1f}% → {q["z"]:+.1f}% ({q["n"]:+,} people){seat}</title>'
+                 f'<rect x="0" y="{y-rh/2:.1f}" width="{W}" height="{rh}" fill="transparent"/>'
+                 f'<text x="{l-10}" y="{y+4:.1f}" text-anchor="end" fill="{INK}" font-weight="{600 if seat else 400}">{q["st"]}{seat}</text>'
+                 f'<circle cx="{xs(q["a"]):.1f}" cy="{y:.1f}" r="4" fill="none" stroke="{INK}" stroke-width="1.5"/>')
+        xa, xz = xs(q["a"]), xs(q["z"]); sg = 1 if xz > xa else -1
+        if abs(xz - xa) > 9:
+            s.append(f'<line x1="{xa+sg*4:.1f}" y1="{y:.1f}" x2="{xz:.1f}" y2="{y:.1f}" stroke="{INK}" stroke-width="2" marker-end="url(#vah)"/>')
+        else:
+            s.append(f'<circle cx="{xz:.1f}" cy="{y:.1f}" r="2.5" fill="{INK}"/>')
+        s.append(f'<text x="{max(xa, xz)+12:.1f}" y="{y+4:.1f}" fill="{INK}" fill-opacity=".7">' + f'{q["d"]:+.1f}'.replace("-", "−") + ' pts</text></g>')
+    s.append("</svg>")
+    vchart = "".join(s)
+
 # ---------- cartogram: drawn by make_cartogram.js (Cartogram Studio solver) ----------
 import subprocess
 subprocess.run(["node", P("make_cartogram.js")], check=True)
@@ -53,8 +104,11 @@ hsplit = open(P("seat-cartogram-1960-split.svg")).read()
 xmlns = lambda v: v.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
 open(P("seats-by-region.svg"), "w").write(xmlns(chart).replace("currentColor", "#1b1d21"))
 moved = sum(v for v in ch.values() if v > 0)
+if vchart:
+    open(P("vintage-change.svg"), "w").write(xmlns(vchart).replace("currentColor", "#1b1d21"))
 caps = {
  "seats-by-region.svg": (chart, f"House seats by Census region, 1960–2020, with the 2030 projection (dashed) from Vintage {V} estimates, weighted linear trend."),
+ "vintage-change.svg": (vchart or "", f"How the projection moved in a year: each state's projected growth from April 2020 to April 2030 under the Vintage {PV if vchart else ''} estimates (open dot) and the Vintage {V} estimates (arrowhead). Shown are the states whose projected seats differ between the two runs, in bold, and the largest revisions. Weighted linear trend; growth includes the 2020 overseas count."),
  "seat-cartogram-1960.svg": ('<div class="mw">' + hist + '</div><div class="mn">' + hsplit + '</div>', ""),
  "seat-cartogram.svg": ('<div class="mw">' + carto + '</div><div class="mn">' + csplit + '</div>', f"The same projection as an equal-area cartogram: each cell is one seat, and each state is drawn in proportion to its seats. Teal cells are seats gained and orange cells seats lost (a losing state is drawn with its 2020 seats); where in the state they sit means nothing. {moved} seats change states. Solved with the Cartogram Studio. Vintage {V} estimates, weighted linear trend."),
 }

@@ -123,6 +123,8 @@ from it, and Michigan now loses the 13th seat it kept. Florida's projected
 2030 population is about 580,000 lower than a year ago, and New York's about
 520,000 higher.
 
+![How each state's projected 2030 growth moved between last year's estimates and this year's](vintage-change.svg)
+
 ### Seats on the bubble
 
 Rounding rules matter. Because seats come in whole numbers, the last few

@@ -71,6 +71,6 @@ document.addEventListener("DOMContentLoaded", function () {{
 page_dir.mkdir(parents=True, exist_ok=True)
 (page_dir / "index.md").write_text(front + body)
 for f in ["seat-cartogram.svg", "seat-cartogram-split.svg", "seat-cartogram-1960.svg",
-          "seat-cartogram-1960-split.svg", "seats-by-region.svg"]:
+          "seat-cartogram-1960-split.svg", "seats-by-region.svg", "vintage-change.svg"]:
     shutil.copy(HERE / f, page_dir / f)
 print("wrote", page_dir / "index.md")
