@@ -96,6 +96,7 @@ if os.path.exists(P("out", "prior_vintage.csv")):
 import subprocess
 subprocess.run(["node", P("make_cartogram.js")], check=True)
 subprocess.run(["node", P("make_cartogram.js"), "hist"], check=True)
+subprocess.run(["node", P("make_cartogram.js"), "long"], check=True)
 ch = {r["state"]: int(r["chg_wls"]) for r in csv.DictReader(open(P("out", "seats.csv")))}
 carto = open(P("seat-cartogram.svg")).read()
 csplit = open(P("seat-cartogram-split.svg")).read()

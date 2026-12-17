@@ -12,10 +12,12 @@ AUTHOR = "Jonathan Cervas, Carnegie Mellon University · jonathancervas.com"
 SRC_2030 = f"Author's projection from U.S. Census Bureau Vintage {V} estimates"
 SRC_1960 = "U.S. Census Bureau, apportionment results, 1960 and 2020"
 SRC_REG = f"U.S. Census Bureau apportionment results; 2030 projected from Vintage {V} estimates"
+SRC_LONG = f"U.S. Census Bureau; 2030 is the author's projection from Vintage {V} estimates"
 FIGS = {
     "seat-cartogram": SRC_2030, "seat-cartogram-split": SRC_2030,
     "seat-cartogram-1960": SRC_1960, "seat-cartogram-1960-split": SRC_1960,
     "seats-by-region": SRC_REG,
+    "seat-cartogram-1960-2030": SRC_LONG, "seat-cartogram-1960-2030-split": SRC_LONG,
 }
 logo = Image.open(HERE / "png" / "cmu-logo-black.png").convert("RGBA")
 (HERE / "png" / "social").mkdir(exist_ok=True)

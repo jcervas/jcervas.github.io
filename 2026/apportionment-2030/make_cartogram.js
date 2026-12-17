@@ -22,7 +22,8 @@ if (!self.CartogramSolver && ctx.CartogramSolver) self.CartogramSolver = ctx.Car
 
 const payload = JSON.parse(fs.readFileSync(path.join(DIR, "studio.json"), "utf8"));
 const names = JSON.parse(fs.readFileSync(path.join(__dirname, "state-names.json"), "utf8"));
-const HIST = scen === "hist";
+const LONG = scen === "long";            // 1960 to the 2030 projection
+const HIST = scen === "hist" || LONG;
 const unq = (x) => x.replace(/^"|"$/g, "");
 const rows = fs.readFileSync(path.join(__dirname, HIST ? "seats_1960_2020.csv" : "out/seats.csv"), "utf8")
   .trim().split(/\r?\n/).filter((l) => !l.startsWith("#"));
@@ -34,6 +35,17 @@ for (const r of rows.slice(1)) {
   seats[st] = +v[hdr.indexOf(HIST ? "seats2020" : "seats_" + scen)];
   chg[st] = +v[hdr.indexOf(HIST ? "chg" : "chg_" + scen)];
 }
+if (LONG) {  // 2030 projected seats, change measured from 1960
+  const r30 = fs.readFileSync(path.join(__dirname, "out/seats.csv"), "utf8").trim().split(/\r?\n/);
+  const h30 = r30[0].split(",").map(unq);
+  for (const r of r30.slice(1)) {
+    const v = r.split(",").map(unq), st = names[v[0]];
+    if (!st) continue;
+    const s1960 = seats[st] - chg[st];
+    seats[st] = +v[h30.indexOf("seats_wls")];
+    chg[st] = seats[st] - s1960;
+  }
+}
 
 // A losing state keeps its 2020 cells so the seats it loses can be drawn;
 // every other state gets its projected 2030 count.
@@ -42,7 +54,7 @@ const cellsWanted = Object.fromEntries(Object.keys(seats).map((st) => [st, seats
 self.onmessage({ data: { type: "init", payload } });
 self.onmessage({ data: { type: "solve", id: 1, params: {
   seatKey: "custom", customSeats: cellsWanted, cellMode: "balanced", colourBy: "none",
-  areaDivisor: HIST ? 3.2 : 2.9, padding: 2, // 3.2: the 1960 map has 510 cells, and the slots only fit at that size pointsPerSeat: 200, balanceIters: 40, seed: 20221108,
+  areaDivisor: LONG ? 3.8 : HIST ? 3.2 : 2.9, padding: 2, // 3.2: the 1960 map has 510 cells, and the slots only fit at that size pointsPerSeat: 200, balanceIters: 40, seed: 20221108,
   placement: "auto", gravity: 0.005, linkStrength: 0.05, tweaks: true, groupNE: true,
 } } });
 if (!result) throw new Error("solver returned nothing");
@@ -155,10 +167,10 @@ function draw(keep, k = 1, pre = "") {
 }
 
 const KEYS = [[GAIN, "Seat gained"], [LOSS, "Seat lost"]];
-const TITLE = HIST ? "Apportionment Changes, 1960 to 2020" : "2030 Apportionment Projection, Vintage 2026";
-const ARIA = HIST ? "Map of the 2020 House apportionment, with the seats gained and lost since 1960 shaded"
+const TITLE = LONG ? "Apportionment Changes, 1960 to 2030 (Projected)" : HIST ? "Apportionment Changes, 1960 to 2020" : "2030 Apportionment Projection, Vintage 2026";
+const ARIA = LONG ? "Map of the projected 2030 House apportionment, with the seats gained and lost since 1960 shaded" : HIST ? "Map of the 2020 House apportionment, with the seats gained and lost since 1960 shaded"
   : "Map of the projected 2030 House apportionment, with the seats gained and lost since 2020 shaded";
-const STEM = HIST ? "seat-cartogram-1960" : "seat-cartogram";
+const STEM = LONG ? "seat-cartogram-1960-2030" : HIST ? "seat-cartogram-1960" : "seat-cartogram";
 const open_ = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f1(w)} ${f1(h)}" width="${f1(w)}" height="${f1(h)}" style="width:100%;height:auto" ` +
   `font-family="Inter, 'Libre Franklin', system-ui, sans-serif" role="img" aria-label="${ARIA}">`;
 const out = (f, svg) => { fs.writeFileSync(path.join(__dirname, f), svg); console.log(`${f}: ${(svg.length / 1024).toFixed(0)} KB`); };
