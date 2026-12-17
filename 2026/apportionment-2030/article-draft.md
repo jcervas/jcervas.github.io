@@ -264,9 +264,10 @@ the "blue wall" (every Harris state plus Michigan, Pennsylvania, Wisconsin
 and Nebraska's 2nd District) was worth exactly 270 electoral votes, the bare
 minimum. Under the projection it is worth 258, twelve short. **For the first time
 in decades, a Democrat could sweep the industrial Midwest and still lose.** A
-Democratic path to 270 in 2032 would require winning at least one Sun Belt
-state, such as Arizona, Georgia, Nevada or North Carolina, in addition to
-the Rust Belt. (Nevada would add 6 votes; the others gain seats themselves.)
+Democratic path to 270 in 2032 would require winning Arizona, Georgia or
+North Carolina in addition to the Rust Belt. Arizona's projected 12 electoral
+votes would bring the total to exactly 270, and Georgia's or North Carolina's
+17 to 275. Nevada's 6 would not be enough on its own.
 
 ### Texas: the biggest winner, and now a battleground?
 
