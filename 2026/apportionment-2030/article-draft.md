@@ -359,13 +359,17 @@ Three points help put this in context:
    seats land in a swing state. With 44 electoral votes, Texas could become the
    tipping point itself, and the bias would then turn on how Texas votes
    relative to the nation.
-3. **The House follows the same pattern, mediated by redistricting.** New seats in Texas and
-   Florida will be drawn by Republican legislatures, and the losses in
+3. **The House follows the same pattern, mediated by redistricting.** Florida's
+   new seats will be drawn by a Republican legislature, and the losses in
    California, New York and Illinois will be absorbed by maps drawn by
-   commissions or Democratic legislatures. The mid-decade redistricting
-   wars of 2025–26 suggest that every party will treat each new seat as
-   an opportunity. A Democratic Texas House and governor would also
-   change who draws the state's new districts in 2031.
+   commissions or Democratic legislatures. Texas, the largest gainer, is the
+   big change. After 2026 it has divided government for the first time in more
+   than two decades: a Democratic governor and Texas House, and a Republican
+   state Senate. Unless one party wins all three in 2030, Texas's 42 seats will
+   be drawn by a negotiated map or, failing agreement, by a court, rather than
+   by a Republican trifecta as in 2011 and 2021. The mid-decade redistricting
+   wars of 2025–26 suggest that every party will treat each new seat as an
+   opportunity.
 
 ## Bottom line
 
