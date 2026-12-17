@@ -1,5 +1,5 @@
 ---
-title: "The 2030 Apportionment Comes into Focus"
+title: "New Census Data Suggest Big Shifts in Representation"
 author: Jonathan Cervas
 date: 2026-12-XX   # set on release day
 status: DRAFT — numbers filled from Vintage 2025 (first pass). Rerun on Vintage 2026 and update every figure.
