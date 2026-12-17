@@ -45,7 +45,7 @@ if (!result) throw new Error("solver returned nothing");
 const EAST = ["AL","AR","CT","DE","FL","GA","IA","IL","IN","KY","LA","MA","MD","ME","MI","MN","MO","MS",
   "NC","NH","NJ","NY","OH","PA","RI","SC","TN","VA","VT","WI","WV"];
 const WEST = ["AK","AZ","CA","CO","HI","ID","KS","MT","ND","NE","NM","NV","OK","OR","SD","TX","UT","WA","WY"];
-const BASE = "#f4f3f1", BASE_LINE = "#d6d4cf", GAIN = "#1f8a70", LOSS = "#d9691e", GAIN_T = "#cfe8e0", LOSS_T = "#fbe0cc";
+const BASE = "#d9d6d0", BASE_LINE = "#c9c6c0", GAIN = "#1f8a70", LOSS = "#d9691e", GAIN_T = "#cfe8e0", LOSS_T = "#fbe0cc";
 const f1 = (n) => Math.round(n * 10) / 10;
 const ring = (r, q = f1) => "M" + r.map((p) => q(p[0]) + "," + q(p[1])).join("L") + "Z";
 const geomPath = (g) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates)
@@ -100,7 +100,7 @@ const W = payload.design.width, H = payload.design.height;
 const dw = payload.design.w, dh = payload.design.h;
 const byState = Object.fromEntries(payload.states.map((s) => [s.st, s]));
 const cellsBy = Object.fromEntries(result.cells.states.map((c) => [c.st, c]));
-const FADE = 0.38; // unchanged states fade toward the page background
+const FADE = 0.15; // unchanged states fade toward the page background
 
 // Draw the states in `keep` (all when null). `k` scales label text, for the
 // phone panels, which are shrunk to fit 390px. `pre` keeps ids unique when two
@@ -121,7 +121,7 @@ function draw(keep, k = 1, pre = "") {
     const all = cellsBy[b.st].cells, hot = pick(all, Math.abs(c), s.centroid, s.outline);
     const cells = all.map((x, i) => (x && x.length > 2
       ? `<path d="${ring(x, Math.round)}"${hot.has(i) ? ` fill="${c > 0 ? GAIN : LOSS}"` : ""}/>` : "")).join("");
-    body += `<g transform="${tr}"><g clip-path="url(#k-${id})" fill="${c > 0 ? GAIN_T : c < 0 ? LOSS_T : BASE}" stroke="${c ? "#ffffff" : BASE_LINE}" stroke-width="${sw}">${cells}</g>` +
+    body += `<g transform="${tr}"><g clip-path="url(#k-${id})" fill="${c > 0 ? GAIN_T : c < 0 ? LOSS_T : BASE}"${c ? "" : ` fill-opacity="${FADE}"`} stroke="${c ? "#ffffff" : BASE_LINE}" stroke-width="${sw}">${cells}</g>` +
       `<use href="#o-${id}" fill="none" stroke="${c ? "#ffffff" : BASE_LINE}" stroke-width="${c ? hw : sw}" stroke-linejoin="round"/></g>`;
     if (c) edges += `<use href="#o-${id}" transform="${tr}" fill="none" stroke="${c > 0 ? GAIN : LOSS}" ` +
       `stroke-width="${(1.8 / b.scale / k).toFixed(3)}" stroke-linejoin="round"/>`;
