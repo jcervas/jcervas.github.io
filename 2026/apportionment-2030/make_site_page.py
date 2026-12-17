@@ -48,12 +48,19 @@ breadcrumb: "Vintage 2026 projections"
 <!-- Below 1024px the seat maps switch to their tall east/west versions,
      which are capped at 400px wide. -->
 <style>
+article.page table {{ border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 1.5em 0 0; }}
+article.page th, article.page td {{ padding: 6px 0 6px 1.4em; }}
+article.page th:first-child, article.page td:first-child {{ padding-left: 0; }}
+article.page th:first-child {{ text-align: left; }}
+article.page thead th {{ vertical-align: bottom; line-height: 1.25; border-bottom: 1px solid rgba(128,128,128,.45); }}
+article.page p.table-note {{ margin-top: .6em; }}
 @media (max-width: 1024px) {{
   img.carto {{ max-width: 400px; display: block; margin: 0 auto; }}
 }}
 @media (max-width: 600px) {{
   article.page table {{ font-size: 13px; }}
-  article.page th, article.page td {{ padding: 5px 3px; }}
+  article.page th, article.page td {{ padding: 5px 3px 5px 8px; }}
+  article.page th:first-child, article.page td:first-child {{ padding-left: 0; }}
   article.page th {{ font-size: 12px; white-space: normal; vertical-align: bottom; }}
 }}
 article.page tr.cut td {{ border-bottom: 2px solid currentColor; }}

@@ -99,26 +99,26 @@ each state's average annual change since 2020, move exactly the same seats.]
 | Utah | 4 | +1 | +1 | 3.8M | +14.8% |
 | Georgia | 14 | — | +1 | 11.8M | +10.2% |
 | North Carolina | 14 | — | +1 | 11.9M | +13.6% |
-| Pennsylvania | 17 | — | -1 | 13.1M | +0.7% |
-| Wisconsin | 8 | — | -1 | 6.0M | +2.5% |
-| Illinois | 17 | -1 | -1 | 12.6M | -1.5% |
-| Minnesota | 8 | -1 | -1 | 5.9M | +4.0% |
-| Oregon | 6 | -1 | -1 | 4.3M | +1.2% |
-| Rhode Island | 2 | -1 | -1 | 1.1M | +3.3% |
-| New York | 26 | -1 | -2 | 19.9M | -1.5% |
-| California | 52 | -2 | -4 | 39.2M | -1.0% |
+| Pennsylvania | 17 | — | −1 | 13.1M | +0.7% |
+| Wisconsin | 8 | — | −1 | 6.0M | +2.5% |
+| Illinois | 17 | −1 | −1 | 12.6M | −1.5% |
+| Minnesota | 8 | −1 | −1 | 5.9M | +4.0% |
+| Oregon | 6 | −1 | −1 | 4.3M | +1.2% |
+| Rhode Island | 2 | −1 | −1 | 1.1M | +3.3% |
+| New York | 26 | −1 | −2 | 19.9M | −1.5% |
+| California | 52 | −2 | −4 | 39.2M | −1.0% |
 | *All 50 states* | *435* | | | *350.3M* | *+5.8%* |
 
-*"Change now" is the seat change if the House were apportioned on the July
+<p class="table-note" style="font-size:.82em;line-height:1.5;opacity:.68">“Change now” is the seat change if the House were apportioned on the July
 2026 estimates. Projected population is the apportionment population on
 April 1, 2030, including each state's 2020 overseas count. Projected growth is
 the change over the whole decade, from the April 2020 estimates base
 to April 2030, so it is roughly double the growth through July 2026 given
-above.*
+above.</p>
 
 Texas gains four seats, reaching 42, and Florida gains three, reaching 31.
 Arizona, Georgia, Idaho, North Carolina and Utah each gain one. California loses four seats, the largest loss in its
-history and the second decade in a row it has lost representation, after losing
+history, and would be the second decade in a row it has lost representation, after losing
 its first-ever seat in 2020. New York loses two. Illinois, Minnesota, Oregon,
 Pennsylvania, Rhode Island and Wisconsin each lose one. Rhode Island
 would be left with a single seat.
@@ -209,8 +209,8 @@ and the South and West have gained seats at every one.
 | 2020 | 76 | 91 | 164 | 104 | 167 |
 | **2030 (proj.)** | **72** | **88** | **173** | **102** | **160** |
 
-*Seats by Census region. 1960–2020: Census Bureau apportionment series.
-2030: projection from Vintage 2026 estimates.*
+<p class="table-note" style="font-size:.82em;line-height:1.5;opacity:.68">Seats by Census region. 1960–2020: Census Bureau apportionment series.
+2030: projection from Vintage 2026 estimates.</p>
 
 ![House seats by Census region, 1960–2030 (projected)](seats-by-region.svg)
 
