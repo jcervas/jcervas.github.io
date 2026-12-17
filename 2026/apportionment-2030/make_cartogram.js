@@ -156,8 +156,8 @@ function draw(keep, k = 1, pre = "") {
 
 const KEYS = [[GAIN, "Seat gained"], [LOSS, "Seat lost"]];
 const TITLE = HIST ? "ONE CELL PER SEAT · SEATS THAT MOVED, 1960 TO 2020" : "ONE CELL PER SEAT · SEATS THAT MOVE, 2020 TO 2030";
-const ARIA = HIST ? "Cartogram of the 2020 House apportionment, one cell per seat, with the seats gained and lost since 1960 shaded"
-  : "Cartogram of the projected 2030 House apportionment, one cell per seat, with the seats gained and lost since 2020 shaded";
+const ARIA = HIST ? "Map of the 2020 House apportionment, one cell per seat, with the seats gained and lost since 1960 shaded"
+  : "Map of the projected 2030 House apportionment, one cell per seat, with the seats gained and lost since 2020 shaded";
 const STEM = HIST ? "seat-cartogram-1960" : "seat-cartogram";
 const open_ = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f1(w)} ${f1(h)}" width="${f1(w)}" height="${f1(h)}" style="width:100%;height:auto" ` +
   `font-family="Inter, 'Libre Franklin', system-ui, sans-serif" role="img" aria-label="${ARIA}">`;

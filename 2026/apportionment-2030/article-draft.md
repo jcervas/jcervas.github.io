@@ -22,13 +22,15 @@ Release-day checklist
    projected populations moved.
 4. Fill the 2030 row of the regional table from out/numbers.md (or out/regions.csv).
 4b. When pasting into the website page (jcervas/maps apportionment/vintage-2026-projections/index.md),
-   keep its <style> block: it caps the class="carto" cartogram images at 400px below 1024px.
+   keep its <style> block: it caps the class="carto" map images at 400px below 1024px.
 5. Re-read the "expected" claims (marked ⚠) — delete any the data contradicts.
 
 UPDATED December 17, 2026: every number below is from Vintage 2026 (July 1, 2026),
 from the Census Bureau's NST-EST2026-ALLDATA.csv, with Vintage 2025 as the prior
 vintage for the year-over-year comparison.
 -->
+
+<p class="byline" style="margin:-.5em 0 1.25em;font:14px/1.5 Inter,system-ui,sans-serif;opacity:.75">By Jonathan Cervas · <time datetime="2026-12-17T08:42-05:00">December 17, 2026, 8:42 a.m. ET</time></p>
 
 <div class="dev-note" style="margin:0 0 1.5em;padding:.75em 1em;border-left:4px solid #b3261e;background:rgba(179,38,30,.06);font:15px/1.5 Inter,system-ui,sans-serif">
 <span style="display:inline-block;margin:0 .5em .25em 0;padding:.15em .6em;border-radius:4px;background:#b3261e;color:#fff;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Developing story</span>
@@ -47,14 +49,14 @@ and California toward the South and Mountain West is continuing, and if
 anything it is accelerating. Twelve seats are on track to change states, and
 ten of the twelve losses come from states Kamala Harris carried in 2024.
 
-The cartogram below draws each state in proportion to its seats rather than
+The map below draws each state in proportion to its seats rather than
 its land area, so every seat gets the same space. Each cell is one seat, and
 the shaded cells are the seats that move: Texas adds four, Florida three, and
 California gives up four of its 52.
 
 <picture>
   <source media="(max-width: 1024px)" srcset="seat-cartogram-split.svg">
-  <img class="carto" src="seat-cartogram.svg" alt="Cartogram of the projected 2030 House, one cell per seat, with the seats gained and lost shaded" style="width:100%;height:auto">
+  <img class="carto" src="seat-cartogram.svg" alt="Map of the projected 2030 House, one cell per seat, with the seats gained and lost shaded" style="width:100%;height:auto">
 </picture>
 
 ## The numbers
@@ -242,12 +244,12 @@ strongholds or battlegrounds. The 2030 shift is more concentrated.
 California's decline means the West no longer offsets the movement toward
 Texas and Florida.
 
-The cartogram below shows every seat that changed states between 1960 and
+The map below shows every seat that changed states between 1960 and
 2020, drawn the same way as the 2030 projection above.
 
 <picture>
   <source media="(max-width: 1024px)" srcset="seat-cartogram-1960-split.svg">
-  <img class="carto" src="seat-cartogram-1960.svg" alt="Cartogram of the House, one cell per seat, with the seats gained and lost between the 1960 and 2020 apportionments shaded" style="width:100%;height:auto">
+  <img class="carto" src="seat-cartogram-1960.svg" alt="Map of the House, one cell per seat, with the seats gained and lost between the 1960 and 2020 apportionments shaded" style="width:100%;height:auto">
 </picture>
 
 *Each cell is one seat. Teal cells are seats gained and orange cells seats lost

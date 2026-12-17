@@ -45,7 +45,7 @@ permalink: /apportionment/vintage-2026-projections/
 breadcrumb: "Vintage 2026 projections"
 ---
 
-<!-- Below 1024px the cartograms switch to their tall east/west versions,
+<!-- Below 1024px the seat maps switch to their tall east/west versions,
      which are capped at 400px wide. -->
 <style>
 @media (max-width: 1024px) {{

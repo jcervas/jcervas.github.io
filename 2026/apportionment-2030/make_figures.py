@@ -109,7 +109,7 @@ caps = {
  "seats-by-region.svg": (chart, f"House seats by Census region, 1960–2020, with the 2030 projection (dashed) from Vintage {V} estimates, weighted linear trend."),
  "vintage-change.svg": (vchart or "", f"How the projection moved in a year: the change in each state's projected growth from April 2020 to April 2030, Vintage {PV if vchart else ''} estimates to Vintage {V} estimates, in percentage points. Shown are the states whose projected seats differ between the two runs, in bold, and the largest revisions. Weighted linear trend; growth includes the 2020 overseas count."),
  "seat-cartogram-1960.svg": ('<div class="mw">' + hist + '</div><div class="mn">' + hsplit + '</div>', ""),
- "seat-cartogram.svg": ('<div class="mw">' + carto + '</div><div class="mn">' + csplit + '</div>', f"The same projection as an equal-area cartogram: each cell is one seat, and each state is drawn in proportion to its seats. Teal cells are seats gained and orange cells seats lost (a losing state is drawn with its 2020 seats); where in the state they sit means nothing. {moved} seats change states. Solved with the Cartogram Studio. Vintage {V} estimates, weighted linear trend."),
+ "seat-cartogram.svg": ('<div class="mw">' + carto + '</div><div class="mn">' + csplit + '</div>', f"The same projection as a map: each cell is one seat, and each state is drawn in proportion to its seats. Teal cells are seats gained and orange cells seats lost (a losing state is drawn with its 2020 seats); where in the state they sit means nothing. {moved} seats change states. Vintage {V} estimates, weighted linear trend."),
 }
 
 # ---------- reading page ----------
@@ -148,13 +148,13 @@ h, fnh = (z.replace('href="/publications', 'href="https://jonathancervas.com/pub
 css = open(P("page.css")).read()
 page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2030 apportionment draft</title>
-<meta name="claude:search" content="A draft article projecting the 2030 U.S. House apportionment from Census Bureau population estimates. Readers scroll through seat changes by state, a cartogram, regional trends since 1960, and Electoral College consequences, set in a plain editorial layout with tables.">
+<meta name="claude:search" content="A draft article projecting the 2030 U.S. House apportionment from Census Bureau population estimates. Readers scroll through seat changes by state, a seat map, regional trends since 1960, and Electoral College consequences, set in a plain editorial layout with tables.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;600&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{css}
 .mw svg,.mn svg{{width:100%;height:auto;display:block}}.mn{{display:none}}
 @media(max-width:1024px){{.mw{{display:none}}.mn{{display:block;max-width:400px;margin:0 auto}}}}</style></head><body><main>
 <div class="draft">Figures are from the Census Bureau's Vintage {V} estimates, released December 17, 2026.</div>
-<h1>{html.escape(title)}</h1><div class="by">Jonathan Cervas · December 17, 2026</div>
+<h1>{html.escape(title)}</h1>
 {h}
 <ol class="notes">{fnh}</ol>
 </main>
