@@ -28,9 +28,10 @@ const hdr = csv[0], names = require(P("state-names.json"));
 const chg = {};
 csv.slice(1).forEach(r => { chg[names[r[0]]] = +r[hdr.indexOf("chg_long")]; });
 
-// ---- look (same ramp as the region chart's page; teal gains, orange losses)
-const G = ["#ecebe8", "#a8dccd", "#5fb8a2", "#238a74", "#0b5a4c", "#063a31"];
-const L = ["#ecebe8", "#fdcf9f", "#f39a52", "#d9691e", "#b4480c", "#7f2f05"];
+// ---- look: the cartogram's colors (make_cartogram.js). +/-1 is its tint for a
+// changed state, +/-3 its colour for a moved seat; unchanged states are neutral gray.
+const G = ["#f0f0f0", "#a9d9ca", "#62b39b", "#1f8a70", "#0f5e4b", "#073d31"];
+const L = ["#f0f0f0", "#f8c9a6", "#ee9a5f", "#d9691e", "#9a3d0a", "#6b2805"];
 const fill = c => (c >= 0 ? G : L)[Math.min(Math.abs(c), 5)];
 const ink = c => Math.abs(c) >= 3 ? "#ffffff" : "#1b1d21";
 const sgn = c => c > 0 ? "+" + c : "−" + -c;
