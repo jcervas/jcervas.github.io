@@ -20,12 +20,14 @@ hist = list(csv.DictReader(open(P("out", "region_history.csv"))))
 D = {k: [int(h[k]) for h in hist] + [int(reg[k])] for k in ("Northeast", "Midwest", "South", "West")}
 C = {"South": "#c2410c", "West": "#0f766e", "Midwest": "#7c3aed", "Northeast": "#475569"}
 Y = list(range(1960, 2040, 10))
-W, H, l, r, t, b = 680, 340, 40, 96, 16, 30
+W, H, l, r, t, b = 680, 376, 40, 96, 52, 30
 lo = min(60, min(min(v) for v in D.values()) // 20 * 20)
 hi = max(180, -(-max(max(v) for v in D.values()) // 20) * 20)
 x = lambda y: l + (y - 1960) / 70 * (W - l - r)
 yv = lambda v: t + (hi - v) / (hi - lo) * (H - t - b)
-s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="House seats by Census region, 1960 to 2030 projected" style="width:100%;height:auto;font:12px Inter,system-ui,sans-serif">']
+s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="House seats by Census region, 1960 to 2030 projected" style="width:100%;height:auto;font:12px Inter,system-ui,sans-serif">',
+     '<text x="0" y="16" font-size="15" font-weight="600" fill="currentColor">House Seats by Census Region, 1960–2030</text>',
+     f'<text x="0" y="34" fill="currentColor" fill-opacity=".6">*2030 projected from the Census Bureau\'s Vintage {V} estimates</text>']
 for v in range(lo, hi + 1, 20):
     s.append(f'<line x1="{l}" x2="{W-r}" y1="{yv(v):.1f}" y2="{yv(v):.1f}" stroke="currentColor" stroke-opacity=".15"/><text x="{l-6}" y="{yv(v)+4:.1f}" text-anchor="end" fill="currentColor" fill-opacity=".6">{v}</text>')
 for y in Y:
