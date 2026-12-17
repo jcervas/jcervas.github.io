@@ -182,7 +182,7 @@ def main():
         if any(ch):
             md.append(f"| {s} | {SEATS_2020[s]} | " + " | ".join(f"{c:+d}" if c else "—" for c in ch) + " |")
     md += ["", "### Article seat table (weighted trend)", "",
-           "| State | 2020 seats | Change now | Change by 2030 | 2030 pop. | Growth since 2020 |",
+           "| State | 2020 seats | Change now | Change by 2030 | 2030 pop. | Growth 2020–30 |",
            "|---|---:|---:|---:|---:|---:|"]
     fmt = lambda c: f"{c:+d}" if c else "—"
     for s in sorted(base, key=lambda s: (-(res["wls"][0][s]-SEATS_2020[s]), -(res["current"][0][s]-SEATS_2020[s]), s)):

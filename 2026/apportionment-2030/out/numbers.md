@@ -28,7 +28,7 @@
 
 ### Article seat table (weighted trend)
 
-| State | 2020 seats | Change now | Change by 2030 | 2030 pop. | Growth since 2020 |
+| State | 2020 seats | Change now | Change by 2030 | 2030 pop. | Growth 2020–30 |
 |---|---:|---:|---:|---:|---:|
 | Texas | 38 | +2 | +4 | 34.2M | +17.3% |
 | Florida | 28 | +2 | +3 | 25.5M | +18.0% |

@@ -48,7 +48,7 @@ California gives up four of its 52.
 ## The numbers
 
 The 50 states had an estimated 341.1 million residents on July 1, 2025, up
-3.1% from the April 2020 estimates base. Growth was uneven. Idaho (+10.4%),
+3.1% from the April 2020 estimates base. Growth so far has been uneven. Idaho (+10.4%),
 Florida (+8.9%), South Carolina and Texas (+8.8% each) and Utah (+8.2%) grew
 fastest in percentage terms, while Texas (+2.56 million) and Florida (+1.92
 million) added the most people, followed by North Carolina (+757,000) and
@@ -72,7 +72,7 @@ and Michigan keeps its 13th. Extending each state's average annual change
 since 2020 also takes a second seat from New York instead of Michigan's
 13th.]
 
-| State | 2020 seats | Change now | Change by 2030 | 2030 pop. | Growth since 2020 |
+| State | 2020 seats | Change now | Change by 2030 | 2030 pop. | Growth 2020–30 |
 |---|---:|---:|---:|---:|---:|
 | Texas | 38 | +2 | +4 | 34.2M | +17.3% |
 | Florida | 28 | +2 | +3 | 25.5M | +18.0% |
@@ -94,8 +94,10 @@ since 2020 also takes a second seat from New York instead of Michigan's
 
 *"Change now" is the seat change if the House were apportioned on the July
 2025 estimates. "2030 pop." is the projected apportionment population on
-April 1, 2030, including each state's 2020 overseas count; growth is from the
-April 2020 estimates base.*
+April 1, 2030, including each state's 2020 overseas count. "Growth 2020–30" is
+the projected change over the whole decade, from the April 2020 estimates base
+to April 2030, so it is roughly double the growth through July 2025 given
+above.*
 
 Texas gains four seats, reaching 42, and Florida gains three, reaching 31.
 Arizona, Georgia, Idaho, North Carolina and Utah each gain one. California loses four seats, the largest loss in its
