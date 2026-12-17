@@ -251,6 +251,18 @@ write.csv(setNames(data.frame(ord500$state, ord500$seat, ord500$nth, round(ord50
                    c("State", "Priority Value Rank", "Next Seat Number", "Priority Value",
                      "Additional Apportionment Population Needed")),
           "out/priority-list-to-500.csv", row.names = FALSE, na = "")
+# The same list in the article's "on the bubble" layout: seats up to 435 show
+# how many fewer people would cost the state that seat (against seat 436's
+# priority value); seats past 435 show how many more it would need to win one.
+cut436 <- ord500$pv[ord500$seat == 436]
+mult <- sqrt(ord500$nth * (ord500$nth - 1))
+pop <- scen$wls[ord500$state]
+write.csv(setNames(data.frame(ord500$seat, ord500$state, ord500$nth,
+                              ifelse(ord500$seat <= 435,
+                                     paste("keeps unless", comma(ceiling(pop - cut436 * mult)), "fewer"),
+                                     paste("needs", comma(ceiling(cut435 * mult - pop)), "more"))),
+                   c("Seat #", "State", "Its seat", "Margin (people)")),
+          "out/bubble-list-to-500.csv", row.names = FALSE)
 
 # Electoral College on the 2024 map
 ec <- function(ev) {
