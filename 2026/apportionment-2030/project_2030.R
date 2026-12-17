@@ -10,7 +10,7 @@
 #   https://www2.census.gov/programs-surveys/popest/datasets/2020-<V>/state/totals/NST-EST<V>-ALLDATA.csv
 # (columns used: SUMLEV, NAME, ESTIMATESBASE2020, POPESTIMATE2020 ... POPESTIMATE<V>).
 #
-# Outputs (in ./out): projections.csv, seats.csv, priority.csv, regions.csv,
+# Outputs (in ./out): projections.csv, seats.csv, priority.csv (seats 51-500), regions.csv,
 # region_history.csv, electoral.csv, senate_ec.csv, numbers.md (tables pasted
 # into the article), and prior_vintage.csv with a prior file.
 #
@@ -234,8 +234,11 @@ md <- c(md, "", "### On the bubble (weighted-trend projection)", "",
         "| Seat # | State | Its seat | Margin (people) |", "|---:|---|---:|---:|")
 m <- margins(P$proj$wls, res$wls$order)
 md <- c(md, row_md(m$seat, m$state, m$nth, m$label))
-write.csv(data.frame(seat = res$wls$order$seat, state = res$wls$order$state,
-                     nth_seat = res$wls$order$nth, priority_value = round(res$wls$order$pv)),
+# Priority list out to seat 500, for readers who want to see past the cutoff.
+ord500 <- hh(scen$wls, extra = 65)$order
+stopifnot(identical(ord500$state[seq_len(nrow(res$wls$order))], res$wls$order$state))
+write.csv(data.frame(seat = ord500$seat, state = ord500$state,
+                     nth_seat = ord500$nth, priority_value = round(ord500$pv)),
           "out/priority.csv", row.names = FALSE)
 
 # Electoral College on the 2024 map
