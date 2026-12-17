@@ -74,8 +74,9 @@ method the Census Bureau uses to divide the 435 seats.
 
 A conventional map exaggerates the empty West and shrinks the crowded
 Northeast. Drawn instead as a cartogram, with every seat given the same area,
-the shift is easier to see: Texas and Florida swell, and California sheds
-cells.
+the scale of the shift is easier to see. Each cell is one seat. The shaded
+cells are the seats that move: Texas adds four, Florida three, and California
+gives up four of its 52.
 
 ![Cartogram of the projected 2030 House, one cell per seat](seat-cartogram.svg)
 

@@ -28,8 +28,9 @@ west, the split used by jcervas/maps redrawn-districts-2026 on phones) with geoA
 `states.topojson` (from jcervas/maps elections/2028). The article shows the split version at 620px and below.
 
 Cartogram: `node make_cartogram.js [long|short|geom]` (also run by make_figures.py) draws
-`seat-cartogram.svg`, an equal-area cartogram with one cell per projected 2030 seat, shaded by
-change from 2020. It runs the Cartogram Studio solver unchanged
+`seat-cartogram.svg`, an equal-area cartogram with one cell per seat. Only the seats that move are
+shaded (teal gained, orange lost; losing states keep their 2020 cells so the lost seats can be
+drawn), and changed states are outlined in their color. It runs the Cartogram Studio solver unchanged
 (jonathancervas.com/maps/cartogram-studio/; copied into `cartogram/` from jcervas/maps:
 `solver.*.js`, `studio.worker.*.js`, `studio.json`) headless in Node with the projected seats as
 custom seat counts, using the studio's default settings (hand-drawn slots, padding 2, area divisor
