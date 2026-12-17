@@ -57,7 +57,7 @@ moved = sum(v for v in ch.values() if v > 0)
 caps = {
  "seats-by-region.svg": (chart, f"House seats by Census region, 1960–2020, with the 2030 projection (dashed) from Vintage {V} estimates, long-run trend."),
  "seat-change-map.svg": ('<div class="mw">' + smap + '</div><div class="mn">' + ssplit + '</div>', f"Projected change in House seats, 2020 to 2030, from Vintage {V} estimates (long-run trend, including 2020 overseas counts). Teal states gain seats, orange states lose them. {moved} seats change states."),
- "seat-cartogram.svg": ('<div class="mw">' + carto + '</div><div class="mn">' + csplit + '</div>', f"The same projection as an equal-area cartogram: each cell is one seat, and each state is drawn in proportion to its seats. Dark teal cells are seats gained and dark orange cells seats lost; the rest of each changed state is tinted in the same color, and states with no change are faded (a losing state is drawn with its 2020 seats); which cells are shaded is arbitrary. Solved with the Cartogram Studio. Vintage {V} estimates, long-run trend."),
+ "seat-cartogram.svg": ('<div class="mw">' + carto + '</div><div class="mn">' + csplit + '</div>', f"The same projection as an equal-area cartogram: each cell is one seat, and each state is drawn in proportion to its seats. Dark teal cells are seats gained and dark orange cells seats lost; a losing state is drawn with its 2020 seats so the lost ones can be shown. Which cells are shaded is arbitrary. The rest of each changed state is tinted in the same color, and states with no change are left gray and unlabeled. Solved with the Cartogram Studio. Vintage {V} estimates, long-run trend."),
 }
 
 # ---------- reading page ----------
