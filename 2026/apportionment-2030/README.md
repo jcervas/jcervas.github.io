@@ -26,3 +26,11 @@ Maps: `node make_map.js` (run by make_figures.py; `npm i` once here for d3-geo, 
 topojson-simplify) draws `seat-change-map.svg` (whole country) and `seat-change-map-split.svg` (east over
 west, the split used by jcervas/maps redrawn-districts-2026 on phones) with geoAlbersUsa over
 `states.topojson` (from jcervas/maps elections/2028). The article shows the split version at 620px and below.
+
+Cartogram: `node make_cartogram.js [long|short|geom]` (also run by make_figures.py) draws
+`seat-cartogram.svg`, an equal-area cartogram with one cell per projected 2030 seat, shaded by
+change from 2020. It runs the Cartogram Studio solver unchanged
+(jonathancervas.com/maps/cartogram-studio/; copied into `cartogram/` from jcervas/maps:
+`solver.*.js`, `studio.worker.*.js`, `studio.json`) headless in Node with the projected seats as
+custom seat counts, using the studio's default settings (hand-drawn slots, padding 2, area divisor
+2.9, 200 sample points per seat, seed 20221108).

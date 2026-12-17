@@ -3,7 +3,7 @@
 
 Run after project_2030.py:
     python3 make_figures.py
-Writes seats-by-region.svg, seat-change-map.svg and out/draft.html (the article
+Writes seats-by-region.svg, seat-change-map.svg, seat-cartogram.svg and out/draft.html (the article
 with figures inlined, for the claude.ai reading page). Needs `pip install markdown`.
 """
 import csv, html, json, os, re
@@ -44,9 +44,11 @@ chart = "".join(s)
 # ---------- maps: drawn by make_map.js (d3-geo, geoAlbersUsa) ----------
 import subprocess
 subprocess.run(["node", P("make_map.js")], check=True)
+subprocess.run(["node", P("make_cartogram.js")], check=True)
 ch = {r["state"]: int(r["chg_long"]) for r in csv.DictReader(open(P("out", "seats.csv")))}
 smap = open(P("seat-change-map.svg")).read()
 ssplit = open(P("seat-change-map-split.svg")).read()
+carto = open(P("seat-cartogram.svg")).read()
 
 xmlns = lambda v: v.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
 open(P("seats-by-region.svg"), "w").write(xmlns(chart).replace("currentColor", "#1b1d21"))
@@ -54,6 +56,7 @@ moved = sum(v for v in ch.values() if v > 0)
 caps = {
  "seats-by-region.svg": (chart, f"House seats by Census region, 1960–2020, with the 2030 projection (dashed) from Vintage {V} estimates, long-run trend."),
  "seat-change-map.svg": ('<div class="mw">' + smap + '</div><div class="mn">' + ssplit + '</div>', f"Projected change in House seats, 2020 to 2030, from Vintage {V} estimates (long-run trend, including 2020 overseas counts). Teal states gain seats, orange states lose them. {moved} seats change states."),
+ "seat-cartogram.svg": (carto, f"The same projection as an equal-area cartogram: each state is drawn in proportion to its projected 2030 seats and divided into one cell per seat, solved with the Cartogram Studio. Vintage {V} estimates, long-run trend."),
 }
 
 # ---------- reading page ----------

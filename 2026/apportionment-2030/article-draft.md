@@ -72,6 +72,13 @@ method the Census Bureau uses to divide the 435 seats.
   <img src="seat-change-map.svg" alt="Map of projected change in House seats by state, 2020 to 2030" style="width:100%;height:auto">
 </picture>
 
+A conventional map exaggerates the empty West and shrinks the crowded
+Northeast. Drawn instead as a cartogram, with every seat given the same area,
+the shift is easier to see: Texas and Florida swell, and California sheds
+cells.
+
+![Cartogram of the projected 2030 House, one cell per seat](seat-cartogram.svg)
+
 The pattern is consistent across all three methods. Texas gains four seats,
 reaching 42, and Florida gains three, reaching 31. Arizona, Idaho, North Carolina and Utah each gain one,
 and Georgia gains one under two of the three methods. California loses four seats, the largest loss in its
