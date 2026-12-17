@@ -155,9 +155,9 @@ function draw(keep, k = 1, pre = "") {
 }
 
 const KEYS = [[GAIN, "Seat gained"], [LOSS, "Seat lost"]];
-const TITLE = HIST ? "ONE CELL PER SEAT · SEATS THAT MOVED, 1960 TO 2020" : "ONE CELL PER SEAT · SEATS THAT MOVE, 2020 TO 2030";
-const ARIA = HIST ? "Map of the 2020 House apportionment, one cell per seat, with the seats gained and lost since 1960 shaded"
-  : "Map of the projected 2030 House apportionment, one cell per seat, with the seats gained and lost since 2020 shaded";
+const TITLE = HIST ? "Apportionment Changes, 1960 to 2020" : "2030 Apportionment Projection, Vintage 2026";
+const ARIA = HIST ? "Map of the 2020 House apportionment, with the seats gained and lost since 1960 shaded"
+  : "Map of the projected 2030 House apportionment, with the seats gained and lost since 2020 shaded";
 const STEM = HIST ? "seat-cartogram-1960" : "seat-cartogram";
 const open_ = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f1(w)} ${f1(h)}" width="${f1(w)}" height="${f1(h)}" style="width:100%;height:auto" ` +
   `font-family="Inter, 'Libre Franklin', system-ui, sans-serif" role="img" aria-label="${ARIA}">`;
@@ -166,7 +166,7 @@ const out = (f, svg) => { fs.writeFileSync(path.join(__dirname, f), svg); consol
 // --- whole country ---
 {
   const top = 40, d = draw(null);
-  let leg = `<text x="0" y="14" font-size="12" font-weight="600" fill="#595959" letter-spacing="0.06em">${TITLE}</text>`;
+  let leg = `<text x="0" y="14" font-size="14" font-weight="600" fill="#1b1d21">${TITLE}</text>`;
   let lx = 0;
   KEYS.forEach(([col, t]) => {
     leg += `<rect x="${lx}" y="24" width="16" height="12" fill="${col}"/><text x="${lx + 22}" y="34" font-size="12" fill="#3d4046">${t}</text>`;
@@ -184,7 +184,7 @@ const out = (f, svg) => { fs.writeFileSync(path.join(__dirname, f), svg); consol
     return { name, k, d: draw(sts, k, name[0]), box };
   });
   let y = 0, inner = "", defs = "";
-  inner += `<text x="${pad}" y="14" font-size="10.5" font-weight="600" fill="#595959" letter-spacing="0.06em">${TITLE}</text>`;
+  inner += `<text x="${pad}" y="14" font-size="13" font-weight="600" fill="#1b1d21">${TITLE}</text>`;
   KEYS.forEach(([col, t], i) => {
     const x = pad + i * 120, yy = 24;
     inner += `<rect x="${x}" y="${yy}" width="13" height="10" fill="${col}"/><text x="${x + 18}" y="${yy + 9}" font-size="11.5" fill="#3d4046">${t}</text>`;
