@@ -72,7 +72,7 @@ and Michigan keeps its 13th. Extending each state's average annual change
 since 2020 also takes a second seat from New York instead of Michigan's
 13th.]
 
-| State | 2020 seats | Change now | Change by 2030 | 2030 pop. | Growth 2020–30 |
+| State | 2020<br>seats | Change<br>now | Proj. change<br>by 2030 | Proj. pop.<br>2030 | Proj. growth<br>2020⁠–⁠30 |
 |---|---:|---:|---:|---:|---:|
 | Texas | 38 | +2 | +4 | 34.2M | +17.3% |
 | Florida | 28 | +2 | +3 | 25.5M | +18.0% |
@@ -93,9 +93,9 @@ since 2020 also takes a second seat from New York instead of Michigan's
 | *All 50 states* | *435* | | | *352.0M* | *+6.3%* |
 
 *"Change now" is the seat change if the House were apportioned on the July
-2025 estimates. "2030 pop." is the projected apportionment population on
-April 1, 2030, including each state's 2020 overseas count. "Growth 2020–30" is
-the projected change over the whole decade, from the April 2020 estimates base
+2025 estimates. Projected population is the apportionment population on
+April 1, 2030, including each state's 2020 overseas count. Projected growth is
+the change over the whole decade, from the April 2020 estimates base
 to April 2030, so it is roughly double the growth through July 2025 given
 above.*
 

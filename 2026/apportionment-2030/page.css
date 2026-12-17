@@ -15,4 +15,4 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 blockquote{margin:0;padding-left:16px;border-left:3px solid var(--rule);color:var(--mute)}
 sup a{text-decoration:none;font:600 12px Inter,sans-serif}
 .notes{font-size:15px;color:var(--mute);border-top:1px solid var(--rule);margin-top:48px;padding-top:12px}
-@media(max-width:600px){table{font-size:13px}th,td{padding:5px 3px}th:first-child,td:first-child{padding-left:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 3px}th{font-size:12px}th:first-child,td:first-child{padding-left:0}}
