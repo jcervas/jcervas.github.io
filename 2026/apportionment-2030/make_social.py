@@ -9,10 +9,11 @@ HERE = Path(__file__).resolve().parent
 V = re.search(r"from Vintage (\d{4})", (HERE / "out" / "numbers.md").read_text()).group(1)
 FONT = "/usr/share/fonts/opentype/inter/Inter-{}.otf"
 AUTHOR = "Jonathan Cervas, Carnegie Mellon University · jonathancervas.com"
-SRC_2030 = f"Author's projection from U.S. Census Bureau Vintage {V} estimates"
+SRC_PEP = f"U.S. Census Bureau, Population Estimates Program, Vintage {V} (Projection calculated by Jonathan Cervas)"
+SRC_2030 = SRC_PEP
 SRC_1960 = "U.S. Census Bureau, apportionment results, 1960 and 2020"
-SRC_REG = f"U.S. Census Bureau apportionment results; 2030 projected from Vintage {V} estimates"
-SRC_LONG = f"U.S. Census Bureau; 2030 is the author's projection from Vintage {V} estimates"
+SRC_REG = SRC_PEP
+SRC_LONG = SRC_PEP
 FIGS = {
     "seat-cartogram": SRC_2030, "seat-cartogram-split": SRC_2030,
     "seat-cartogram-1960": SRC_1960, "seat-cartogram-1960-split": SRC_1960,
