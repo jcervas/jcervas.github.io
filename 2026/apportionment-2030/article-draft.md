@@ -68,7 +68,7 @@ method the Census Bureau uses to divide the 435 seats.
 | California | 52 | -2 | -4 | -4 | -4 |
 
 <picture>
-  <source media="(max-width: 620px)" srcset="seat-change-map-split.svg">
+  <source media="(max-width: 1024px)" srcset="seat-change-map-split.svg">
   <img src="seat-change-map.svg" alt="Map of projected change in House seats by state, 2020 to 2030" style="width:100%;height:auto">
 </picture>
 

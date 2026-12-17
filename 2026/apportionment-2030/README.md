@@ -25,7 +25,7 @@ jcervas/maps) and `out/draft.html`, the page published to claude.ai as "2030 app
 Maps: `node make_map.js` (run by make_figures.py; `npm i` once here for d3-geo, topojson-client and
 topojson-simplify) draws `seat-change-map.svg` (whole country) and `seat-change-map-split.svg` (east over
 west, the split used by jcervas/maps redrawn-districts-2026 on phones) with geoAlbersUsa over
-`states.topojson` (from jcervas/maps elections/2028). The article shows the split version at 620px and below.
+`states.topojson` (from jcervas/maps elections/2028). The article shows the split version at 1024px and below.
 
 Cartogram: `node make_cartogram.js [long|short|geom]` (also run by make_figures.py) draws
 `seat-cartogram.svg`, an equal-area cartogram with one cell per seat. Only the seats that move are
