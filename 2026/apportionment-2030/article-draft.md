@@ -211,7 +211,7 @@ population has fallen at every census since 1910. New York alone has lost 15 sea
 It is projected to lose one more, and possibly two.
 
 **What's new in the 2030s is the West.** For six decades the West gained
-seats alongside the South, largely because of California. California lost
+seats alongside the South. California lost
 its first-ever seat in 2020, and is projected to lose four more. Oregon,
 which gained a seat in 2020, gives one back. For the first time since at
 least 1910, the West as a whole is projected to *lose* seats, falling from 104 to 102. Gains
