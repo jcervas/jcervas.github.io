@@ -115,7 +115,7 @@ margins <- function(pop, ord, house = 435) {
   mult <- sqrt(m$nth * (m$nth - 1))
   m$margin <- ifelse(m$seat <= house, pop[m$state] - cut_out * mult,
                      cut_in * mult - pop[m$state])
-  m$label <- ifelse(m$seat <= house, paste("keeps unless", comma(m$margin), "fewer"),
+  m$label <- ifelse(m$seat <= house, paste("keeps unless", comma(ceiling(m$margin)), "fewer"),
                     paste("needs", comma(ceiling(m$margin)), "more"))  # rounded up, as the Census Bureau does
   m
 }
