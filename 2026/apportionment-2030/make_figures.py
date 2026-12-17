@@ -99,7 +99,7 @@ page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;600&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{css}
 .mw svg,.mn svg{{width:100%;height:auto;display:block}}.mn{{display:none}}
-@media(max-width:1024px){{.mw{{display:none}}.mn{{display:block;max-width:560px;margin:0 auto}}}}</style></head><body><main>
+@media(max-width:1024px){{.mw{{display:none}}.mn{{display:block;max-width:400px;margin:0 auto}}}}</style></head><body><main>
 <div class="draft"><b>Draft.</b> Figures are from the Census Bureau's Vintage {V} estimates. Highlighted items still need checking.</div>
 <h1>{html.escape(title)}</h1><div class="by">Jonathan Cervas · draft, December 2026</div>
 {h}
