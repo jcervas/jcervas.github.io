@@ -298,7 +298,8 @@ Democrats have come close in Texas before without winning: Beto O'Rourke lost
 the 2018 Senate race by 2.6 points, and Trump carried the state by 5.6 in 2020 and
 by nearly 14 in 2024. Turnout and the electorate are different in
 presidential years. Still, the lesson for apportionment is clear:
-**seats follow people, and people do not carry fixed partisanship with them.**
+**seats follow people, and the people who move may not share the politics
+of the state they move to.**
 Texas's growth is concentrated in Houston, Dallas–Fort Worth, Austin and San
 Antonio, the places where the 2026 Democratic margins were built.
 Reapportionment determines how much Texas is worth. Whether those votes are
