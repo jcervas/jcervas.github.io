@@ -282,10 +282,14 @@ as part of a national wave that gave them both chambers of Congress.
 
 Texas is the single largest beneficiary of reapportionment. It has 40 electoral
 votes now and is projected to have 44 after 2030. If Texas is genuinely
-competitive, the partisan meaning of the Sun Belt shift changes. Under
-the projection, the 2024 Harris states plus Texas total 261 electoral
-votes, 9 short of 270, compared with 258 for the blue wall. Adding Michigan to
-Texas would be enough: 275. The same migration that weakens the blue wall would give
+competitive, the partisan meaning of the Sun Belt shift changes. Consider
+the two changes separately and then together. Reapportionment alone costs
+the 2024 Harris states 9 electoral votes, from 226 to 217. Adding Texas
+under the current apportionment would bring them to 266. With both, the
+Harris states plus Texas total 261: reapportionment now costs that coalition
+only 5 votes, because Texas's four new votes come with it. That is 9 short
+of 270, compared with 258 for the blue wall. Adding Michigan to Texas would
+be enough: 275. The same migration that weakens the blue wall would give
 Democrats a new path to 270 that runs through Texas.
 
 Caution is warranted. A midterm wave against the incumbent president's party is not a
