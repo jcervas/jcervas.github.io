@@ -177,7 +177,8 @@ apportionment](/publications/excluding-undocumented-apportionment/).)
 The 2030 numbers continue one of the steadiest trends in American politics.
 Since the House was fixed at 435 seats, every reapportionment has been a
 zero-sum transfer between states. Since 1960, the first census with fifty
-states, those transfers have moved in a single direction.
+states, the Northeast and Midwest have lost seats at every reapportionment,
+and the South and West have gained seats at every one.
 
 | Census | Northeast | Midwest | South | West | NE + MW |
 |---|---:|---:|---:|---:|---:|
