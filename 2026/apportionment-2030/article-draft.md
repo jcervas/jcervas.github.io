@@ -18,8 +18,8 @@ Release-day checklist
 3b. Rewrite the "How much has a year of data changed the picture?" paragraph
    (after the seat-change text) from numbers.md's "Change from the Vintage 2025
    projection" section: run the projection with the Vintage 2025 file as the
-   prior vintage. Say which projected seats differ and whether revisions to
-   earlier years or the new year of data drive it.
+   prior vintage. Say which projected seats differ and the revisions and
+   growth behind them.
 4. Fill the 2030 row of the regional table from out/numbers.md (or out/regions.csv).
 5. Re-read the "expected" claims (marked ⚠) — delete any the data contradicts.
 
@@ -117,9 +117,8 @@ How much has a year of data changed the picture? Running the same projection on
 last year's estimates (Vintage 2024) moves four seats differently. Florida's
 projected gain falls from four seats to three, and New York's projected loss
 from two seats to one. Illinois now keeps the 16th seat that projection took
-from it, and Michigan now loses the 13th seat it kept. Most of the difference
-comes from revisions rather than from the new year of data. The Census Bureau
-now puts Florida's July 2024 population about 106,000 lower than it did a year
+from it, and Michigan now loses the 13th seat it kept. The Census Bureau now
+puts Florida's July 2024 population about 106,000 lower than it did a year
 ago, and New York's about 134,000 higher, and neither state grew much in the
 year to July 2025. Together, these lower Florida's projected 2030 population
 by about 580,000 and raise New York's by about 520,000.
