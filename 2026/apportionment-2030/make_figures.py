@@ -42,53 +42,63 @@ for k, v in D.items():
 s.append("</svg>")
 chart = "".join(s)
 
-# ---------- arrow plot: how a year of data moved each state's projection ----------
-# Projected 2030 growth since the April 2020 base under the prior vintage (open
-# dot) and this vintage (arrowhead). Shows the states whose projected seats
-# differ between the two runs plus the largest revisions, sorted by revision.
+# ---------- dumbbell: how a year of data moved each state's projection ----------
+# Projected growth from the April 2020 base to April 2030 under the prior
+# vintage (open dot) and this vintage (filled dot), for the states that gain or
+# lose seats plus the states on either side of the cutoff, sorted by this
+# year's growth, with a 50-state row for reference.
 vchart = None
 if os.path.exists(P("out", "prior_vintage.csv")):
     pv = list(csv.DictReader(open(P("out", "prior_vintage.csv"))))
     base = {r["state"]: int(r["base2020_incl_overseas"]) for r in csv.DictReader(open(P("out", "projections.csv")))}
+    sc = {r["state"]: int(r["chg_wls"]) for r in csv.DictReader(open(P("out", "seats.csv")))}
     PV = re.search(r"seats_V(\d{4})", ",".join(pv[0])).group(1)
-    rows = []
+    BUBBLE = {"Michigan", "New York", "Tennessee", "Wisconsin", "Georgia", "Illinois"}
+    rows, ta, tz, tb = [], 0, 0, 0
     for r in pv:
-        b0 = base[r["state"]]
-        a, z = (int(r[f"proj2030_V{PV}"]) / b0 - 1) * 100, (int(r[f"proj2030_V{V}"]) / b0 - 1) * 100
-        rows.append(dict(st=r["state"], a=a, z=z, d=z - a, sa=int(r[f"seats_V{PV}"]), sz=int(r[f"seats_V{V}"]),
-                         n=int(r[f"proj2030_V{V}"]) - int(r[f"proj2030_V{PV}"])))
-    pick = {q["st"] for q in rows if q["sa"] != q["sz"]}
-    for q in sorted(rows, key=lambda q: -abs(q["d"])):
-        if len(pick) >= 14: break
-        pick.add(q["st"])
-    rows = sorted([q for q in rows if q["st"] in pick], key=lambda q: q["d"])
-    dmin, dmax = min(q["d"] for q in rows), max(q["d"] for q in rows)
-    lo, hi = min(0, dmin) * 1.3, max(0, dmax) * 1.3
-    span = max(hi - lo, 1); lo, hi = min(lo, -0.35 * span), max(hi, 0.35 * span)
-    m = max(-lo, hi); step = 1 if hi - lo <= 4.5 else 2
-    W, l, r, t, rh = 640, 195, 30, 32, 26
-    H = t + rh * len(rows) + 30
+        st, b0 = r["state"], base[r["state"]]
+        pa, pz = int(r[f"proj2030_V{PV}"]), int(r[f"proj2030_V{V}"])
+        ta += pa; tz += pz; tb += b0
+        if sc[st] or st in BUBBLE:
+            rows.append(dict(st=st, a=(pa / b0 - 1) * 100, z=(pz / b0 - 1) * 100, c=sc[st]))
+    rows.sort(key=lambda q: -q["z"])
+    rows.append(dict(st="All 50 states", a=(ta / tb - 1) * 100, z=(tz / tb - 1) * 100, c=None))
+    lo = min(-5, (min(min(q["a"], q["z"]) for q in rows) // 5) * 5)
+    hi = max(5, -(-max(max(q["a"], q["z"]) for q in rows) // 5) * 5)
+    W, l, r, t, rh = 720, 130, 210, 92, 25
+    H = t + rh * len(rows) + 8 + 34
     xs = lambda v: l + (v - lo) / (hi - lo) * (W - l - r)
     INK = "currentColor"
     mn = lambda v, f: f.format(v).replace("-", "\u2212")
-    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Revision to each state\'s projected 2020 to 2030 growth, Vintage {PV} to Vintage {V}, in percentage points" style="width:100%;height:auto;font:13px Inter,system-ui,sans-serif">']
-    v = -((-lo) // step) * step
-    while v <= hi + 1e-9:
-        s.append(f'<line x1="{xs(v):.1f}" x2="{xs(v):.1f}" y1="{t-6}" y2="{H-30}" stroke="{INK}" stroke-opacity="{.5 if v == 0 else .12}"/>'
-                 f'<text x="{xs(v):.1f}" y="{H-14}" text-anchor="middle" fill="{INK}" fill-opacity=".6">{"0" if v == 0 else mn(v, "{:+.0f}")}</text>')
-        v += step
-    s.append(f'<text x="{xs(lo):.1f}" y="14" fill="{INK}" fill-opacity=".7">\u2190 lower than a year ago</text>'
-             f'<text x="{xs(hi):.1f}" y="14" text-anchor="end" fill="{INK}" fill-opacity=".7">higher than a year ago \u2192</text>')
+    cg, cs = W - 66, W - 8               # right-hand columns: growth, seat change
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Projected population growth from 2020 to 2030 by state, Vintage {PV} and Vintage {V} estimates" style="width:100%;height:auto;font:13px Inter,system-ui,sans-serif">',
+         f'<text x="0" y="17" font-size="15" font-weight="600" fill="{INK}">Projected Population Growth, 2020\u20132030</text>',
+         f'<text x="0" y="36" fill="{INK}" fill-opacity=".6">States that gain or lose seats, and those next to the cutoff, by this year\'s projection</text>',
+         f'<circle cx="6" cy="58" r="5" fill="var(--bg, #fff)" stroke="{INK}" stroke-width="1.6"/>'
+         f'<text x="17" y="62" fill="{INK}" fill-opacity=".8">Vintage {PV} (a year ago)</text>'
+         f'<circle cx="196" cy="58" r="5" fill="{INK}"/>'
+         f'<text x="207" y="62" fill="{INK}" fill-opacity=".8">Vintage {V} (now)</text>',
+         f'<text x="{cg}" y="{t-8}" text-anchor="end" fill="{INK}" fill-opacity=".6" font-size="12">V{PV} \u2192 V{V}</text>'
+         f'<text x="{cs}" y="{t-8}" text-anchor="end" fill="{INK}" fill-opacity=".6" font-size="12">Seats</text>']
+    yb = t + rh * len(rows)
+    for v in range(int(lo), int(hi) + 1, 5):
+        s.append(f'<line x1="{xs(v):.1f}" x2="{xs(v):.1f}" y1="{t-4}" y2="{yb+4}" stroke="{INK}" stroke-opacity="{.45 if v == 0 else .12}"/>'
+                 f'<text x="{xs(v):.1f}" y="{yb+22}" text-anchor="middle" fill="{INK}" fill-opacity=".6">{"0" if v == 0 else mn(v, "{:+d}") + "%"}</text>')
     for i, q in enumerate(rows):
-        y = t + rh * i + rh / 2
-        seat = f' \u00b7 {q["sa"]}\u2192{q["sz"]} seats' if q["sa"] != q["sz"] else ""
-        x0, x1 = xs(0), xs(q["d"]); sg = 1 if q["d"] >= 0 else -1
-        s.append(f'<g><title>{q["st"]}: {mn(q["d"], "{:+.1f}")} points ({mn(q["n"], "{:+,}")} people in 2030){seat}</title>'
+        y = t + rh * i + rh / 2 + (8 if q["c"] is None else 0)
+        tot = q["c"] is None
+        if tot:
+            s.append(f'<line x1="0" x2="{W}" y1="{y-rh/2-4:.1f}" y2="{y-rh/2-4:.1f}" stroke="{INK}" stroke-opacity=".25"/>')
+        xa, xz = xs(q["a"]), xs(q["z"])
+        seat = "" if tot else ("\u2014" if q["c"] == 0 else mn(q["c"], "{:+d}"))
+        s.append(f'<g><title>{q["st"]}: projected 2020\u20132030 growth {mn(q["a"], "{:+.1f}")}% (Vintage {PV}), {mn(q["z"], "{:+.1f}")}% (Vintage {V})</title>'
                  f'<rect x="0" y="{y-rh/2:.1f}" width="{W}" height="{rh}" fill="transparent"/>'
-                 f'<text x="{l-10}" y="{y+4:.1f}" text-anchor="end" fill="{INK}" font-weight="{600 if seat else 400}">{q["st"]}{seat}</text>'
-                 f'<line x1="{x0:.1f}" x2="{x1:.1f}" y1="{y:.1f}" y2="{y:.1f}" stroke="{INK}" stroke-opacity=".35" stroke-width="2"/>'
-                 f'<circle cx="{x1:.1f}" cy="{y:.1f}" r="5" fill="{INK}"/>'
-                 f'<text x="{x1+sg*11:.1f}" y="{y+4:.1f}" text-anchor="{"start" if sg > 0 else "end"}" fill="{INK}" fill-opacity=".75">{mn(q["d"], "{:+.1f}")}</text></g>')
+                 f'<text x="{l-14}" y="{y+4:.1f}" text-anchor="end" fill="{INK}"{" font-style=\"italic\"" if tot else ""}>{q["st"]}</text>'
+                 f'<line x1="{xa:.1f}" x2="{xz:.1f}" y1="{y:.1f}" y2="{y:.1f}" stroke="{INK}" stroke-opacity=".45" stroke-width="2"/>'
+                 f'<circle cx="{xa:.1f}" cy="{y:.1f}" r="4.5" fill="var(--bg, #fff)" stroke="{INK}" stroke-width="1.6"/>'
+                 f'<circle cx="{xz:.1f}" cy="{y:.1f}" r="4.5" fill="{INK}"/>'
+                 f'<text x="{cg}" y="{y+4:.1f}" text-anchor="end" fill="{INK}" fill-opacity=".75" style="font-variant-numeric:tabular-nums">{mn(q["a"], "{:.1f}")} \u2192 {mn(q["z"], "{:.1f}")}%</text>'
+                 f'<text x="{cs}" y="{y+4:.1f}" text-anchor="end" fill="{INK}" font-weight="600" style="font-variant-numeric:tabular-nums">{seat}</text></g>')
     s.append("</svg>")
     vchart = "".join(s)
 
@@ -110,7 +120,7 @@ if vchart:
     open(P("vintage-change.svg"), "w").write(xmlns(vchart).replace("currentColor", "#1b1d21"))
 caps = {
  "seats-by-region.svg": (chart, f"House seats by Census region, 1960–2020, with the 2030 projection (dashed) from Vintage {V} estimates, weighted linear trend."),
- "vintage-change.svg": (vchart or "", f"How the projection moved in a year: the change in each state's projected growth from April 2020 to April 2030, Vintage {PV if vchart else ''} estimates to Vintage {V} estimates, in percentage points. Shown are the states whose projected seats differ between the two runs, in bold, and the largest revisions. Weighted linear trend; growth includes the 2020 overseas count."),
+ "vintage-change.svg": (vchart or "", f"Projected growth in apportionment population from April 2020 to April 2030, from last year's estimates (open dot) and this year's (filled dot). Seats is the projected change from the 2020 apportionment. Weighted linear trend; growth includes the 2020 overseas count."),
  "seat-cartogram-1960.svg": ('<div class="mw">' + hist + '</div><div class="mn">' + hsplit + '</div>', ""),
  "seat-cartogram.svg": ('<div class="mw">' + carto + '</div><div class="mn">' + csplit + '</div>', f"The same projection as a map: each cell is one seat, and each state is drawn in proportion to its seats. Teal cells are seats gained and orange cells seats lost (a losing state is drawn with its 2020 seats); where in the state they sit means nothing. {moved} seats change states. Vintage {V} estimates, weighted linear trend."),
 }
