@@ -29,6 +29,18 @@ featured:
   url: https://about.bgov.com/insights/news/new-yorks-redistricting-master-holds-key-to-congressional-power/
   image: /assets/photos/cervas-classroom-2022.jpg
 mentions:
+- display_date: December 18, 2026
+  outlet: KJZZ
+  title: Arizona will pick up 10th U.S. House seat in 2030, Census Bureau data indicates
+  url: https://www.kjzz.org/elections/2026-12-18/arizona-will-pick-up-10th-u-s-house-seat-in-2030-census-bureau-data-indicates
+  date: '2026-12-18'
+  topic: Census & 2030
+- display_date: December 17, 2026
+  outlet: Washington Times
+  title: U.S. loses more immigrants than it gains for the first time since the Great Depression
+  url: https://www.washingtontimes.com/news/2026/dec/17/us-loses-immigrants-gains-first-time-since-great-depression/
+  date: '2026-12-17'
+  topic: Census & 2030
 - display_date: November 4, 2026
   outlet: Newsweek
   title: Why Republican Redistricting Flopped
@@ -545,6 +557,13 @@ mentions:
   date: '2022-05-23'
   topic: Reform & Commentary
 nydn:
+- display_date: December 18, 2026
+  outlet: New York Daily News
+  title: NY could lose 2 congressional seats to Sun Belt after 2030 census
+  url: https://www.nydailynews.com/2026/12/18/ny-congressional-seats-2030-census/
+  date: '2026-12-18'
+  section: Other
+  topic: Census & 2030
 - display_date: March 9, 2026
   outlet: New York Daily News
   title: 'A Supreme Court win for a fair map: The Staten Island congressional district stays in place'
