@@ -1,8 +1,9 @@
 # Resources page (/resources/) — data-driven.
 #
-# Each entry under `sections` renders as a titled block on the page. Every
-# section has a list of `links`. To add a resource, drop a new item under the
-# right section — nothing else to touch.
+# The page has two `groups` (my own work, then outside sites). Each group has
+# `sections`, and every section has a list of `links`. The jump links at
+# the top of the page are built from the section titles. To add a resource, drop
+# a new item under the right section — nothing else to touch.
 #
 #   title    (required) link text
 #   url      (required) internal path (/maps/...) or full external URL
@@ -13,84 +14,105 @@
 #
 # Order within a section is the order links appear here.
 
-sections:
-  - id: visualizations
-    title: "Interactive Maps &amp; Visualizations"
-    intro: "Maps and cartograms I build for research and teaching. Explore a few below, or browse the full collection."
-    links:
-      - title: "New Census data suggest big shifts in representation"
-        url: "/maps/apportionment/vintage-2026-projections/"
-        note: "The Census Bureau's Vintage 2026 estimates project 12 House seats moving in 2030, with Texas gaining four and California losing four."
-        internal: true
-      - title: "Population estimates by vintage, and the road to 2030"
-        url: "/resources/population/"
-        note: "Every Census Bureau estimate since 2020 for the nation, states, and counties, with projections to the April 2030 census."
-        internal: true
-      - title: "Who counts in 2030"
-        url: "/maps/citizen-apportionment/"
-        note: "If apportionment counted only citizens and green-card holders, three seats would move — and Texas would lose one."
-        internal: true
-        draft: true
-      - title: "Mid-decade congressional redistricting"
-        url: "/maps/mid-decade-redistricting/"
-        note: "Expected partisan seat shifts from the newly enacted 2026 maps."
-        internal: true
-      - title: "The 2022 U.S. House on an equal-area cartogram"
-        url: "/maps/us-house-2022-cartogram/"
-        note: "Every district drawn the same size, morphing to and from the geographic map."
-        internal: true
-      - title: "Change in House apportionment"
-        url: "/maps/apportionment-2020-2030/"
-        note: "Which states gained and lost seats, from 2000 through the 2030 projection."
-        internal: true
-      - title: "Where nobody lives"
-        url: "/maps/zero-population-blocks/"
-        note: "The 2,368,443 census blocks that recorded no residents in 2020 — 29% of every block in the country, covering 41.5% of its land. Click a state to zoom in."
-        internal: true
-      - title: "Presidential winners, stacked"
-        url: "/maps/stacked-presidential-winners/"
-        note: "Nine elections from 1992 to 2024 laid over one another. Safe states stay solid red or blue; swing states blend to purple."
-        internal: true
-      - title: "Pennsylvania's uneven decade"
-        url: "/maps/pa-population-change/"
-        note: "The state grew 2.4% from 2010 to 2020, but 44 of its 67 counties lost population. Hover a county to link the map, the ranking and the table."
-        internal: true
-      - title: "Browse all interactive maps"
-        url: "/maps/"
-        note: "The complete set, including the cartogram studio and method write-ups."
-        internal: true
+groups:
+  - title: "My work"
+    sections:
+      - id: apportionment
+        title: "Apportionment &amp; the 2030 Census"
+        links:
+          - title: "New Census data suggest big shifts in representation"
+            url: "/maps/apportionment/vintage-2026-projections/"
+            note: "The Census Bureau's Vintage 2026 estimates project 12 House seats moving in 2030, with Texas gaining four and California losing four."
+            internal: true
+          - title: "Population estimates by vintage, and the road to 2030"
+            url: "/resources/population/"
+            note: "Every Census Bureau estimate since 2020 for the nation, states, and counties, with projections to the April 2030 census."
+            internal: true
+          - title: "Who counts in 2030"
+            url: "/maps/citizen-apportionment/"
+            note: "If apportionment counted only citizens and green-card holders, three seats would move — and Texas would lose one."
+            internal: true
+            draft: true
+          - title: "Change in House apportionment"
+            url: "/maps/apportionment-2020-2030/"
+            note: "Which states gained and lost seats, from 2000 through the 2030 projection."
+            internal: true
 
-  - id: data
-    title: "Data &amp; Mapping Tools"
-    intro: "Where I go for clean redistricting data and for tools to draw and score maps."
-    links:
-      - title: "How to get each state's voter file"
-        url: "/resources/voter-files/"
-        note: "Who may have each state's voter registration list, what the statewide file costs, and where to request it."
-        internal: true
-      - title: "Redistricting Data Hub"
-        url: "https://redistrictingdatahub.org/"
-        note: "Cleaned, precinct-level election results and census data, ready for analysis."
-      - title: "Dave's Redistricting App"
-        url: "https://davesredistricting.org/"
-        note: "Draw and evaluate district maps in the browser, with partisan and demographic scoring."
-      - title: "PlanScore"
-        url: "https://planscore.org/"
-        note: "Nonpartisan gerrymandering analysis and partisan-fairness scores for enacted and proposed plans."
-      - title: "Census Bureau — Redistricting Data Program"
-        url: "https://www.census.gov/programs-surveys/decennial-census/about/rdo.html"
-        note: "The official P.L. 94-171 population and geographic files states use to redistrict."
+      - id: elections
+        title: "Redistricting &amp; Elections"
+        links:
+          - title: "Mid-decade congressional redistricting"
+            url: "/maps/mid-decade-redistricting/"
+            note: "Expected partisan seat shifts from the newly enacted 2026 maps."
+            internal: true
+          - title: "The 2022 U.S. House on an equal-area cartogram"
+            url: "/maps/us-house-2022-cartogram/"
+            note: "Every district drawn the same size, morphing to and from the geographic map."
+            internal: true
+          - title: "Presidential winners, stacked"
+            url: "/maps/stacked-presidential-winners/"
+            note: "Nine elections from 1992 to 2024 laid over one another. Safe states stay solid red or blue; swing states blend to purple."
+            internal: true
 
-  - id: law
-    title: "Law, Litigation &amp; Commentary"
-    intro: "The sources I follow for redistricting law, court cases, and day-to-day developments."
-    links:
-      - title: "All About Redistricting"
-        url: "https://redistricting.lls.edu/"
-        note: "Justin Levitt's guide to the rules and the litigation, tracked state by state."
-      - title: "Election Law Blog"
-        url: "https://electionlawblog.org/"
-        note: "Rick Hasen's running coverage of election law, including redistricting cases."
-      - title: "Princeton Gerrymandering Project"
-        url: "https://gerrymander.princeton.edu/"
-        note: "Redistricting Report Card grades and analysis of maps nationwide."
+      - id: places
+        title: "Where People Live"
+        links:
+          - title: "Where nobody lives"
+            url: "/maps/zero-population-blocks/"
+            note: "The 2,368,443 census blocks that recorded no residents in 2020 — 29% of every block in the country, covering 41.5% of its land. Click a state to zoom in."
+            internal: true
+          - title: "Pennsylvania's uneven decade"
+            url: "/maps/pa-population-change/"
+            note: "The state grew 2.4% from 2010 to 2020, but 44 of its 67 counties lost population. Hover a county to link the map, the ranking and the table."
+            internal: true
+
+      - id: tools
+        title: "Tools &amp; Guides"
+        links:
+          - title: "How to get each state's voter file"
+            url: "/resources/voter-files/"
+            note: "Who may have each state's voter registration list, what the statewide file costs, and where to request it."
+            internal: true
+          - title: "Cartogram studio"
+            url: "/maps/cartogram-studio/"
+            note: "Make an equal-area cartogram of the states in your browser."
+            internal: true
+          - title: "Browse all interactive maps"
+            url: "/maps/"
+            note: "The complete set, including the cartogram studio and method write-ups."
+            internal: true
+
+  - title: "Elsewhere on the web"
+    sections:
+      - id: data
+        title: "Redistricting Data"
+        links:
+          - title: "Redistricting Data Hub"
+            url: "https://redistrictingdatahub.org/"
+            note: "Cleaned, precinct-level election results and census data, ready for analysis."
+          - title: "Census Bureau — Redistricting Data Program"
+            url: "https://www.census.gov/programs-surveys/decennial-census/about/rdo.html"
+            note: "The official P.L. 94-171 population and geographic files states use to redistrict."
+
+      - id: scoring
+        title: "Drawing &amp; Scoring Maps"
+        links:
+          - title: "Dave's Redistricting App"
+            url: "https://davesredistricting.org/"
+            note: "Draw and evaluate district maps in the browser, with partisan and demographic scoring."
+          - title: "PlanScore"
+            url: "https://planscore.org/"
+            note: "Nonpartisan gerrymandering analysis and partisan-fairness scores for enacted and proposed plans."
+          - title: "Princeton Gerrymandering Project"
+            url: "https://gerrymander.princeton.edu/"
+            note: "Redistricting Report Card grades and analysis of maps nationwide."
+
+      - id: law
+        title: "Law &amp; Commentary"
+        links:
+          - title: "All About Redistricting"
+            url: "https://redistricting.lls.edu/"
+            note: "Justin Levitt's guide to the rules and the litigation, tracked state by state."
+          - title: "Election Law Blog"
+            url: "https://electionlawblog.org/"
+            note: "Rick Hasen's running coverage of election law, including redistricting cases."

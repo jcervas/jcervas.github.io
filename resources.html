@@ -7,14 +7,25 @@ breadcrumb: "Resources"
 ---
 
 <p class="section-lead">
-  Interactive maps I have built, and the data, tools, and news I rely on in my redistricting
-  work &mdash; gathered here for students, journalists, and anyone following the field.
+  My interactive maps, data tools, and guides, followed by the outside sites I rely on for
+  redistricting data, mapping, and election law.
 </p>
 
-{% for s in site.data.resources.sections %}
+<nav class="resource-nav" aria-label="On this page">
+  {% for g in site.data.resources.groups %}
+  <div class="resource-nav__row">
+    <span class="resource-nav__label">{{ g.title }}</span>
+    <span class="resource-nav__links">{% for s in g.sections %}<a href="#{{ s.id }}">{{ s.title }}</a>{% endfor %}</span>
+  </div>
+  {% endfor %}
+</nav>
+
+{% for g in site.data.resources.groups %}
+<div class="resource-group">
+<h2>{{ g.title }}</h2>
+{% for s in g.sections %}
 <section class="resource-section" id="{{ s.id }}">
-  <h2>{{ s.title }}</h2>
-  {% if s.intro %}<p class="section-lead">{{ s.intro }}</p>{% endif %}
+  <h3>{{ s.title }}</h3>
   <ul class="resource-list">
     {% for link in s.links %}
     <li class="resource">
@@ -30,4 +41,6 @@ breadcrumb: "Resources"
     {% endfor %}
   </ul>
 </section>
+{% endfor %}
+</div>
 {% endfor %}
