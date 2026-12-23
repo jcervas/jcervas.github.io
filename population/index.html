@@ -1,0 +1,217 @@
+---
+layout: default
+title: "Population Estimates by Vintage, and the Road to 2030"
+breadcrumb: "Population estimates"
+breadcrumb_width: 1120px
+description: "Every Census Bureau population estimate since 2020, by vintage, for the nation, states, and counties, with projections to the April 2030 census."
+---
+
+<style>
+  .pop { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 3rem;
+    --other: #8b8f94; --band: rgba(196,18,48,.13); --none: #dcdcdc; --edge: #ffffff;
+    --n4: #a9540f; --n3: #e0853d; --n2: #f5bb8b; --n1: #fbe3cf;
+    --p1: #d3ece8; --p2: #93cfc6; --p3: #3f9f95; --p4: #0f6b63; }
+  :root[data-theme="dark"] .pop { --other: #878d94; --band: rgba(255,93,108,.18); --none: #3a3e43; --edge: #16181c;
+    --n4: #ffc08a; --n3: #dd8440; --n2: #97572a; --n1: #55382a;
+    --p1: #21433f; --p2: #2a6f67; --p3: #41a297; --p4: #9fe0d7; }
+  .pop h1 { font-size: 2.1rem; margin: .5rem 0 .4rem; }
+  .pop h2 { font-size: 1.2rem; margin: 0 0 .2rem; }
+  .pop .lead { font-size: 1.1rem; color: var(--muted); max-width: 46rem; margin: 0; }
+  .pop .sub { font-size: .9rem; color: var(--muted); margin: 0 0 .7rem; line-height: 1.45; }
+
+  .pop-controls { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin: 1.4rem 0 1.1rem; }
+  .pop-controls label { flex: 1 1 200px; min-width: 0; font-weight: 600; font-size: .9rem; }
+  .pop select { display: block; width: 100%; font: inherit; font-weight: 400; font-size: 1rem; margin-top: .2rem;
+    padding: .5rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+  .pop select:disabled { opacity: .55; }
+  .pop select:focus-visible, .pop button:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+
+  .pop-place { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .9rem; margin: 0 0 .7rem; }
+  .pop-place h2 { font-size: 1.6rem; margin: 0; }
+  .pop button.link { font: inherit; font-size: .92rem; color: var(--red); background: none; border: 0; padding: 0; cursor: pointer; }
+  .pop button.link:hover { text-decoration: underline; }
+
+  .pop-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1.4rem;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: .8rem 0; }
+  .pop-stats dt { font-size: .85rem; color: var(--muted); line-height: 1.3; }
+  .pop-stats dd { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+  .pop-stats dd small { display: block; font-size: .85rem; font-weight: 400; color: var(--muted); line-height: 1.35; }
+
+  .pop-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .pop-main > *, .pop-sec { min-width: 0; }
+  .pop-sec { margin-top: 2.2rem; }
+  .pop-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; }
+
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-bottom: .6rem; }
+  .seg button { font: inherit; font-size: .88rem; padding: .3rem .75rem; border: 0; background: var(--bg); color: var(--ink); cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .seg button:focus-visible { outline-offset: -3px; }
+
+  #map svg, #chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  #map path { stroke: var(--edge); stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; }
+  #map path:hover { stroke: var(--ink); stroke-width: 1.5; }
+  #map path.sel { stroke: var(--ink); stroke-width: 2.5; }
+  .key { display: flex; margin-top: .7rem; max-width: 440px; font-size: .78rem; color: var(--muted); line-height: 1.3; }
+  .key span { flex: 1; text-align: center; }
+  .key i { display: block; height: 10px; margin-bottom: .2rem; border-right: 2px solid var(--bg); }
+
+  #chart { position: relative; touch-action: pan-y; }
+  #chart text { font-family: var(--font); font-size: 13px; fill: var(--muted); }
+  #chart .grid { stroke: var(--line); stroke-width: 1; }
+  #chart .o { fill: none; stroke: var(--other); stroke-width: 1.5; }
+  #chart .s { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-linejoin: round; }
+  #chart .proj { stroke-dasharray: 5 4; }
+  #chart .dot { fill: var(--red); stroke: var(--bg); stroke-width: 2; }
+  #chart .dot.open { fill: var(--bg); stroke: var(--red); }
+  #chart .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  #chart text.main { fill: var(--ink); font-weight: 600; }
+  #chart .cross { stroke: var(--muted); stroke-width: 1; }
+  .lkey { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; font-size: .85rem; color: var(--muted); margin-bottom: .4rem; }
+  .lkey svg { width: 24px; height: 10px; margin-right: .35rem; }
+
+  .tip { position: absolute; z-index: 60; pointer-events: none; background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 6px; box-shadow: 0 3px 14px rgba(0,0,0,.18); padding: .45rem .65rem; font-size: .85rem; line-height: 1.4; white-space: nowrap; }
+  .tip b { display: block; }
+  .tip div { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tip div.on { color: var(--ink); font-weight: 600; }
+
+  .scroll { overflow-x: auto; }
+  .scroll--tall { max-height: 520px; overflow-y: auto; border-bottom: 1px solid var(--line); }
+  .pop table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+  .pop th, .pop td { padding: .38rem .65rem; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  .pop th:first-child, .pop td:first-child { text-align: left; position: sticky; left: 0; background: var(--bg); font-weight: 500; }
+  .pop thead th { font-size: .84rem; vertical-align: bottom; background: var(--bg); line-height: 1.25; }
+  .scroll--tall thead th { position: sticky; top: 0; z-index: 2; }
+  .scroll--tall thead th:first-child { z-index: 3; }
+  .pop td.on, .pop th.on { background: var(--bg-alt); font-weight: 700; }
+  .pop tr.proj td, .pop tr.proj th { font-style: italic; }
+  .pop tr.first td, .pop tr.first th { border-top: 2px solid var(--muted); }
+  .pop tr.here td { background: var(--bg-alt); font-weight: 700; }
+  .pop thead button { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; line-height: inherit; }
+  .pop-notes { max-width: 46rem; font-size: .98rem; }
+  .pop-notes h2 { margin-top: 2.6rem; }
+  .pop-notes li { margin-bottom: .45rem; }
+
+  /* Phones: the menus above do the map's job. */
+  @media (max-width: 860px) { .pop-main { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .pop h1 { font-size: 1.65rem; }
+    .pop-map { display: none; }
+    .pop-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
+    .pop-stats dd { font-size: 1.25rem; }
+    .pop-controls { gap: .7rem; } .pop-controls label { flex-basis: 40%; }
+    .pop th, .pop td { padding: .38rem .5rem; }
+    #list th:first-child, #list td:first-child, #methods th:first-child, #methods td:first-child { white-space: normal; min-width: 7.5rem; }
+  }
+</style>
+
+<div class="pop">
+  <h1>Population estimates by vintage, and the road to 2030</h1>
+  <p class="lead">Each year the Census Bureau releases a new &ldquo;vintage&rdquo; of population estimates that
+    also revises every year back to 2020. Pick a place to compare the vintages and see where each one points for the April 2030 census.</p>
+
+  <noscript><p>This dashboard needs JavaScript. The source files are linked at the bottom of the page.</p></noscript>
+  <p id="err" role="alert" hidden></p>
+
+  <div class="pop-controls">
+    <label>State <select id="state"></select></label>
+    <label>County <select id="county" disabled></select></label>
+    <label>Vintage <select id="vintage"></select></label>
+    <label>Projection method <select id="method"></select></label>
+  </div>
+
+  <div class="pop-place"><h2 id="place" aria-live="polite">United States</h2><span id="up"></span></div>
+  <dl class="pop-stats" id="stats"></dl>
+
+  <div class="pop-main">
+    <section class="pop-map" aria-label="Map">
+      <h2 id="map-title"></h2>
+      <p class="sub" id="map-sub"></p>
+      <div class="seg" id="measure" role="group" aria-label="Map shows">
+        <button type="button" data-m="est">Since 2020</button><button type="button" data-m="proj">Projected to 2030</button>
+      </div>
+      <div id="map"></div>
+      <div class="key" id="key"></div>
+    </section>
+    <section aria-label="Chart">
+      <h2>Population over time</h2>
+      <p class="sub" id="chart-sub"></p>
+      <div class="lkey" id="lkey"></div>
+      <div id="chart"></div>
+    </section>
+  </div>
+
+  <section class="pop-sec">
+    <h2>Every projection method, compared</h2>
+    <p class="sub" id="methods-sub"></p>
+    <div class="scroll" id="methods" tabindex="0" role="region" aria-label="Projection methods compared"></div>
+  </section>
+
+  <section class="pop-sec">
+    <div class="pop-head"><h2>Every vintage, side by side</h2><button type="button" class="link" id="dl1">Download CSV</button></div>
+    <p class="sub" id="table-sub"></p>
+    <div class="scroll" id="table" tabindex="0" role="region" aria-label="Estimates by vintage"></div>
+  </section>
+
+  <section class="pop-sec">
+    <div class="pop-head"><h2 id="list-title"></h2><button type="button" class="link" id="dl2">Download CSV</button></div>
+    <p class="sub" id="list-sub"></p>
+    <div class="scroll scroll--tall" id="list" tabindex="0" role="region" aria-label="All places"></div>
+  </section>
+
+  <section class="pop-notes">
+    <h2>How the projections work</h2>
+    <p>The Census Bureau estimates the past; the projections are mine. Each one uses only the numbers in the selected vintage:
+      the April 1, 2020 base and every July 1 estimate after it.</p>
+    <ul>
+      <li><strong>Weighted trend</strong> (the default): a straight line fit by weighted least squares, with weights 1, 2, 3, &hellip; in date order,
+        so the most recent years count most. The projection is the line&rsquo;s value on April 1, 2030. This is the method in
+        <a href="/maps/apportionment/vintage-2026-projections/">my 2030 apportionment projection</a>.</li>
+      <li><strong>Linear trend, equal weights</strong>: the same line with every date counted equally.</li>
+      <li><strong>Average change since 2020</strong>: the average yearly change from April 2020 to the latest estimate, continued from that estimate.</li>
+      <li><strong>Average change, last 5 years, last 3 years, or latest year</strong>: the latest estimate minus the July estimate 5, 3, or 1 years earlier,
+        divided by the number of years, continued from the latest estimate. Shorter windows react faster to recent change, and to one unusual year.
+        The 5-year average needs Vintage 2025 or later, and the 3-year average needs Vintage 2023 or later.</li>
+      <li><strong>Constant growth rate since 2020</strong>: the average yearly percentage growth from April 2020 to the latest estimate, compounded forward.</li>
+    </ul>
+    <p>Values for the Julys before 2030 lie on a straight line from the latest estimate to the April 2030 projection (a compound curve for the growth rate).
+      Where growth has just slowed or sped up, as it did nationally in 2026, that line bends at the latest estimate, because the trend lines still reflect the earlier years.
+      The shaded band spans every method available for the selected vintage. It is not a margin of error: each method assumes some stretch of the recent past continues,
+      so an abrupt change, such as the sharp drop in immigration in the most recent estimates, can put all of them off.
+      Early vintages have few data points, and their projections should be read with that in mind.</p>
+
+    <h2>About the data</h2>
+    <ul>
+      <li>These are resident populations. The apportionment count adds federal employees and dependents living overseas,
+        so state projections here are slightly below those in the apportionment article.</li>
+      <li>The April 2020 figure is the Census Bureau&rsquo;s <em>estimates base</em>, which can differ from the 2020 census count and is itself revised between vintages.</li>
+      <li>The Census Bureau releases county estimates after the state totals. Vintage 2026 currently covers the nation and states only,
+        so county figures stop at Vintage 2025.</li>
+      <li>Connecticut&rsquo;s counties are its nine planning regions, which the Census Bureau adopted beginning with Vintage 2022. They have no Vintage 2021 estimates.</li>
+      <li>Puerto Rico is not included; it is not part of the U.S. total.</li>
+    </ul>
+
+    <h2>Sources</h2>
+    <p>U.S. Census Bureau, Population Estimates Program:</p>
+    <ul>
+      <li>National and state totals, by vintage:
+        <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2021/state/totals/NST-EST2021-alldata.csv">2021</a>,
+        <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2022/state/totals/NST-EST2022-ALLDATA.csv">2022</a>,
+        <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/state/totals/NST-EST2023-ALLDATA.csv">2023</a>,
+        <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv">2024</a>,
+        <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv">2025</a>,
+        <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/NST-EST2026-ALLDATA.csv">2026</a> (CSV)</li>
+      <li>County totals, by vintage:
+        <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2021/counties/totals/co-est2021-alldata.csv">2021</a>,
+        <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2022/counties/totals/co-est2022-alldata.csv">2022</a>,
+        <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/counties/totals/co-est2023-alldata.csv">2023</a>,
+        <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/co-est2024-alldata.csv">2024</a>,
+        <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv">2025</a> (CSV)</li>
+      <li>Map shapes: <a href="https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_5m.zip">2024 cartographic boundary file, counties, 1:5,000,000</a> (ZIP)</li>
+      <li>Code: <a href="build_population.py">data build script</a> (Python) and <a href="dashboard.js">page script</a>, which holds the projection formulas</li>
+    </ul>
+  </section>
+</div>
+
+<script src="dashboard.js" defer></script>
