@@ -29,6 +29,7 @@ groups:
             internal: true
             posted: 2026-12-17
             updated: 2026-12-23
+            draft: true
           - title: "Population estimates by vintage, and the road to 2030"
             url: "/resources/population/"
             note: "Every Census Bureau estimate since 2020 for the nation, states, and counties, with projections to the April 2030 census."
