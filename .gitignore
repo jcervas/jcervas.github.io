@@ -17,3 +17,9 @@ images/_web_maps.ai
 games/district-guess/.Rapp.history
 .claude/launch.json
 .claude/
+
+# Local Jekyll preview output (bundle exec jekyll serve)
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
