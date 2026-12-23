@@ -10,6 +10,9 @@
 #   note     (optional) one-line description shown after the title
 #   internal (optional) true for links to my own pages on this site; these
 #            open in the same tab. External links open in a new tab.
+#   posted   (optional) YYYY-MM-DD the page first went up on this site.
+#   updated  (optional) YYYY-MM-DD of its last real change. Neither is filled in
+#            automatically: edit `updated` when you revise a page.
 #   draft    (optional) true to flag a work-in-progress page with a "Draft" badge.
 #
 # Order within a section is the order links appear here.
@@ -24,19 +27,26 @@ groups:
             url: "/maps/apportionment/vintage-2026-projections/"
             note: "The Census Bureau's Vintage 2026 estimates project 12 House seats moving in 2030, with Texas gaining four and California losing four."
             internal: true
+            posted: 2026-12-17
+            updated: 2026-12-23
           - title: "Population estimates by vintage, and the road to 2030"
             url: "/resources/population/"
             note: "Every Census Bureau estimate since 2020 for the nation, states, and counties, with projections to the April 2030 census."
             internal: true
+            posted: 2026-12-22
           - title: "Who counts in 2030"
             url: "/maps/citizen-apportionment/"
             note: "If apportionment counted only citizens and green-card holders, three seats would move — and Texas would lose one."
             internal: true
             draft: true
+            posted: 2026-09-14
+            updated: 2026-10-16
           - title: "Change in House apportionment"
             url: "/maps/apportionment-2020-2030/"
             note: "Which states gained and lost seats, from 2000 through the 2030 projection."
             internal: true
+            posted: 2026-07-30
+            updated: 2026-08-27
 
       - id: elections
         title: "Redistricting &amp; Elections"
@@ -45,14 +55,19 @@ groups:
             url: "/maps/mid-decade-redistricting/"
             note: "Expected partisan seat shifts from the newly enacted 2026 maps."
             internal: true
+            posted: 2026-07-21
+            updated: 2026-10-08
           - title: "The 2022 U.S. House on an equal-area cartogram"
             url: "/maps/us-house-2022-cartogram/"
             note: "Every district drawn the same size, morphing to and from the geographic map."
             internal: true
+            posted: 2026-07-29
+            updated: 2026-08-27
           - title: "Presidential winners, stacked"
             url: "/maps/stacked-presidential-winners/"
             note: "Nine elections from 1992 to 2024 laid over one another. Safe states stay solid red or blue; swing states blend to purple."
             internal: true
+            posted: 2026-09-28
 
       - id: places
         title: "Where People Live"
@@ -61,10 +76,12 @@ groups:
             url: "/maps/zero-population-blocks/"
             note: "The 2,368,443 census blocks that recorded no residents in 2020 — 29% of every block in the country, covering 41.5% of its land. Click a state to zoom in."
             internal: true
+            posted: 2026-09-15
           - title: "Pennsylvania's uneven decade"
             url: "/maps/pa-population-change/"
             note: "The state grew 2.4% from 2010 to 2020, but 44 of its 67 counties lost population. Hover a county to link the map, the ranking and the table."
             internal: true
+            posted: 2026-10-04
 
       - id: tools
         title: "Tools &amp; Guides"
@@ -73,10 +90,19 @@ groups:
             url: "/resources/voter-files/"
             note: "Who may have each state's voter registration list, what the statewide file costs, and where to request it."
             internal: true
+            posted: 2026-11-19
+          - title: "BISG explorer"
+            url: "/bisg/"
+            note: "How a name and an address are used to predict race and ethnicity. Enter your own and watch each piece of evidence change the odds."
+            internal: true
+            posted: 2026-11-17
+            updated: 2026-11-18
           - title: "Cartogram studio"
             url: "/maps/cartogram-studio/"
             note: "Make an equal-area cartogram of the states in your browser."
             internal: true
+            posted: 2026-07-30
+            updated: 2026-09-14
           - title: "Browse all interactive maps"
             url: "/maps/"
             note: "The complete set, including the cartogram studio and method write-ups."
