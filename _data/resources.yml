@@ -23,7 +23,7 @@ sections:
         note: "The Census Bureau's Vintage 2026 estimates project 12 House seats moving in 2030, with Texas gaining four and California losing four."
         internal: true
       - title: "Population estimates by vintage, and the road to 2030"
-        url: "/population/"
+        url: "/resources/population/"
         note: "Every Census Bureau estimate since 2020 for the nation, states, and counties, with projections to the April 2030 census."
         internal: true
       - title: "Who counts in 2030"

@@ -1,6 +1,6 @@
-"""Build the static data files for the population dashboard (jonathancervas.com/population/).
+"""Build the static data files for the population dashboard (jonathancervas.com/resources/population/).
 
-Usage:  python3 population/build_population.py <download dir>
+Usage:  python3 resources/population/build_population.py <download dir>
 Needs mapshaper on the PATH (npm install -g mapshaper). Standard library otherwise.
 
 Missing inputs are downloaded from census.gov into <download dir>:
@@ -10,7 +10,7 @@ Missing inputs are downloaded from census.gov into <download dir>:
 
 When a new vintage comes out, add its year to STATE_VINTAGES / COUNTY_VINTAGES and rerun.
 
-Outputs (in population/data/):
+Outputs (in resources/population/data/):
   us.json             {stateVintages, countyVintages, us, states: [{id, n, v, d}]}
   counties/<ST>.json  {w, h, counties: [{id, n, v, d}]}
 where v = {vintage: [April 2020 estimates base, July 2020, July 2021, ... July <vintage>]}
