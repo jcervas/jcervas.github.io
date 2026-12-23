@@ -37,6 +37,7 @@ breadcrumb: "Resources"
       {% endif %}
       {% if link.draft %}<span class="draft-tag">Draft</span>{% endif %}
       {% if link.note %}<span class="resource__note">{{ link.note }}</span>{% endif %}
+      {% if link.posted %}<span class="resource__dates">Posted <time datetime="{{ link.posted | date: '%Y-%m-%d' }}">{{ link.posted | date: '%B %-d, %Y' }}</time>{% if link.updated %} &middot; Updated <time datetime="{{ link.updated | date: '%Y-%m-%d' }}">{{ link.updated | date: '%B %-d, %Y' }}</time>{% endif %}</span>{% endif %}
     </li>
     {% endfor %}
   </ul>

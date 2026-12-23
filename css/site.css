@@ -358,6 +358,8 @@ img { max-width: 100%; height: auto; }
   display: block; color: var(--muted); font-size: .95rem; margin-top: .2rem;
 }
 
+.resource__dates { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
+
 .media-year {
   font-size: 1.05rem; color: var(--muted);
   border-bottom: 1px solid var(--line); padding-bottom: .3rem; margin: 1.75rem 0 .75rem;
