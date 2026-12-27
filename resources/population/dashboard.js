@@ -340,7 +340,7 @@
   function partRows(p, v) {
     var c = p.c[v], y = p.v[v];
     return c[0].map(function (b, i) {
-      var r = { yr: 2020 + i, b: b, d: -c[1][i], i: c[2][i], m: c[3][i], net: y[i + 1] - y[i] };
+      var r = { yr: 2020 + i, b: b, d: -c[1][i], i: c[2][i], m: c[3][i], net: y[i + 1] - y[i], cum: y[i + 1] - y[0] };
       r.nat = r.b + r.d;
       r.res = r.net - r.nat - r.i - r.m;
       return r;
@@ -394,7 +394,7 @@
 
   function partCols(p) {
     return [['b', 'Births'], ['d', 'Deaths'], ['nat', 'Natural change'], ['i', 'Net international migration']]
-      .concat(p.id === 'us' ? [] : [['m', 'Net domestic migration'], ['res', 'Residual']], [['net', 'Total change']]);
+      .concat(p.id === 'us' ? [] : [['m', 'Net domestic migration'], ['res', 'Residual']], [['net', 'Total change'], ['cum', 'Cumulative change since April 2020']]);
   }
   function drawParts(p, v) {
     $('parts-sub').textContent = p.n + ', Vintage ' + v + '. Each bar covers the 12 months ending July 1 of the year shown. ' +
@@ -413,8 +413,9 @@
     drawPartsChart(p, v);
     var rows = partRows(p, v), cols = partCols(p), sum = {};
     cols.forEach(function (c) { sum[c[0]] = rows.reduce(function (a, r) { return a + r[c[0]]; }, 0); });
+    sum.cum = null;                           // the total row already is the cumulative change
     var cells = function (name, r) {
-      return [{ text: name }].concat(cols.map(function (c) { return { text: r[c[0]] ? sgn(r[c[0]]) : '0', on: c[0] === 'net' }; }));
+      return [{ text: name }].concat(cols.map(function (c) { return { text: r[c[0]] == null ? '' : r[c[0]] ? sgn(r[c[0]]) : '0', on: c[0] === 'net' }; }));
     };
     table([{ text: 'Period' }].concat(cols.map(function (c) { return { text: c[1], on: c[0] === 'net' }; })),
       rows.map(function (r) { return { cells: cells(period(r.yr), r) }; })
@@ -557,9 +558,9 @@
   $('dl3').onclick = function () {
     var p = place(), v = useV(p);
     save('population-change-' + slug(p.n) + '-vintage-' + v + '.csv',
-      [['place', 'vintage', 'period_start', 'period_end', 'births', 'deaths', 'natural_change', 'net_international_migration', 'net_domestic_migration', 'residual', 'total_change']]
+      [['place', 'vintage', 'period_start', 'period_end', 'births', 'deaths', 'natural_change', 'net_international_migration', 'net_domestic_migration', 'residual', 'total_change', 'cumulative_change_since_4_1_2020']]
         .concat(partRows(p, v).map(function (r) {
-          return [p.n, v, r.yr === 2020 ? '4/1/2020' : '7/1/' + (r.yr - 1), '7/1/' + r.yr, r.b, r.d ? -r.d : 0, r.nat, r.i, r.m, r.res, r.net];
+          return [p.n, v, r.yr === 2020 ? '4/1/2020' : '7/1/' + (r.yr - 1), '7/1/' + r.yr, r.b, r.d ? -r.d : 0, r.nat, r.i, r.m, r.res, r.net, r.cum];
         })));
   };
   $('dl2').onclick = function () {
