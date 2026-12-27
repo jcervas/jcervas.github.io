@@ -4,7 +4,7 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var US, counties = {};                      // counties[ST] = loaded state file
-  var S = { place: 'us', v: null, m: 'wls', map: 'est' };
+  var S = { place: 'us', v: null, m: 'mid', map: 'est' };
   var sort = { k: 'pop', dir: -1 };
   var seq = 0;
 
@@ -12,6 +12,7 @@
   var END = 10;                               // April 1, 2030, in years since April 1, 2020
   // back: how many years before the latest July 1 estimate the method reaches.
   var METHODS = {
+    mid: { n: 'Middle of all methods', g: 'Middle' },
     wls: { n: 'Weighted trend', g: 'Trend lines' },
     ols: { n: 'Linear trend, equal weights', g: 'Trend lines' },
     avg: { n: 'Average change since 2020', g: 'Average yearly change' },
@@ -24,11 +25,19 @@
   function lower(m) { return METHODS[m].n.charAt(0).toLowerCase() + METHODS[m].n.slice(1); }
   // A 5-year average needs a July estimate from 5 years earlier, so early vintages lack some methods.
   function can(v, m) { return v - (METHODS[m].back || 0) >= 2020; }
-  function useM(v) { return can(v, S.m) ? S.m : 'wls'; }
+  function useM(v) { return can(v, S.m) ? S.m : 'mid'; }
   function methodsFor(v) { return ALL.filter(function (m) { return can(v, m); }); }
+  // The median of the other methods this vintage allows (the average of the middle two when their number is even).
+  function middle(y) {
+    var a = methodsFor(y.length + 2018).filter(function (m) { return m !== 'mid'; })
+      .map(function (m) { return project(y, m); }).sort(function (p, q) { return p - q; });
+    var h = a.length >> 1;
+    return a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2;
+  }
   function times(y) { return y.map(function (_, i) { return i ? i - 1 + 0.25 : 0; }); }
 
   function project(y, m) {                    // population on April 1, 2030
+    if (m === 'mid') return middle(y);
     var t = times(y), n = y.length - 1, W = 0, tm = 0, ym = 0, a = 0, b = 0, i, w;
     var k = METHODS[m].back, left = END - t[n];
     if (k) return Math.max(0, y[n] + (y[n] - y[n - k]) / k * left);
@@ -448,7 +457,7 @@
 
   function drawMethods(y, v, n) {
     $('methods-sub').textContent = 'Population on April 1, 2030, projected from Vintage ' + v + '. Select a method to use it across the page.' +
-      (can(v, S.m) ? '' : ' \u201c' + METHODS[S.m].n + '\u201d needs more years than Vintage ' + v + ' has, so the page is using the weighted trend.');
+      (can(v, S.m) ? '' : ' \u201c' + METHODS[S.m].n + '\u201d needs more years than Vintage ' + v + ' has, so the page is using the middle of the methods it does have.');
     table([{ text: 'Method' }, { text: 'April 1, 2030' }, { text: 'Change per year from now' }, { text: '% change, 2020\u20132030' }],
       ALL.map(function (m) {
         if (!can(v, m)) return { cells: [{ text: METHODS[m].n }, { text: 'Needs a later vintage' }, { text: '' }, { text: '' }] };
@@ -581,7 +590,7 @@
     var q = new URLSearchParams(location.hash.slice(1)), pl = q.get('place') || 'us', v = +q.get('vintage'), m = q.get('method');
     S.place = /^\d{2}(\d{3})?$/.test(pl) && stateOf(pl) ? pl : 'us';
     S.v = US.stateVintages.indexOf(v) >= 0 ? v : US.stateVintages[US.stateVintages.length - 1];
-    S.m = Object.prototype.hasOwnProperty.call(METHODS, m) ? m : 'wls';
+    S.m = Object.prototype.hasOwnProperty.call(METHODS, m) ? m : 'mid';
   }
   function get(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }); }
   function fail(e) { console.error(e); $('err').hidden = false; $('err').textContent = 'The population data did not load. Please reload the page to try again.'; }

@@ -183,7 +183,10 @@ description: "Every Census Bureau population estimate since 2020, by vintage, fo
     <p>The Census Bureau estimates the past; the projections are mine. Each one uses only the numbers in the selected vintage:
       the April 1, 2020 base and every July 1 estimate after it.</p>
     <ul>
-      <li><strong>Weighted trend</strong> (the default): a straight line fit by weighted least squares, with weights 1, 2, 3, &hellip; in date order,
+      <li><strong>Middle of all methods</strong> (the default): the median of the methods below, worked out separately for each place.
+        When a vintage allows an even number of methods, it is the average of the middle two. Because each place takes its own median,
+        these projections do not add up exactly from counties to states or from states to the nation.</li>
+      <li><strong>Weighted trend</strong>: a straight line fit by weighted least squares, with weights 1, 2, 3, &hellip; in date order,
         so the most recent years count most. The projection is the line&rsquo;s value on April 1, 2030. This is the method in
         <a href="/maps/apportionment/vintage-2026-projections/">my 2030 apportionment projection</a>.</li>
       <li><strong>Linear trend, equal weights</strong>: the same line with every date counted equally.</li>
@@ -195,9 +198,14 @@ description: "Every Census Bureau population estimate since 2020, by vintage, fo
     </ul>
     <p>Values for the Julys before 2030 lie on a straight line from the latest estimate to the April 2030 projection (a compound curve for the growth rate).
       Where growth has just slowed or sped up, as it did nationally in 2026, that line bends at the latest estimate, because the trend lines still reflect the earlier years.
-      The shaded band spans every method available for the selected vintage. It is not a margin of error: each method assumes some stretch of the recent past continues,
+      The shaded band spans every method available for the selected vintage. It is not a margin of error, and its middle is not a &ldquo;most likely&rdquo; value: each method assumes some stretch of the recent past continues,
       so an abrupt change, such as the sharp drop in immigration in the most recent estimates, can put all of them off.
       Early vintages have few data points, and their projections should be read with that in mind.</p>
+    <p><strong>How would these methods have done last decade?</strong> I projected April 2020 from the Vintage 2016 estimates, the same distance
+      from the count that Vintage 2026 is from 2030, and compared the results with the April 2020 estimates base in Vintage 2021. No method stood out:
+      the average miss across the 50 states and D.C. was between 1.4% and 1.6% for every one of them, including the middle.
+      The 2020 population fell inside the band in only 12 of the 51, so actual 2030 counts could well land outside it.
+      The middle is the default because it is a neutral starting point, not because it has proved more accurate.</p>
 
     <h2>Births, deaths, and migration</h2>
     <ul>
@@ -237,6 +245,8 @@ description: "Every Census Bureau population estimate since 2020, by vintage, fo
         <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/counties/totals/co-est2023-alldata.csv">2023</a>,
         <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/co-est2024-alldata.csv">2024</a>,
         <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv">2025</a> (CSV)</li>
+      <li>Test on last decade: <a href="https://www2.census.gov/programs-surveys/popest/datasets/2010-2016/national/totals/nst-est2016-alldata.csv">national and state totals, Vintage 2016</a> (CSV)
+        and the <a href="test_methods.py">test script</a> (Python)</li>
       <li>Map shapes: <a href="https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_5m.zip">2024 cartographic boundary file, counties, 1:5,000,000</a> (ZIP)</li>
       <li>Code: <a href="build_population.py">data build script</a> (Python) and <a href="dashboard.js">page script</a>, which holds the projection formulas</li>
     </ul>
