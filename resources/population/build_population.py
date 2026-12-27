@@ -11,10 +11,12 @@ Missing inputs are downloaded from census.gov into <download dir>:
 When a new vintage comes out, add its year to STATE_VINTAGES / COUNTY_VINTAGES and rerun.
 
 Outputs (in resources/population/data/):
-  us.json             {stateVintages, countyVintages, us, states: [{id, n, v, d}]}
-  counties/<ST>.json  {w, h, counties: [{id, n, v, d}]}
+  us.json             {stateVintages, countyVintages, us, usc, states: [{id, n, v, c, d}]}
+  counties/<ST>.json  {w, h, counties: [{id, n, v, c, d}]}
 where v = {vintage: [April 2020 estimates base, July 2020, July 2021, ... July <vintage>]}
-and d is an SVG path. The page computes the projections itself.
+c = {vintage: [births, deaths, net international migration, net domestic migration]}, each a list of
+[April-June 2020, year ending July 1, 2021, ... year ending July 1, <vintage>], and d is an SVG path.
+What the four components leave unexplained is the Census Bureau's "residual"; the page derives it. The page computes the projections itself.
 """
 import csv, json, math, subprocess, sys, urllib.request
 from pathlib import Path
@@ -51,32 +53,48 @@ def series(r, v):
     return [int(r["ESTIMATESBASE2020"])] + [int(r[f"POPESTIMATE{y}"]) for y in range(2020, v + 1)]
 
 
+def components(r, v):
+    """Births, deaths, and migration by period, checked against the change in population."""
+    get = lambda name: [int(r[f"{name}{y}"]) for y in range(2020, v + 1)]
+    b, d, i, m, res = map(get, ("BIRTHS", "DEATHS", "INTERNATIONALMIG", "DOMESTICMIG", "RESIDUAL"))
+    y = series(r, v)
+    assert [q - p for p, q in zip(y, y[1:])] == [B - D + I + M + R for B, D, I, M, R in zip(b, d, i, m, res)], r
+    return [b, d, i, m]
+
+
+def total(recs):
+    return [[sum(x) for x in zip(*col)] for col in zip(*recs)]
+
+
 # ---- estimates ----
-us, states, counties = {}, {}, {}
+us, usc, states, counties = {}, {}, {}, {}
 for v in STATE_VINTAGES:
     ext = "alldata" if v == 2021 else "ALLDATA"   # the 2021 file name is lowercase
     for r in rows(fetch(f"{BASE}/2020-{v}/state/totals/NST-EST{v}-{ext}.csv")):
         lev, st = int(r["SUMLEV"]), r["STATE"].zfill(2)
         if lev == 10:
-            us[v] = series(r, v)
+            us[v], usc[v] = series(r, v), components(r, v)
         elif lev == 40 and st != "72":            # Puerto Rico is not in the U.S. total
-            states.setdefault(st, {"id": st, "n": r["NAME"], "v": {}})["v"][v] = series(r, v)
+            s = states.setdefault(st, {"id": st, "n": r["NAME"], "v": {}, "c": {}})
+            s["v"][v], s["c"][v] = series(r, v), components(r, v)
 for v in COUNTY_VINTAGES:
     for r in rows(fetch(f"{BASE}/2020-{v}/counties/totals/co-est{v}-alldata.csv")):
         if int(r["SUMLEV"]) != 50:
             continue
         fips = r["STATE"].zfill(2) + r["COUNTY"].zfill(3)
-        c = counties.setdefault(fips, {"id": fips, "v": {}})
+        c = counties.setdefault(fips, {"id": fips, "v": {}, "c": {}})
         c["n"] = r["CTYNAME"]                     # latest vintage's name wins
-        c["v"][v] = series(r, v)
+        c["v"][v], c["c"][v] = series(r, v), components(r, v)
 
 assert len(states) == 51
 for v in STATE_VINTAGES:
     assert us[v] == [sum(x) for x in zip(*(s["v"][v] for s in states.values()))], v
+    assert usc[v] == total([s["c"][v] for s in states.values()]), v
 for v in COUNTY_VINTAGES:
     for st, s in states.items():
         tot = [sum(x) for x in zip(*(c["v"][v] for k, c in counties.items() if k[:2] == st and v in c["v"]))]
         assert tot == s["v"][v], (v, st)
+        assert total([c["c"][v] for k, c in counties.items() if k[:2] == st and v in c["c"]]) == s["c"][v], (v, st)
 
 # Connecticut's eight old counties appear only in Vintage 2021; from Vintage 2022 on
 # the Census Bureau reports its nine planning regions. Keep areas in the latest vintage.
@@ -170,6 +188,6 @@ for st, feats in by_state.items():
     for r in rec:
         assert r["d"], r
     dump({"w": cw, "h": ch, "counties": rec}, out / "counties" / f"{st}.json")
-dump({"stateVintages": STATE_VINTAGES, "countyVintages": COUNTY_VINTAGES, "w": w, "h": h, "us": us,
+dump({"stateVintages": STATE_VINTAGES, "countyVintages": COUNTY_VINTAGES, "w": w, "h": h, "us": us, "usc": usc,
       "states": sorted(states.values(), key=lambda s: s["n"])}, out / "us.json")
 print(len(states), "states,", len(counties), "counties")

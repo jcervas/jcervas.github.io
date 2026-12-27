@@ -11,9 +11,11 @@ description: "Every Census Bureau population estimate since 2020, by vintage, fo
 <style>
   .pop { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 3rem;
     --other: #8b8f94; --band: rgba(196,18,48,.13); --none: #dcdcdc; --edge: #ffffff;
+    --births: #257de0; --deaths: #565b61; --intl: #00b894; --dom: #f47230;
     --n4: #a9540f; --n3: #e0853d; --n2: #f5bb8b; --n1: #fbe3cf;
     --p1: #d3ece8; --p2: #93cfc6; --p3: #3f9f95; --p4: #0f6b63; }
   :root[data-theme="dark"] .pop { --other: #878d94; --band: rgba(255,93,108,.18); --none: #3a3e43; --edge: #16181c;
+    --births: #338ced; --deaths: #5d6369; --intl: #00a888; --dom: #e76624;
     --n4: #ffc08a; --n3: #dd8440; --n2: #97572a; --n1: #55382a;
     --p1: #21433f; --p2: #2a6f67; --p3: #41a297; --p4: #9fe0d7; }
   .pop h1 { font-size: 2.1rem; margin: .5rem 0 .4rem; }
@@ -50,7 +52,7 @@ description: "Every Census Bureau population estimate since 2020, by vintage, fo
   .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
   .seg button:focus-visible { outline-offset: -3px; }
 
-  #map svg, #chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  #map svg, #chart svg, #parts-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
   #map path { stroke: var(--edge); stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; }
   #map path:hover { stroke: var(--ink); stroke-width: 1.5; }
   #map path.sel { stroke: var(--ink); stroke-width: 2.5; }
@@ -58,16 +60,21 @@ description: "Every Census Bureau population estimate since 2020, by vintage, fo
   .key span { flex: 1; text-align: center; }
   .key i { display: block; height: 10px; margin-bottom: .2rem; border-right: 2px solid var(--bg); }
 
-  #chart { position: relative; touch-action: pan-y; }
-  #chart text { font-family: var(--font); font-size: 13px; fill: var(--muted); }
-  #chart .grid { stroke: var(--line); stroke-width: 1; }
+  #chart, #parts-chart { position: relative; touch-action: pan-y; }
+  #parts-chart { margin-bottom: 1rem; }
+  #chart text, #parts-chart text { font-family: var(--font); font-size: 13px; fill: var(--muted); }
+  #chart .grid, #parts-chart .grid { stroke: var(--line); stroke-width: 1; }
   #chart .o { fill: none; stroke: var(--other); stroke-width: 1.5; }
   #chart .s { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-linejoin: round; }
   #chart .proj { stroke-dasharray: 5 4; }
   #chart .dot { fill: var(--red); stroke: var(--bg); stroke-width: 2; }
   #chart .dot.open { fill: var(--bg); stroke: var(--red); }
-  #chart .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
-  #chart text.main { fill: var(--ink); font-weight: 600; }
+  #chart .halo, #parts-chart .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  #chart text.main, #parts-chart text.main { fill: var(--ink); font-weight: 600; }
+  #parts-chart .part { stroke: var(--bg); stroke-width: 1.5; }
+  #parts-chart .zero { stroke: var(--muted); stroke-width: 1; }
+  #parts-chart .net { stroke: var(--ink); stroke-width: 2.5; }
+  #parts-chart .net-edge { stroke: var(--bg); stroke-width: 5.5; }
   #chart .cross { stroke: var(--muted); stroke-width: 1; }
   .lkey { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; font-size: .85rem; color: var(--muted); margin-bottom: .4rem; }
   .lkey svg { width: 24px; height: 10px; margin-right: .35rem; }
@@ -104,7 +111,8 @@ description: "Every Census Bureau population estimate since 2020, by vintage, fo
     .pop-stats dd { font-size: 1.25rem; }
     .pop-controls { gap: .7rem; } .pop-controls label { flex-basis: 40%; }
     .pop th, .pop td { padding: .38rem .5rem; }
-    #list th:first-child, #list td:first-child, #methods th:first-child, #methods td:first-child { white-space: normal; min-width: 7.5rem; }
+    #parts-table th { white-space: normal; }
+    #parts-table th:first-child, #parts-table td:first-child, #list th:first-child, #list td:first-child, #methods th:first-child, #methods td:first-child { white-space: normal; min-width: 7.5rem; }
   }
 </style>
 
@@ -145,6 +153,14 @@ description: "Every Census Bureau population estimate since 2020, by vintage, fo
   </div>
 
   <section class="pop-sec">
+    <div class="pop-head"><h2>What is driving the change: births, deaths, and migration</h2><button type="button" class="link" id="dl3">Download CSV</button></div>
+    <p class="sub" id="parts-sub"></p>
+    <div class="lkey" id="parts-key"></div>
+    <div id="parts-chart"></div>
+    <div class="scroll" id="parts-table" tabindex="0" role="region" aria-label="Births, deaths, and migration by year"></div>
+  </section>
+
+  <section class="pop-sec">
     <h2>Every projection method, compared</h2>
     <p class="sub" id="methods-sub"></p>
     <div class="scroll" id="methods" tabindex="0" role="region" aria-label="Projection methods compared"></div>
@@ -183,6 +199,17 @@ description: "Every Census Bureau population estimate since 2020, by vintage, fo
       so an abrupt change, such as the sharp drop in immigration in the most recent estimates, can put all of them off.
       Early vintages have few data points, and their projections should be read with that in mind.</p>
 
+    <h2>Births, deaths, and migration</h2>
+    <ul>
+      <li>These are the Census Bureau&rsquo;s own <em>components of change</em>, from the same files as the population estimates. Like the totals, they are revised with every vintage.</li>
+      <li><strong>Natural change</strong> is births minus deaths. <strong>Net international migration</strong> is people moving in from abroad minus people leaving the country.
+        <strong>Net domestic migration</strong> is people moving in from elsewhere in the United States minus people moving out to it. For a county, that includes moves within the state.</li>
+      <li>The <strong>residual</strong> is the part of the change the Census Bureau does not assign to births, deaths, or migration.
+        It is what is left after county estimates are adjusted to add up to the national total. The table lists it so that each row adds up; the chart leaves it out.</li>
+      <li>The first period runs only from April 1 to July 1, 2020, so it is in the table but not the chart.</li>
+      <li>The projections above do not model these components separately. They extend the total population only.</li>
+    </ul>
+
     <h2>About the data</h2>
     <ul>
       <li>These are resident populations. The apportionment count adds federal employees and dependents living overseas,
@@ -197,14 +224,14 @@ description: "Every Census Bureau population estimate since 2020, by vintage, fo
     <h2>Sources</h2>
     <p>U.S. Census Bureau, Population Estimates Program:</p>
     <ul>
-      <li>National and state totals, by vintage:
+      <li>National and state totals and components of change, by vintage:
         <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2021/state/totals/NST-EST2021-alldata.csv">2021</a>,
         <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2022/state/totals/NST-EST2022-ALLDATA.csv">2022</a>,
         <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/state/totals/NST-EST2023-ALLDATA.csv">2023</a>,
         <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv">2024</a>,
         <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv">2025</a>,
         <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/NST-EST2026-ALLDATA.csv">2026</a> (CSV)</li>
-      <li>County totals, by vintage:
+      <li>County totals and components of change, by vintage:
         <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2021/counties/totals/co-est2021-alldata.csv">2021</a>,
         <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2022/counties/totals/co-est2022-alldata.csv">2022</a>,
         <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/counties/totals/co-est2023-alldata.csv">2023</a>,

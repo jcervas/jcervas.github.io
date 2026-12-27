@@ -32,9 +32,10 @@ groups:
             draft: true
           - title: "Population estimates by vintage, and the road to 2030"
             url: "/resources/population/"
-            note: "Every Census Bureau estimate since 2020 for the nation, states, and counties, with projections to the April 2030 census."
+            note: "Every Census Bureau estimate since 2020 for the nation, states, and counties, with births, deaths, and migration, and projections to the April 2030 census."
             internal: true
             posted: 2026-12-22
+            updated: 2026-12-26
           - title: "Who counts in 2030"
             url: "/maps/citizen-apportionment/"
             note: "If apportionment counted only citizens and green-card holders, three seats would move — and Texas would lose one."

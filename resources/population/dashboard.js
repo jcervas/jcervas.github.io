@@ -73,11 +73,11 @@
   // ---------- places ----------
   function stateOf(id) { return US.states.find(function (s) { return s.id === id.slice(0, 2); }); }
   function place() {
-    if (S.place === 'us') return { id: 'us', n: 'United States', v: US.us };
+    if (S.place === 'us') return { id: 'us', n: 'United States', v: US.us, c: US.usc };
     var s = stateOf(S.place);
     if (S.place.length === 2) return s;
     var c = counties[s.id].counties.find(function (c) { return c.id === S.place; });
-    return { id: c.id, n: c.n + ', ' + s.n, v: c.v };
+    return { id: c.id, n: c.n + ', ' + s.n, v: c.v, c: c.c };
   }
   function vints(p) { return Object.keys(p.v).map(Number).sort(); }
   function useV(p) {                          // the chosen vintage, or the nearest one this place has
@@ -113,6 +113,7 @@
     stats(y, v, n);
     drawMap(g);
     drawChart(p, v);
+    drawParts(p, v);
     drawMethods(y, v, n);
     drawTable(p, v);
     drawList(g);
@@ -330,6 +331,96 @@
     box.replaceChildren(svg);
   }
 
+  // ---------- births, deaths, and migration ----------
+  var PARTS = [{ k: 'b', n: 'Births', c: '--births' }, { k: 'd', n: 'Deaths', c: '--deaths' },
+               { k: 'i', n: 'Net international migration', c: '--intl' }, { k: 'm', n: 'Net domestic migration', c: '--dom' }];
+  // Moves between states cancel out nationally, so the U.S. has no domestic migration.
+  function partsFor(p) { return p.id === 'us' ? PARTS.slice(0, 3) : PARTS; }
+  // One row per period: April-June 2020, then each year ending July 1. Deaths are negative, so a row adds up.
+  function partRows(p, v) {
+    var c = p.c[v], y = p.v[v];
+    return c[0].map(function (b, i) {
+      var r = { yr: 2020 + i, b: b, d: -c[1][i], i: c[2][i], m: c[3][i], net: y[i + 1] - y[i] };
+      r.nat = r.b + r.d;
+      r.res = r.net - r.nat - r.i - r.m;
+      return r;
+    });
+  }
+  function period(yr) { return yr === 2020 ? 'April 1 to July 1, 2020' : 'July ' + (yr - 1) + ' to July ' + yr; }
+  function short(x, step) { return x === 0 ? '0' : (x < 0 ? MINUS : '') + axisLabel(Math.abs(x), step); }
+
+  function drawPartsChart(p, v) {
+    var box = $('parts-chart'), W = Math.max(280, box.clientWidth), H = W < 500 ? 300 : 340, ps = partsFor(p);
+    var rows = partRows(p, v).slice(1);       // the first period is only three months long
+    var up = rows.map(function (r) { return ps.reduce(function (a, q) { return a + Math.max(0, r[q.k]); }, 0); });
+    var dn = rows.map(function (r) { return ps.reduce(function (a, q) { return a + Math.min(0, r[q.k]); }, 0); });
+    var hi = Math.max.apply(0, up.concat(1)), lo = Math.min.apply(0, dn.concat(-1)), tk = ticks(lo, hi);
+    var labels = tk.list.map(function (t) { return short(t, tk.step); });
+    var L = 14 + 7.2 * Math.max.apply(0, labels.map(function (s) { return s.length; })), R = 6, T = 26, B = 28;
+    var Y = function (q) { return T + (hi - q) / (hi - lo) * (H - T - B); };
+    var slot = (W - L - R) / rows.length, bw = Math.min(64, slot * 0.62);
+    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Stacked bars of births, deaths, and migration by year for ' + p.n + '. The table below holds the same numbers.' });
+    tk.list.forEach(function (t, i) {
+      svg.appendChild(sv('line', { x1: L, x2: W - R, y1: Y(t), y2: Y(t), 'class': 'grid' }));
+      svg.appendChild(sv('text', { x: L - 8, y: Y(t) + 4, 'text-anchor': 'end' }, labels[i]));
+    });
+    rows.forEach(function (r, j) {
+      var cx = L + slot * (j + 0.5), a = 0, b = 0;
+      ps.forEach(function (q) {
+        var x = r[q.k], from = x < 0 ? b : a, to = from + x;
+        if (x < 0) b = to; else a = to;
+        var h = Math.abs(Y(to) - Y(from));
+        // the background-colored edge leaves a gap between segments
+        if (h > 0.3) svg.appendChild(sv('rect', { x: cx - bw / 2, width: bw, y: Math.min(Y(to), Y(from)), height: h, style: 'fill:var(' + q.c + ')', 'class': h > 4 ? 'part' : '' }));
+      });
+      svg.appendChild(sv('line', { x1: cx - bw / 2 - 5, x2: cx + bw / 2 + 5, y1: Y(r.net), y2: Y(r.net), 'class': 'net-edge' }));
+      svg.appendChild(sv('line', { x1: cx - bw / 2 - 5, x2: cx + bw / 2 + 5, y1: Y(r.net), y2: Y(r.net), 'class': 'net' }));
+      svg.appendChild(sv('text', { x: cx, y: Y(up[j]) - 8, 'text-anchor': 'middle', 'class': 'main halo' },
+        Math.abs(r.net) >= 1e6 ? (r.net > 0 ? '+' : MINUS) + (Math.abs(r.net) / 1e6).toFixed(2) + 'M' : sgn(r.net)));
+      svg.appendChild(sv('text', { x: cx, y: H - 8, 'text-anchor': 'middle' }, r.yr));
+      var hit = sv('rect', { x: L + slot * j, y: 0, width: slot, height: H, fill: 'transparent' });
+      var show = function (ev) {
+        tip(ev.pageX, ev.pageY, period(r.yr), ps.map(function (q) { return [q.n, sgn(r[q.k])]; })
+          .concat(r.res ? [['Residual', sgn(r.res)]] : [], [['Total change', sgn(r.net), true]]));
+      };
+      hit.addEventListener('pointermove', show);
+      hit.addEventListener('pointerdown', show);
+      hit.addEventListener('pointerleave', hideTip);
+      svg.appendChild(hit);
+    });
+    svg.appendChild(sv('line', { x1: L, x2: W - R, y1: Y(0), y2: Y(0), 'class': 'zero' }));
+    box.replaceChildren(svg);
+  }
+
+  function partCols(p) {
+    return [['b', 'Births'], ['d', 'Deaths'], ['nat', 'Natural change'], ['i', 'Net international migration']]
+      .concat(p.id === 'us' ? [] : [['m', 'Net domestic migration'], ['res', 'Residual']], [['net', 'Total change']]);
+  }
+  function drawParts(p, v) {
+    $('parts-sub').textContent = p.n + ', Vintage ' + v + '. Each bar covers the 12 months ending July 1 of the year shown. ' +
+      'Gains stack above zero and losses below; the crossbar and the number on top give the total change.' +
+      (p.id === 'us' ? ' Moves within the country cancel out nationally; pick a state to see domestic migration.' : '');
+    var lk = $('parts-key');
+    lk.textContent = '';
+    partsFor(p).concat({ n: 'Total change' }).forEach(function (q) {
+      var s = el('span'), i = sv('svg', { viewBox: '0 0 24 10', 'aria-hidden': 'true' });
+      i.appendChild(q.c ? sv('rect', { x: 6, width: 12, height: 10, style: 'fill:var(' + q.c + ')' })
+        : sv('line', { x1: 0, x2: 24, y1: 5, y2: 5, style: 'stroke:var(--ink);stroke-width:2.5' }));
+      i.style.display = 'inline-block';
+      s.appendChild(i); s.appendChild(document.createTextNode(q.n));
+      lk.appendChild(s);
+    });
+    drawPartsChart(p, v);
+    var rows = partRows(p, v), cols = partCols(p), sum = {};
+    cols.forEach(function (c) { sum[c[0]] = rows.reduce(function (a, r) { return a + r[c[0]]; }, 0); });
+    var cells = function (name, r) {
+      return [{ text: name }].concat(cols.map(function (c) { return { text: r[c[0]] ? sgn(r[c[0]]) : '0', on: c[0] === 'net' }; }));
+    };
+    table([{ text: 'Period' }].concat(cols.map(function (c) { return { text: c[1], on: c[0] === 'net' }; })),
+      rows.map(function (r) { return { cells: cells(period(r.yr), r) }; })
+        .concat({ cls: 'here first', cells: cells('April 2020 to July ' + v, sum) }), $('parts-table'));
+  }
+
   // ---------- tables ----------
   function table(head, body, box) {           // head: [{text, on, node}], body: [{cls, cells: [{text, on}]}]
     var t = el('table'), h = t.createTHead().insertRow(), b = t.createTBody();
@@ -463,6 +554,14 @@
           r.vals.map(function (q) { return q == null ? null : Math.round(q); }));
       })));
   };
+  $('dl3').onclick = function () {
+    var p = place(), v = useV(p);
+    save('population-change-' + slug(p.n) + '-vintage-' + v + '.csv',
+      [['place', 'vintage', 'period_start', 'period_end', 'births', 'deaths', 'natural_change', 'net_international_migration', 'net_domestic_migration', 'residual', 'total_change']]
+        .concat(partRows(p, v).map(function (r) {
+          return [p.n, v, r.yr === 2020 ? '4/1/2020' : '7/1/' + (r.yr - 1), '7/1/' + r.yr, r.b, r.d ? -r.d : 0, r.nat, r.i, r.m, r.res, r.net];
+        })));
+  };
   $('dl2').onclick = function () {
     var g = group();
     save('population-' + (g.state ? slug(g.state.n) + '-counties' : 'states') + '-vintage-' + g.v + '.csv',
@@ -523,6 +622,7 @@
       w = $('chart').clientWidth;
       var p = place();
       drawChart(p, useV(p));
+      drawPartsChart(p, useV(p));
     }).observe($('chart'));
   }).catch(fail);
 })();
