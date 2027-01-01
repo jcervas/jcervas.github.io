@@ -40,6 +40,11 @@ social:
   handle: nypost
   text: "Got the blues: NY, California will lose combined six House seats after 2030, census figures analysis shows"
   url: https://x.com/nypost/status/2016205471498014805
+- date: '2022-05-28'
+  author: The New York Times
+  handle: nytimes
+  text: "He's a bartender turned political mapmaker. Now, Jonathan Cervas is suddenly New York’s most unforeseen power broker. A state judge chose him to make new district maps for the House and State Senate, which forced some Democrats to scramble for new seats."
+  url: https://x.com/nytimes/status/1530676558788284416
 - date: '2022-04-28'
   author: New York Post
   handle: nypost
