@@ -51,6 +51,18 @@ description: "News coverage and media mentions of Jonathan Cervas's redistrictin
   </article>
 </div>
 
+<h2>On X</h2>
+<div class="collection-grid">
+  {% for t in site.data.media.social %}
+  <article class="collection">
+    <h3><a href="{{ t.url }}">{{ t.author }} (@{{ t.handle }})</a></h3>
+    <p>{{ t.text | escape }}</p>
+    <p><time datetime="{{ t.date }}">{{ t.date | date: "%B %-d, %Y" }}</time></p>
+    <a class="more-link" href="{{ t.url }}">View on X &rarr;</a>
+  </article>
+  {% endfor %}
+</div>
+
 <h2>Media Mentions</h2>
 <p class="section-lead">Sort by any column, filter by topic or outlet, or search the titles.</p>
 

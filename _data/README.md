@@ -9,7 +9,7 @@ page rebuilds automatically — no code changes.
 
 | File | Powers |
 |---|---|
-| `media.yml` | `/media/` (featured cards + mentions table) and `/media/new-york-daily-news/` |
+| `media.yml` | `/media/` (featured cards, posts on X, mentions table) and `/media/new-york-daily-news/` |
 | `media_ny2022.yml` | `/media/ny-2022/` (the 128-article Special Master archive) |
 | `teaching.yml` | *(removed — courses are now files in `_courses/`; see `_courses/README.md`)* |
 
@@ -63,6 +63,19 @@ items:
     outlet: "New York Times"
     url: "https://www.nytimes.com/..."
     topic: "Draft & Final Maps"
+```
+
+### A post on X → `media.yml`, under `social:`
+
+Shown as cards in the "On X" section, in the order listed (keep newest first):
+
+```yaml
+social:
+  - date: '2026-01-28'
+    author: New York Post
+    handle: nypost              # without the @
+    text: "The post's text, without the trailing links."
+    url: https://x.com/nypost/status/...
 ```
 
 ### A featured card → `media.yml`, under `featured:`
