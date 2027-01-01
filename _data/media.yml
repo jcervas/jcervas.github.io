@@ -40,16 +40,31 @@ social:
   handle: nypost
   text: "Got the blues: NY, California will lose combined six House seats after 2030, census figures analysis shows"
   url: https://x.com/nypost/status/2016205471498014805
+- date: '2026-01-27'
+  author: The Redistrict Network
+  handle: RedistrictNet
+  text: "#NEW: 2030 Apportionment Forecast based on 2025 Census Bureau Population Estimates (January 27, 2026). Forecast prepared by Dr. Jonathan Cervas (CMIST) at Carnegie Mellon University"
+  url: https://x.com/RedistrictNet/status/2016161865550659995
 - date: '2022-05-28'
   author: The New York Times
   handle: nytimes
   text: "He's a bartender turned political mapmaker. Now, Jonathan Cervas is suddenly New York’s most unforeseen power broker. A state judge chose him to make new district maps for the House and State Senate, which forced some Democrats to scramble for new seats."
   url: https://x.com/nytimes/status/1530676558788284416
+- date: '2022-05-16'
+  author: Dave Wasserman
+  handle: Redistrict
+  text: "BREAKING: the new NY map proposed by court-appointed special master Jonathan Cervas leans into competitiveness. As opposed to the struck 22D-4R gerrymander, this map is more like 15D-5R and six highly competitive seats (at least for 2022)."
+  url: https://x.com/Redistrict/status/1526232032082280449
 - date: '2022-04-28'
   author: New York Post
   handle: nypost
   text: "Control of Congress could hinge on this redistricting 'special master' in NY"
   url: https://x.com/nypost/status/1519773841903529990
+- date: '2022-04-28'
+  author: Jeff Coltin
+  handle: JCColtin
+  text: "Jonathan Cervas is suddenly the most powerful man in New York .......... at least if you care about district maps."
+  url: https://x.com/JCColtin/status/1519740912804536321
 mentions:
 - display_date: December 27, 2026
   outlet: International Business Times Australia
@@ -241,6 +256,13 @@ mentions:
   author: Andrew Rice
   date: '2026-01-28'
   topic: Electoral College
+- display_date: January 27, 2026
+  outlet: New York Post
+  title: 'Got the blues: NY, California will lose a combined 6 House seats after 2030, census figures analysis shows'
+  url: https://nypost.com/2026/01/27/us-news/ny-california-will-lose-combined-6-house-seats-after-2030-census-figures-analysis/
+  author: Carl Campanile and Alex Oliveira
+  date: '2026-01-27'
+  topic: Census & 2030
 - display_date: April 29, 2025
   outlet: New York Post
   title: 'California’s Prop 50 plans thrown into chaos after bombshell Supreme Court ruling in Louisiana: experts'
